@@ -581,6 +581,21 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
 @media(max-width:380px){#skinBtn{font-size:0;padding:8px}#skinBtn i{margin:0}.brand{padding:4px 6px}}
 
 .logout-form{margin:0;flex:0 0 auto}.logout-btn{display:flex;align-items:center;gap:6px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 10px;font-weight:650;font-size:12px}.logout-btn:hover{background:rgba(255,255,255,.12)}@media(max-width:1100px){.logout-btn span{display:none}}@media(max-width:380px){.logout-btn{padding:7px}}
+
+/* --- Nico: filtro por medio, cuadro de inversiones, origen en barra lateral, VIS --- */
+.mcard{cursor:pointer;transition:opacity .2s,box-shadow .2s}.mcard.on{box-shadow:0 0 0 2px var(--c),0 10px 24px rgba(3,43,68,.18)}.mcard.dim{opacity:.5}.mcard.dim:hover{opacity:1}.mcard:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.invw{container-type:inline-size;overflow-x:hidden!important}
+#inv{width:100%;table-layout:fixed}#inv th,#inv td{padding:6px 4px;font-size:11px;white-space:nowrap;overflow:hidden}#inv th{font-size:9px;letter-spacing:.03em}#inv th:first-child,#inv td.l{width:22%;white-space:normal;overflow-wrap:anywhere;line-height:1.2}#inv .c{display:none}
+@container (max-width:740px){#inv .f{display:none}#inv .c{display:inline}#inv th:first-child,#inv td.l{width:26%}}
+@container (max-width:640px){#inv th:nth-child(n+2):nth-child(-n+6),#inv td:nth-child(n+2):nth-child(-n+6){display:none}#inv th:first-child,#inv td.l{width:40%}}
+#bCityT th,#bCityT td{padding:6px 4px;font-size:11.5px}#bCityT th{font-size:9px;letter-spacing:.03em}#bCityT .chipd{padding:2px 5px;font-size:10.5px}
+.s-ori{margin-top:10px}.s-ori label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#d6d6d6;margin-bottom:4px}
+#sOri{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:7px 10px;font:inherit;font-size:13px}#sOri option{color:#032b44}#sOri.on{border-color:#6fd0e4;background:rgba(111,208,228,.16)}
+.vis-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}.vcol{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:12px 14px;min-width:0}.vcol h4{margin:0 0 8px;font-size:14px;color:var(--c)}
+.vb{margin:6px 0}.vb .k{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--ink2);margin-bottom:3px}.vsp{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--grid)}.vsp i{display:block;min-width:2px}.vsp i+i{border-left:2px solid var(--card)}
+.vtb{margin-top:8px}.vtb td:first-child{white-space:nowrap}.vnote{margin:8px 0 0;font-size:12px;color:var(--ink2);line-height:1.4}.vnote b{color:var(--ink)}
+@media(max-width:900px){.vis-g{grid-template-columns:1fr}}
+@media(max-width:600px){.vtb th:nth-child(3),.vtb td:nth-child(3),.vtb th:nth-child(5),.vtb td:nth-child(5){display:none}.vtb td,.vtb th{padding:5px 4px}#bCityT{table-layout:fixed!important;width:100%!important}#bCityT td:first-child,#bCityT th:first-child{white-space:normal!important;width:22%!important;font-size:10.5px!important;line-height:1.15}#bCityT td,#bCityT th{font-size:10.5px!important;padding:5px 2px!important;white-space:nowrap}#bCityT .chipd{padding:2px 3px!important;font-size:9.5px!important}}
 </style>
 </head>
 <body>
@@ -615,6 +630,7 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
       <button type="button" data-r="cpl" aria-pressed="false" id="rCpl">CPL</button>
       <button type="button" data-r="im" aria-pressed="false" id="rIm" style="display:none">Impresiones</button>
     </div>
+    <div class="s-ori" id="sOriW" style="display:none"><label for="sOri">Origen del presupuesto</label><select id="sOri" aria-label="Filtrar posts por origen del presupuesto"></select></div>
     <label class="sr" for="q">Buscar iniciativa</label><input id="q" type="search" placeholder="Buscar iniciativa…" autocomplete="off">
   </div>
   <div class="rank-note" id="rankNote"></div>
@@ -651,6 +667,10 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
   <div class="card hcard c12 only-ciu" style="--h:330px"><div class="ph"><div><h3>Evolución comparada</h3><span class="sub">Mismos filtros de medio, formato y origen</span></div>
     <div class="seg" id="ciuSeg" role="group" aria-label="Métrica"><button type="button" data-m="L" aria-pressed="true">Leads</button><button type="button" data-m="inv" aria-pressed="false">Inversión</button><button type="button" data-m="cpl" aria-pressed="false">CPL</button><button type="button" data-m="ctr" aria-pressed="false">CTR</button></div></div>
     <div class="legend" id="ciuLegend"></div><div class="chart" id="ciuChart"></div></div>
+  <div class="card hcard auto-h c12 only-ciu"><div class="ph"><div><h3>VIS vs No VIS por ciudad</h3><span class="sub">Reparto de inversión y leads por tipo de vivienda · ignora el filtro de Vivienda</span></div></div><div class="legend" id="visLeg"></div><div class="scr" id="visBox"></div></div>
+  <div class="card hcard c12 only-ciu" style="--h:340px"><div class="ph"><div><h3>Evolución VIS vs No VIS</h3><span class="sub">Color = ciudad · línea continua = VIS · punteada = No VIS</span></div>
+    <div class="seg" id="visSeg" role="group" aria-label="Métrica VIS"><button type="button" data-m="L" aria-pressed="true">Leads</button><button type="button" data-m="inv" aria-pressed="false">Inversión</button><button type="button" data-m="cpl" aria-pressed="false">CPL</button></div></div>
+    <div class="legend" id="visLegL"></div><div class="chart" id="visChart"></div></div>
   <div class="banner c12 only-ciu" id="ciuNote" style="margin:0">Cumplimiento de Medellín: 75 filas del archivo traen como meta de leads un número de alcance, así que puede subestimarse. Para decidir, mira CPL, CTR y CPC.</div>
 
   <!-- Anual p1 -->
@@ -665,11 +685,12 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
   <div class="card c12 only-anu"><div class="ph"><div><h3>Cómo se calcula y qué tan completo está</h3><span class="sub">Definiciones, cobertura y chequeos de la página</span></div></div><div id="aDef"></div></div>
   <!-- Anual p2 -->
   <div class="card c12 only-anu2 abar" id="bBar"></div>
+  <div class="card hcard auto-h bare c12 only-anu2" style="--h:168px"><div class="strip" id="bKpi"></div></div>
   <div class="card hcard c7 only-anu2" style="--h:350px"><div class="ph"><div><h3>Inversión por medio y mes</h3><span class="sub" id="bSub"></span></div></div><div class="legend" id="bMixL"></div><div class="chart" id="bMix"></div></div>
   <div class="card hcard c5 only-anu2" style="--h:350px"><div class="ph"><div><h3>Mix y eficiencia por medio</h3><span class="sub">Participación de la inversión y CPL del año</span></div></div><div class="scr tw"><table class="mtb" id="bMed"></table></div></div>
   <div class="card hcard c12 only-anu2" style="--h:250px"><div class="ph"><div><h3>CPL mensual por medio</h3><span class="sub">Mismo eje de lectura por medio · línea punteada = año anterior</span></div></div><div class="smg" id="bCpl"></div></div>
   <div class="card hcard c7 only-anu2" style="--h:560px"><div class="ph"><div><h3>Iniciativas del año</h3><span class="sub" id="bIniSub"></span></div></div><div class="scr tw"><table class="mtb" id="bIni"></table></div></div>
-  <div class="card hcard c5 only-anu2" style="--h:560px"><div class="ph"><div><h3>Bogotá vs Medellín</h3><span class="sub">Leads por mes y resumen anual</span></div></div><div class="legend" id="bCityL"></div><div class="chart" id="bCityC" style="flex:0 0 220px"></div><div class="scr tw"><table class="mtb" id="bCityT"></table></div></div>
+  <div class="card hcard c5 only-anu2" style="--h:560px"><div class="ph"><div><h3>Bogotá vs Medellín</h3><span class="sub">Leads por mes y resumen anual</span></div><div class="phr"><button type="button" class="mtg" id="bCityCmp" aria-pressed="false" title="Superponer el año anterior de cada ciudad y mostrar la variación en la tabla">Año anterior</button></div></div><div class="legend" id="bCityL"></div><div class="chart" id="bCityC" style="flex:0 0 220px"></div><div class="scr tw"><table class="mtb" id="bCityT"></table></div></div>
   <div class="card hcard c6 only-anu2" style="--h:300px"><div class="ph"><div><h3>Por estrategia</h3><span class="sub">La taxonomía cambió entre años: compara con cuidado</span></div></div><div class="scr tw"><table class="mtb" id="bEst"></table></div></div>
   <div class="card hcard c6 only-anu2" style="--h:300px"><div class="ph"><div><h3>Por formato</h3><span class="sub">Inversión, leads y CPL del año</span></div></div><div class="scr tw"><table class="mtb" id="bFmt"></table></div></div>
   <div class="card c12 only-anu2"><div class="ph"><div><h3>Insights del año</h3><span class="sub">Resumen de los datos y conclusión del equipo</span></div></div><div id="bIns"></div></div>
@@ -701,7 +722,7 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
   <div class="card hcard c6 no-ciu" style="--h:360px"><div class="ph"><div><h3>Detalle por iniciativa</h3><span class="sub">Clic en la fila filtra · clic en el encabezado ordena</span></div></div><div class="scr tw"><table id="tbl"></table></div></div>
   <div class="card hcard c3 no-ciu" style="--h:360px"><div class="ph"><h3>Por formato</h3><div class="seg" id="mSeg" role="group" aria-label="Métrica de barras"><button type="button" data-m="L" aria-pressed="true" id="mL">Leads</button><button type="button" data-m="inv" aria-pressed="false">Inv.</button><button type="button" data-m="cpl" aria-pressed="false">CPL</button><button type="button" data-m="ctr" aria-pressed="false">CTR</button></div></div><div class="scr fill" id="fmtBars"></div></div>
 
-  <div class="card hcard c8 no-ciu" style="--h:320px"><div class="ph"><div><h3>Cuadro de inversiones</h3><span class="sub">Neto por medio y Total + IVA (× 1,19, cuadra con Looker)</span></div></div><div class="scr tw"><table id="inv"></table></div></div>
+  <div class="card hcard c8 no-ciu" style="--h:320px"><div class="ph"><div><h3>Cuadro de inversiones</h3><span class="sub">Neto por medio y Total + IVA (× 1,19, cuadra con Looker)</span></div></div><div class="scr tw invw"><table id="inv"></table></div></div>
   <div class="card hcard c4 no-ciu" style="--h:320px"><div class="ph"><h3>Lectura rápida</h3></div><div class="scr"><div class="grid ins" id="ins"></div></div></div>
   <div class="card hcard c5 no-ciu" style="--h:300px"><div class="ph"><div><h3>Inversión mensual por medio</h3><span class="sub">Últimos 12 meses · la línea es lo planeado</span></div></div><div class="legend" id="invmLegend"></div><div class="chart" id="invmChart"></div></div>
   <div class="card hcard c4 no-ciu" style="--h:300px"><div class="ph"><div><h3>Ejecución vs plan</h3><span class="sub">Barra = % del presupuesto ejecutado · marca = 100%</span></div></div><div class="scr fill" id="invBul"></div></div>
@@ -756,10 +777,10 @@ function pass(r,o){
   const cty=o.city||F.city;if(cty!=="Todas"&&r.c!==cty)return false;
   if(F.est.size&&!F.est.has(r.e))return false;
   if(F.eta.size&&!F.eta.has(r.s))return false;
-  if(F.med.size&&!F.med.has(r.m))return false;
+  if(!o.noMed&&F.med.size&&!F.med.has(r.m))return false;
   if(F.fmt.size&&!F.fmt.has(r.f))return false;
   if(F.ori.size&&!F.ori.has(r.o))return false;
-  if(F.viv.size&&!F.viv.has(r.v))return false;
+  if(!o.noViv&&F.viv.size&&!F.viv.has(r.v))return false;
   if(!o.noIni&&F.sel.size&&!F.sel.has(r.i))return false;
   if(!o.noCamp&&F.camp.size&&!F.camp.has(r.n))return false;
   if(!o.noPeriod){const a=o.from||F.from,b=o.to||F.to;if(r.ym<a||r.ym>b)return false}
@@ -814,6 +835,10 @@ function buildDds(){
     p.addEventListener("click",e=>e.stopPropagation());w.append(b,p);host.append(w)})}
 function closeDd(){document.querySelectorAll(".ddp.open").forEach(x=>x.classList.remove("open"))}
 document.addEventListener("click",closeDd);
+/* clic en el logo/tarjeta de un medio = filtro; otro clic lo quita */
+function toggleMed(k){F.med.has(k)?F.med.delete(k):F.med.add(k);buildDds();renderAll()}
+document.addEventListener("click",e=>{const m=e.target.closest("[data-med]");if(m)toggleMed(m.dataset.med)});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-med]")){e.preventDefault();toggleMed(e.target.dataset.med)}});
 function buildPeriod(){
   const w=$("perW");const opts=MONTHS.map(m=>`<option value="${m}">${ymLabel(m)}</option>`).join("");
   w.innerHTML=`<button type="button" class="pill" id="perBtn" aria-haspopup="true"></button><div class="ddp" id="perP" style="min-width:270px"><h5>Periodo</h5><div class="row"><select id="fFrom" aria-label="Desde">${opts}</select><select id="fTo" aria-label="Hasta">${opts}</select></div><div class="row" id="presets"><button class="pill" data-p="1" type="button">Último mes</button><button class="pill" data-p="3" type="button">3 meses</button><button class="pill" data-p="6" type="button">6 meses</button><button class="pill" data-p="y" type="button">Año actual</button><button class="pill" data-p="all" type="button">Todo</button></div><h5>Comparar con</h5><div class="row"><select id="fCmp" aria-label="Comparar con"><option value="prev">Periodo anterior</option><option value="yoy">Mismo periodo año anterior</option></select></div></div>`;
@@ -925,16 +950,17 @@ function renderMedios0(){
   if(ALC()&&medM==="cpl")medM="L";
   $("medSeg").innerHTML=Object.entries(MED_M).filter(([k])=>!(ALC()&&k==="cpl")).map(([k,o])=>`<button type="button" data-m="${k}" aria-pressed="${k===medM}">${o.n()}</button>`).join("");
   $("medSeg").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{medM=b.dataset.m;renderMedios()}));
-  const rows=rowsF(),by={};rows.forEach(r=>{(by[r.m]||(by[r.m]=[])).push(r)});
+  const rows=rowsF(),by={};rowsF({noMed:1}).forEach(r=>{(by[r.m]||(by[r.m]=[])).push(r)});
   const list=Object.entries(by).map(([k,v])=>({k,a:agg(v)})).filter(x=>x.a.inv>0||main(x.a)>0).sort((p,q)=>q.a.inv-p.a.inv);
   const M=MED_M[medM],totI=list.reduce((s,x)=>s+x.a.inv,0)||1,totV=M.add?list.reduce((s,x)=>s+(M.v(x.a)||0),0)||1:1,vals=list.map(x=>M.v(x.a)).filter(v=>ok(v)&&v>0),mxV=Math.max(...vals,1);
-  const pr=prevRange(),prow=rowsF({from:pr.from,to:pr.to}),pby={};prow.forEach(r=>{(pby[r.m]||(pby[r.m]=[])).push(r)});
+  const pr=prevRange(),prow=rowsF({from:pr.from,to:pr.to,noMed:1}),pby={};prow.forEach(r=>{(pby[r.m]||(pby[r.m]=[])).push(r)});
   const dirOf={L:1,inv:0,cpl:-1,cpc:-1,cpm:-1,ctr:1};
   $("eco").innerHTML=list.length?list.map(x=>{const a=x.a,c=MC[x.k]||MC.Otro,key=x.k.toLowerCase(),v=M.v(a),share=M.add?(v||0)/totV:(ok(v)?v/mxV:0),em=M.add?PC(share,0):PC(a.inv/totI,0)+" inv.";
     const pa=pby[x.k]?agg(pby[x.k]):null,pv=pa?M.v(pa):null,ch=pa&&ok(v)&&ok(pv)&&pv!==0?chip(v,pv,dirOf[medM]):"";
     const tip=[["Inversión",a.inv,$M],["Leads",main(a),N],["CPL",D.cpl(a),$$],["CPC",D.cpc(a),$$],["CPM",D.cpm(a),$$],["CTR",D.ctr(a),q=>PC(q,2)]].filter(t=>!(ALC()&&t[0]==="CPL")).map(t=>t[0]+": "+(ok(t[1])?t[2](t[1]):"s/d")).join(" · ");
     const ctx=medM==="inv"?`${N(main(a))} ${MAINL().toLowerCase()}`:`Inversión ${$M(a.inv)}`;
-    return `<div class="mcard" style="--c:${c}" title="${esc(x.k)} · ${esc(tip)}"><span class="logo"><img class="limg" data-fb="${esc(x.k.slice(0,1))}" src="logos/${esc(key)}.png" alt="" loading="lazy"></span><div class="mn" style="color:${c}">${esc(x.k)} <em>${em}</em></div><div class="mv"><span class="num">${ok(v)?M.f(v):"s/d"}</span><small>${M.n().toLowerCase()}</small></div><div class="tr"><i style="width:${Math.max(3,share*100)}%"></i></div><div class="ms"><span class="cx">${ctx}</span>${ch}</div></div>`}).join(""):'<div class="empty">Sin datos con estos filtros</div>';
+    const on=F.med.has(x.k);
+    return `<div class="mcard${on?" on":""}${F.med.size&&!on?" dim":""}" role="button" tabindex="0" aria-pressed="${on}" data-med="${esc(x.k)}" style="--c:${c}" title="${esc(x.k)} · ${esc(tip)} · Clic para ${on?"quitar el filtro":"filtrar por este medio"}"><span class="logo"><img class="limg" data-fb="${esc(x.k.slice(0,1))}" src="logos/${esc(key)}.png" alt="" loading="lazy"></span><div class="mn" style="color:${c}">${esc(x.k)} <em>${em}</em></div><div class="mv"><span class="num">${ok(v)?M.f(v):"s/d"}</span><small>${M.n().toLowerCase()}</small></div><div class="tr"><i style="width:${Math.max(3,share*100)}%"></i></div><div class="ms"><span class="cx">${ctx}</span>${ch}</div></div>`}).join(""):'<div class="empty">Sin datos con estos filtros</div>';
   const byF={};rows.forEach(r=>{(byF[r.f]||(byF[r.f]=[])).push(r)});
   let fl=Object.entries(byF).map(([k,v])=>{const a=agg(v);return{k,a,val:metricOf(a,barM)}}).filter(x=>x.val!=null);
   fl.sort((p,q)=>barM==="cpl"?p.val-q.val:q.val-p.val);fl=fl.slice(0,8);const mx=Math.max(...fl.map(x=>x.val),0)||1,tot=fl.reduce((s,x)=>s+(barM==="L"||barM==="inv"?x.val:0),0);
@@ -961,7 +987,8 @@ function renderInv(){
   let list=Object.entries(by).map(([k,v])=>{const o={k,t:0};cols.forEach(c=>o[c]=0);v.forEach(r=>{const c=cols.includes(r.m)?r.m:"Otro";o[c]+=r.inv;o.t+=r.inv});return o}).filter(x=>x.t>0).sort((a,b)=>b.t-a.t);
   const tot={k:"Gran total",t:0};cols.forEach(c=>tot[c]=0);list.forEach(x=>{cols.forEach(c=>tot[c]+=x[c]);tot.t+=x.t});
   const show=list,mx=list.length?list[0].t:1;
-  const line=x=>`<td class="l">${esc(x.k)}</td>${cols.map(c=>`<td>${x[c]?$$(x[c]):'<span style="color:var(--ink3)">—</span>'}</td>`).join("")}<td>${$$(x.t)}</td><td style="background:linear-gradient(90deg,rgba(47,109,240,${(x.t/mx*.28).toFixed(2)}),transparent)">${$$(x.t*IVA)}</td>`;
+  const mf=v=>`<span class="f">${$$(v)}</span><span class="c" title="${esc($$(v))}">${$M(v)}</span>`;
+  const line=x=>`<td class="l">${esc(x.k)}</td>${cols.map(c=>`<td>${x[c]?mf(x[c]):'<span style="color:var(--ink3)">—</span>'}</td>`).join("")}<td>${mf(x.t)}</td><td style="background:linear-gradient(90deg,rgba(47,109,240,${(x.t/mx*.28).toFixed(2)}),transparent)">${mf(x.t*IVA)}</td>`;
   $("inv").innerHTML=`<thead><tr><th class="l" style="cursor:default">Iniciativa</th>${cols.map(c=>`<th style="cursor:default">${c}</th>`).join("")}<th style="cursor:default">Total neto</th><th style="cursor:default">Total + IVA</th></tr></thead><tbody>${show.map(x=>`<tr>${line(x)}</tr>`).join("")}<tr class="tot">${line(tot)}</tr></tbody>`;
   }
 function renderInvCharts(){
@@ -1011,12 +1038,12 @@ function renderInsights(a){
   const np=rowsF().filter(r=>r.e==="No Planeada");if(np.length){const s=agg(np).inv;out.push(["warn","Inversión no planeada",`${$M(s)} (${PC(s/(a.inv||1),0)} de la inversión del filtro) está etiquetada como “No planeada”. Solo existe en 2025.`])}
   $("ins").innerHTML=out.length?out.map(o=>`<div class="card ${o[0]}"><h4>${o[1]}</h4><p>${o[2]}</p></div>`).join(""):'<div class="empty">No hay suficientes datos con este filtro.</div>'}
 
-let sbMode="ini",postRank="im";
+let sbMode="ini",postRank="im",sbOri="";
 function postsList(){
   if(POSTS){ /* tabla de posts conectada */
     const by={};POSTS.forEach(p=>{if(p.ym<F.from||p.ym>F.to)return;if(F.city!=="Todas"&&p.ciudad&&p.ciudad!==F.city)return;if(F.med.size&&!F.med.has(p.medio))return;const k=p.id||p.url,o=by[k]||(by[k]={...p,impr:0,clics:0,alc:0,leads:0,inv:0});o.impr+=p.impr||0;o.clics+=p.clics||0;o.alc+=p.alc||0;o.leads+=p.leads||0;o.inv+=p.inv||0});
     return {real:true,list:Object.values(by).map(o=>({k:o.id||o.url,name:o.name||o.campaign||o.id,url:o.url,img:o.img,medio:o.medio,im:o.impr,cl:o.clics,L:o.leads,inv:o.inv,alc:o.alc}))}}
-  const by={};rowsF({noCamp:true}).forEach(r=>{(by[r.n]||(by[r.n]=[])).push(r)});
+  const by={};rowsF({noCamp:true}).filter(r=>!sbOri||r.o===sbOri).forEach(r=>{(by[r.n]||(by[r.n]=[])).push(r)});
   return {real:false,list:Object.entries(by).map(([n,v])=>{const a=agg(v);const nm=META.camps[+n],mp=marcaPostFor(nm);return{k:n,idx:+n,name:nm,medio:v[0].m,im:a.im,cl:a.cl,L:a.L,inv:a.inv,a,purl:mp?mp.u:null,ph:mp?mp.h:null}})}}
 function renderPosts(){
   const P=postsList();let l=P.list;const key=x=>postRank==="im"?x.im:postRank==="L"?x.L:postRank==="inv"?x.inv:postRank==="ctr"?(x.im>=10000?x.cl/x.im:null):(x.L>=20&&x.a?D.cpl(x.a):null);
@@ -1225,7 +1252,36 @@ function renderCiu(){
   const xs=[],xf=[];for(let i=0;i<MA.length;i++){const ym=idxYm(MFIRST+i),m=(MFIRST+i)%12;xs.push(MES[m]+(m===0||i===0?" "+ym.slice(2,4):""));xf.push(ymLabel(ym))}
   const series=["Bogotá","Medellín"].map(c=>({name:c,color:CITYC[c],v:mAgg[c].map(a=>a?f[0](a):null)}));
   $("ciuLegend").innerHTML=series.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join("");
-  lineChart($("ciuChart"),{label:"Evolución comparada",x:xs,xfull:xf,series,yfmt:ciuM==="L"?NK:ciuM==="inv"?$M:ciuM==="cpl"?$$:v=>nf1.format(v*100)+"%",tfmt:f[1],tfmtShort:f[2],endLabels:1,band:[ymIdx(F.from)-MFIRST,ymIdx(F.to)-MFIRST]})}
+  lineChart($("ciuChart"),{label:"Evolución comparada",x:xs,xfull:xf,series,yfmt:ciuM==="L"?NK:ciuM==="inv"?$M:ciuM==="cpl"?$$:v=>nf1.format(v*100)+"%",tfmt:f[1],tfmtShort:f[2],endLabels:1,band:[ymIdx(F.from)-MFIRST,ymIdx(F.to)-MFIRST]});renderVis()}
+/* ---------- VIS vs No VIS por ciudad ---------- */
+let visM="L";
+const VISC={"VIS":"#00839C","NO VIS":"#032B44","Sin Clasificar":"#9AA4AD"},VISN={"VIS":"VIS","NO VIS":"No VIS","Sin Clasificar":"Sin clasificar"};
+function renderVis(){
+  const segs=["VIS","NO VIS","Sin Clasificar"],cities=["Bogotá","Medellín"];
+  const data=cities.map(ct=>{const R=rowsF({city:ct,noViv:1}),A=agg(R),by={};segs.forEach(g=>{const a=agg(R.filter(r=>r.v===g));by[g]=a});return{ct,R,A,by}});
+  $("visLeg").innerHTML=legendHtml(segs.map(g=>[VISN[g],VISC[g],"bar"]));
+  const split=(f,tot)=>`<div class="vsp">${segs.map(g=>{const w=tot>0?f(g)/tot*100:0;return w>0?`<i style="width:${w}%;background:${VISC[g]}" title="${VISN[g]}: ${PC(w/100,0)}"></i>`:""}).join("")}</div>`;
+  const lab=(f,tot)=>segs.map(g=>`<span style="color:${g==="Sin Clasificar"?"var(--ink3)":VISC[g]}"><b>${VISN[g]}</b> ${tot>0?PC(f(g)/tot,0):"—"}</span>`).join(" · ");
+  $("visBox").innerHTML=`<div class="vis-g">${data.map(d=>{
+    const tI=d.A.inv,tL=d.A.L,v=d.by["VIS"],n=d.by["NO VIS"],cv=v.Lk>=50?D.cpl(v):null,cn=n.Lk>=50?D.cpl(n):null;
+    const gap=ok(cv)&&ok(cn)&&cn>0?cv/cn-1:null;
+    const note=gap==null?"No hay leads suficientes en VIS o No VIS para comparar el CPL.":`El CPL de <b>VIS</b> (${$$(cv)}) es <b>${PC(Math.abs(gap),0)} ${gap<=0?"menor":"mayor"}</b> que el de <b>No VIS</b> (${$$(cn)}).`;
+    const sin=tL>0?d.by["Sin Clasificar"].L/tL:0;
+    return `<div class="vcol" style="--c:${CITYC[d.ct]}"><h4>${d.ct}</h4>
+      <div class="vb"><div class="k"><span>Inversión</span><span>${$M(tI)}</span></div>${split(g=>d.by[g].inv,tI)}<div class="sub" style="margin-top:3px">${lab(g=>d.by[g].inv,tI)}</div></div>
+      <div class="vb"><div class="k"><span>Leads</span><span>${N(tL)}</span></div>${split(g=>d.by[g].L,tL)}<div class="sub" style="margin-top:3px">${lab(g=>d.by[g].L,tL)}</div></div>
+      <table class="mtb vtb"><thead><tr><th>Tipo</th><th>Leads</th><th>% leads</th><th>Inversión</th><th>% inv.</th><th>CPL</th></tr></thead><tbody>${segs.map(g=>{const a=d.by[g];return `<tr><td><span class="dot" style="background:${VISC[g]}"></span>${VISN[g]}</td><td>${N(a.L)}</td><td>${tL>0?PC(a.L/tL,0):"—"}</td><td>${$M(a.inv)}</td><td>${tI>0?PC(a.inv/tI,0):"—"}</td><td>${a.Lk>=10?$$(D.cpl(a)):"—"}</td></tr>`}).join("")}</tbody></table>
+      <p class="vnote">${note}${sin>=.15?` <b>${PC(sin,0)}</b> de los leads de ${d.ct} no tiene clasificación VIS / No VIS, así que la lectura es parcial.`:""}</p></div>`}).join("")}</div>`;
+  /* evolución */
+  const f={L:[a=>a.L,N,NK,NK],inv:[a=>a.inv,$$,$M,$M],cpl:[a=>a.Lk>=10?D.cpl(a):null,$$,$$,$$]}[visM];
+  const xs=[],xf=[];for(let i=0;i<MA.length;i++){const ym=idxYm(MFIRST+i),m=(MFIRST+i)%12;xs.push(MES[m]+(m===0||i===0?" "+ym.slice(2,4):""));xf.push(ymLabel(ym))}
+  const series=[];
+  cities.forEach(ct=>["VIS","NO VIS"].forEach(g=>{const by={};rowsF({city:ct,noViv:1,noPeriod:true}).filter(r=>r.v===g).forEach(r=>{(by[r.ym]||(by[r.ym]=[])).push(r)});
+    series.push({name:ct+" · "+VISN[g],kind:"line",color:CITYC[ct],dash:g==="NO VIS"?1:0,dots:false,noEnd:1,v:MA.map((_,i)=>{const r=by[idxYm(MFIRST+i)];if(!r)return null;const v=f[0](agg(r));return v==null?null:v})})}));
+  $("visLegL").innerHTML=legendHtml(series.map(s=>[s.name,s.color,s.dash?"dash":""]));
+  annChart($("visChart"),{label:"Evolución VIS vs No VIS por ciudad",x:xs,xfull:xf,yfmt:f[2],lfmt:f[3],tfmt:f[1],peaks:false,zero:visM!=="cpl",series});
+}
+$("visSeg").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{visM=b.dataset.m;$("visSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderVis()}));
 /* ---------- CPL por medio ---------- */
 function renderCplSec(){
   const meds=["Google","Meta","TikTok","YouTube"];
@@ -1327,7 +1383,7 @@ function annChart(host,o){
   ticks.forEach(t=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t===0?C.axis:C.grid}" ${t===0?"":'stroke-dasharray="2 4"'}/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end" font-size="10.5" fill="${C.ink3}">${o.yfmt(t)}</text>`});
   /* meses sin datos */
   const primary=(bars[0]||lines[0]);
-  o.x.forEach((l,i)=>{g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="${C.ink2}">${l}</text>`;
+  o.x.forEach((l,i)=>{if(bw>=30||i%2===0||i===n-1)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="${C.ink2}">${l}</text>`;
     if(o.gaps&&o.gaps.includes(i))g+=`<rect x="${m.l+bw*i+3}" y="${m.t}" width="${bw-6}" height="${ih}" rx="6" fill="url(#hz2)" opacity=".7"/><text x="${X(i)}" y="${Y(y0)-6}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${C.ink3}">s/d</text>`});
   (o.thr||[]).forEach(t=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t.v)}" y2="${Y(t.v)}" stroke="${t.color||C.ink3}" stroke-width="1.2" stroke-dasharray="5 4"/><text x="${W-m.r}" y="${Y(t.v)-4}" text-anchor="end" font-size="10" font-weight="700" fill="${t.color||C.ink3}">${t.label}</text>`});
   /* barras */
@@ -1374,17 +1430,14 @@ function annBar(id,c){const el=$(id);const f=filtTxt();
   $(id+"Y").addEventListener("change",e=>{AS.y=e.target.value;renderAll()})}
 
 /* ---- PÁGINA 1: comportamiento anual ---- */
-function renderAnual(){
-  const c=annCtx();annBar("aBar",c);const {Y,P,AY,AP,mY,com,tY,tP,tYc,tPc}=c;
-  const xs=MESL,xf=MESL.map((m,i)=>MESF[i][0].toUpperCase()+MESF[i].slice(1)+" "+Y);
-  const gaps=[...Array(12).keys()].filter(i=>!mY.includes(i)&&(i<=Math.max(...mY,0)));
-  const cmpLine=c.hasP?" vs. "+P+" ("+rangeTxt(com)+")":"";
+function annKpi(c,id){
+  const {Y,P,AY,mY,com,tY,tYc,tPc}=c;
   /* KPIs: mismo formato que la parte superior de Inicio */
   const ser=f=>AY.map(a=>hasD(a)?f(a):null);
   const cmpOn=c.hasP&&com.length,cmpT=cmpOn?"vs. "+P+" · mismos meses":"sin año previo";
   const chA=(cc,pp,dir)=>cmpOn?chip(cc,pp,dir):'<span class="chipd nt">s/d</span>';
   const cuY=D.cumpl(tY),colH=semColor(cuY);
-  const hero=`<div class="eb">Anual</div><div class="hct">${esc(cityLbl())} · ${Y} · ${rangeTxt(mY)}</div><div class="hl"><div class="lb">Leads</div><div class="hv">${N(tY.L)}</div><div class="hm"><span>${chA(tYc.L,tPc.L,1)}</span><span class="dsub">${cmpT}</span></div><div class="meter"><i style="width:${Math.min(100,(cuY||0)*50)}%;background:${colH==="#22a85a"?"#6ef0a0":colH==="#e8a100"?"#ffd36b":"#ff9b9b"}"></i><u></u></div><div class="hm"><span>Meta <b>${N(tY.Lp)}</b></span><span>${cuY==null?"Sin meta":PC(cuY,1)+" · "+semTxt(cuY)}</span></div></div>`;
+  const hero=`<div class="eb">${id==="bKpi"?"Anual · Desglose":"Anual"}</div><div class="hct">${esc(cityLbl())} · ${Y} · ${rangeTxt(mY)}</div><div class="hl"><div class="lb">Leads</div><div class="hv">${N(tY.L)}</div><div class="hm"><span>${chA(tYc.L,tPc.L,1)}</span><span class="dsub">${cmpT}</span></div><div class="meter"><i style="width:${Math.min(100,(cuY||0)*50)}%;background:${colH==="#22a85a"?"#6ef0a0":colH==="#e8a100"?"#ffd36b":"#ff9b9b"}"></i><u></u></div><div class="hm"><span>Meta <b>${N(tY.Lp)}</b></span><span>${cuY==null?"Sin meta":PC(cuY,1)+" · "+semTxt(cuY)}</span></div></div>`;
   const gR=(r,mode,txt)=>{if(!ok(r))return `<div class="prog"></div><div class="pl">${txt||"Sin meta"}</div>`;const w=Math.min(r,1.5)/1.5*100,col=mode==="hi"?semColor(r):mode==="lo"?(r<=1?C.good:r<=1.15?C.warn:C.bad):(r>1.05?C.warn:C.blue);return `<div class="prog"><i style="width:${w}%;background:${col}"></i><u style="left:66.7%"></u></div><div class="pl">${txt}</div>`};
   const gG=(f,cur,fmt)=>{const arr=ser(f).filter(ok);if(arr.length<2||!ok(cur))return '<div class="prog"></div><div class="pl">Sin historial</div>';const mn=Math.min(...arr),mx=Math.max(...arr),p=Math.max(0,Math.min(1,(cur-mn)/((mx-mn)||1)));return `<div class="prog"><i style="width:${Math.max(5,p*100)}%"></i></div><div class="pl">Mes a mes: ${fmt(mn)} – ${fmt(mx)}</div>`};
   const dlt=r=>ok(r)?(r>=1?"+":"−")+nf1.format(Math.abs(r-1)*100)+"%":"";
@@ -1398,7 +1451,14 @@ function renderAnual(){
     card("Clics",NK(tY.cl),chA(tYc.cl,tPc.cl,1),gG(a=>a.cl,tY.cl,NK),S(a=>a.cl)),
     card("CTR",PC(D.ctr(tY),2),chA(D.ctr(tYc),D.ctr(tPc),1),gG(D.ctr,D.ctr(tY),v=>PC(v,2)),S(D.ctr)),
     card("CPC",$$(D.cpc(tY)),chA(D.cpc(tYc),D.cpc(tPc),-1),gG(D.cpc,D.cpc(tY),$$),S(D.cpc))];
-  $("aKpi").innerHTML=`<div class="hero">${hero}</div><div class="sc">${sc.join("")}</div>`;
+  $(id).innerHTML=`<div class="hero">${hero}</div><div class="sc">${sc.join("")}</div>`;
+}
+function renderAnual(){
+  const c=annCtx();annBar("aBar",c);const {Y,P,AY,AP,mY,com,tY,tP,tYc,tPc}=c;
+  const xs=MESL,xf=MESL.map((m,i)=>MESF[i][0].toUpperCase()+MESF[i].slice(1)+" "+Y);
+  const gaps=[...Array(12).keys()].filter(i=>!mY.includes(i)&&(i<=Math.max(...mY,0)));
+  const cmpLine=c.hasP?" vs. "+P+" ("+rangeTxt(com)+")":"";
+  annKpi(c,"aKpi");
   annMain(c);
   const cum=AY.map(a=>hasD(a)&&a.Lp>0?a.Lc/a.Lp:null);
   /* inversión */
@@ -1454,7 +1514,7 @@ function mixTable(rY,rP,key,label,hasP,P,order){
   const L=keys.map(k=>{const a=agg(rY.filter(r=>r[key]===k)),b=agg(rP.filter(r=>r[key]===k));return{k,a,b}}).filter(x=>x.a.inv>0||x.b.inv>0).sort((x,y)=>y.a.inv-x.a.inv);
   return `<thead><tr><th class="l" style="text-align:left">${label}</th><th>Inversión</th><th>% mix</th>${hasP?`<th>% ${P}</th>`:""}<th>Leads</th><th>CPL</th>${hasP?`<th>CPL ${P}</th>`:""}</tr></thead><tbody>${L.map(x=>`<tr><td class="l" style="text-align:left"><span class="dot" style="background:${MC[x.k]||C.blue}"></span>${esc(x.k||"—")}</td><td>${x.a.inv>0?$M(x.a.inv):"—"}</td><td>${PC(x.a.inv/tY,0)}<span class="bar"><i style="width:${x.a.inv/tY*100}%"></i></span></td>${hasP?`<td>${x.b.inv>0?PC(x.b.inv/tP,0):"—"}</td>`:""}<td>${x.a.L>0?N(x.a.L):"—"}</td><td>${$$(x.a.Lk>=10?D.cpl(x.a):null)}</td>${hasP?`<td>${$$(x.b.Lk>=10?D.cpl(x.b):null)}</td>`:""}</tr>`).join("")}</tbody>`}
 function renderAnual2(){
-  const c=annCtx();annBar("bBar",c);const {Y,P,AY,AP,mY,rY,rP,tY}=c;
+  const c=annCtx();annBar("bBar",c);annKpi(c,"bKpi");const {Y,P,AY,AP,mY,rY,rP,tY}=c;
   const xs=MESL,xf=MESL.map((m,i)=>MESF[i][0].toUpperCase()+MESF[i].slice(1)+" "+Y),gaps=[...Array(12).keys()].filter(i=>!mY.includes(i)&&i<=Math.max(...mY,0));
   const meds=["Google","Meta","TikTok","YouTube","LinkedIn","Otro"].filter(m=>rY.some(r=>r.m===m&&r.inv>0));
   /* mix mensual de inversión por medio (barras apiladas) */
@@ -1475,12 +1535,17 @@ function renderAnual2(){
   $("bIniSub").textContent=`${IL.length} iniciativas en ${Y} · las 5 primeras suman ${PC(top5/tL,0)} de los leads`;
   $("bIni").innerHTML=`<thead><tr><th class="l" style="text-align:left">Iniciativa</th><th>Leads</th><th>% leads</th><th>Inversión</th><th>CPL</th><th>Cumplimiento</th><th>vs ${P}</th></tr></thead><tbody>${IL.slice(0,14).map(x=>{const cu=D.cumpl(x.a),nw=!x.p;return `<tr><td class="l" style="text-align:left;white-space:normal;max-width:210px">${esc(x.k)}</td><td>${N(x.a.L)}<span class="bar"><i style="width:${x.a.L/mxL*100}%"></i></span></td><td>${PC(x.a.L/tL,0)}</td><td>${$M(x.a.inv)}</td><td>${$$(D.cpl(x.a))}</td><td style="color:${semColor(cu)};font-weight:800">${ok(cu)?semGlyph(cu)+" "+PC(cu,0):"—"}</td><td>${nw?'<span class="chipd nt">nueva</span>':"<span class='sub'>"+N(x.p.L)+" leads</span>"}</td></tr>`}).join("")}</tbody>`;
   /* ciudades */
-  const cs=["Bogotá","Medellín"].map(ct=>{const R=ROWS.filter(r=>pass(r,{noPeriod:true,city:ct})&&r.ym.startsWith(Y));return{ct,R,a:agg(R),A:byMonth(R)}});
+  const cmpOn=bCityCmpOn&&c.hasP;
+  const cs=["Bogotá","Medellín"].map(ct=>{const R=ROWS.filter(r=>pass(r,{noPeriod:true,city:ct})&&r.ym.startsWith(Y)),R2=ROWS.filter(r=>pass(r,{noPeriod:true,city:ct})&&r.ym.startsWith(P)),mo=r=>+r.ym.slice(5)-1;return{ct,R,a:agg(R),A:byMonth(R),A2:byMonth(R2),Rc:R.filter(r=>c.com.includes(mo(r))),Pc:R2.filter(r=>c.com.includes(mo(r)))}});
   const line=cs.map(x=>({name:x.ct,kind:"line",color:CITYC[x.ct],area:x.ct==="Bogotá",v:x.A.map(a=>hasD(a)?a.L:null)}));
-  $("bCityL").innerHTML=legendHtml(cs.map(x=>[x.ct,CITYC[x.ct]]));
+  if(cmpOn)cs.forEach(x=>line.push({name:x.ct+" "+P,kind:"line",color:CITYC[x.ct],ghost:1,dash:1,dots:false,noEnd:1,v:x.A2.map(a=>hasD(a)?a.L:null)}));
+  $("bCityL").innerHTML=legendHtml(cs.map(x=>[x.ct+(cmpOn?" "+Y:""),CITYC[x.ct]]).concat(cmpOn?cs.map(x=>[x.ct+" "+P,CITYC[x.ct],"dash"]):[]));
+  $("bCityCmp").setAttribute("aria-pressed",String(cmpOn));$("bCityCmp").disabled=!c.hasP;$("bCityCmp").textContent=c.hasP?"vs. "+P:"Sin año previo";
   annChart($("bCityC"),{label:"Leads por mes y ciudad",x:xs,xfull:xf,gaps,yfmt:NK,lfmt:NK,tfmt:N,endLabels:1,peaks:false,series:line});
-  const rw=[["Leads",x=>x.a.L,N],["Inversión",x=>x.a.inv,$M],["CPL",x=>D.cpl(x.a),$$],["Cumplimiento",x=>D.cumpl(x.a),v=>PC(v,0)],["Ejecución",x=>D.ejec(x.a),v=>PC(v,0)]];
-  $("bCityT").innerHTML=`<thead><tr><th class="l" style="text-align:left"></th>${cs.map(x=>`<th style="color:${CITYC[x.ct]}">${x.ct}</th>`).join("")}</tr></thead><tbody>${rw.map(([k,f,fm])=>`<tr><td class="l" style="text-align:left">${k}</td>${cs.map(x=>`<td>${fm(f(x))}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  const vs=rs=>agg(rs.filter(r=>r.v==="VIS")),pctV=rs=>{const a=agg(rs);return a.L>0?vs(rs).L/a.L:null},cplS=(rs,seg)=>{const a=agg(rs.filter(r=>seg?r.v==="VIS":r.v==="NO VIS"));return a.Lk>=10?D.cpl(a):null};
+  const rw=[["Leads",rs=>agg(rs).L,N,1],["Inversión",rs=>agg(rs).inv,$M,0],["CPL",rs=>D.cpl(agg(rs)),$$,-1],["Cumplimiento",rs=>D.cumpl(agg(rs)),v=>PC(v,0),"pp"],["Ejecución",rs=>D.ejec(agg(rs)),v=>PC(v,0),"pp"],["% leads VIS",pctV,v=>PC(v,0),"pp"],["CPL VIS",rs=>cplS(rs,1),$$,-1],["CPL No VIS",rs=>cplS(rs,0),$$,-1]];
+  const dc=(x,f,k)=>k==="pp"?chipPP(f(x.Rc),f(x.Pc)):chip(f(x.Rc),f(x.Pc),k);
+  $("bCityT").innerHTML=`<thead><tr><th class="l" style="text-align:left"></th>${cs.map(x=>`<th style="color:${CITYC[x.ct]}">${x.ct}</th>${cmpOn?`<th>Δ ${P}</th>`:""}`).join("")}</tr></thead><tbody>${rw.map(([k,f,fm,dk])=>`<tr><td class="l" style="text-align:left">${k}</td>${cs.map(x=>`<td>${fm(f(x.R))}</td>${cmpOn?`<td title="Mismos meses de ${P}: ${esc(String(fm(f(x.Pc))))}">${dc(x,f,dk)}</td>`:""}`).join("")}</tr>`).join("")}${cmpOn?`<tr><td colspan="5" class="sub" style="text-align:left;white-space:normal">Δ frente a los mismos meses de ${P} (${rangeTxt(c.com)}). Pasa el cursor sobre la variación para ver el valor de ${P}.</td></tr>`:""}</tbody>`;
   /* estrategia y formato */
   $("bEst").innerHTML=mixTable(rY,rP,"e","Estrategia",c.hasP,P);$("bFmt").innerHTML=mixTable(rY,rP,"f","Formato",c.hasP,P);
   /* insights */
@@ -1494,6 +1559,8 @@ function renderAnual2(){
   $("bDef").innerHTML=defsHtml(c);$("bSub").textContent=`${Y} · ${rangeTxt(mY)}`}
 
 /* ---------- tendencia mensual por medio (tarjeta Medios) ---------- */
+let bCityCmpOn=false;try{bCityCmpOn=localStorage.getItem("capital.bcitycmp")==="1"}catch(e){}
+document.addEventListener("click",e=>{if(e.target.closest("#bCityCmp")){bCityCmpOn=!bCityCmpOn;try{localStorage.setItem("capital.bcitycmp",bCityCmpOn?"1":"0")}catch(_){}renderAnual2()}});
 let medTrOn=false;try{medTrOn=localStorage.getItem("capital.medtr")==="1"}catch(e){}
 function renderMedTr(){
   const box=$("mtr"),bt=$("medTr");bt.setAttribute("aria-expanded",medTrOn);box.classList.toggle("on",medTrOn);
@@ -1618,13 +1685,15 @@ document.addEventListener("click",e=>{const pc=e.target.closest("[data-camp]");i
 document.addEventListener("keydown",e=>{if(e.key==="Enter"){const tr=e.target.closest&&e.target.closest("tr[data-i]");if(tr)toggleIni(tr.dataset.i)}});
 $("clearSel").addEventListener("click",()=>{F.sel.clear();F.camp.clear();renderAll()});
 document.querySelectorAll(".rank-seg button").forEach(b=>b.addEventListener("click",()=>{if(sbMode==="post")postRank=b.dataset.r;else rankBy=b.dataset.r;syncSegs();renderRank()}));
-function setMode(m){sbMode=m;$("sbLabel").textContent=m==="post"?"01 / Posts":"01 / Iniciativas";$("q").placeholder=m==="post"?"Buscar post o anuncio…":"Buscar iniciativa…";$("mIni").setAttribute("aria-pressed",String(m==="ini"));$("mPost").setAttribute("aria-pressed",String(m==="post"));if(m==="post"&&postRank==="cumpl")postRank="im";syncSegs();renderRank();renderAll()}
+function fillOri(){const w=$("sOri");if(!w||w.dataset.f)return;w.dataset.f="1";w.innerHTML='<option value="">Todos los orígenes</option>'+uniq("o").map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join("")}
+function setMode(m){sbMode=m;fillOri();$("sOriW").style.display=m==="post"?"":"none";$("sbLabel").textContent=m==="post"?"01 / Posts":"01 / Iniciativas";$("q").placeholder=m==="post"?"Buscar post o anuncio…":"Buscar iniciativa…";$("mIni").setAttribute("aria-pressed",String(m==="ini"));$("mPost").setAttribute("aria-pressed",String(m==="post"));if(m==="post"&&postRank==="cumpl")postRank="im";syncSegs();renderRank();renderAll()}
 $("mIni").addEventListener("click",()=>setMode("ini"));$("mPost").addEventListener("click",()=>setMode("post"));
 $("q").addEventListener("input",e=>{qtxt=e.target.value.trim().toLowerCase();renderRank()});
+$("sOri").addEventListener("change",e=>{sbOri=e.target.value;e.target.classList.toggle("on",!!sbOri);renderRank()});
 document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.v)));
 document.querySelectorAll("#lanSub button").forEach(b=>b.addEventListener("click",()=>{F.lanSub=b.dataset.s;document.querySelectorAll("#lanSub button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));applyLan();renderAll()}));
 $("fCity").addEventListener("change",e=>{F.city=e.target.value;renderAll()});
-$("bReset").addEventListener("click",()=>{F.city="Bogotá";F.sel=new Set();F.camp=new Set();F.med=new Set();F.fmt=new Set();F.ori=new Set();F.viv=new Set();F.cmp="prev";$("fCity").value=F.city;$("fCmp").value="prev";buildDds();$("q").value="";qtxt="";preset("1");F.cityBefore=null;if(F.view==="ciu")F.view="inicio";setView("inicio")});
+$("bReset").addEventListener("click",()=>{F.city="Bogotá";F.sel=new Set();F.camp=new Set();F.med=new Set();F.fmt=new Set();F.ori=new Set();F.viv=new Set();F.cmp="prev";sbOri="";$("sOri").value="";$("sOri").classList.remove("on");$("fCity").value=F.city;$("fCmp").value="prev";buildDds();$("q").value="";qtxt="";preset("1");F.cityBefore=null;if(F.view==="ciu")F.view="inicio";setView("inicio")});
 $("evoSeg").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{evoM=b.dataset.m;syncSegs();renderEvo()}));
 $("mSeg").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{barM=b.dataset.m;syncSegs();renderMedios()}));
 $("tbl").addEventListener("click",e=>{const th=e.target.closest("th");if(th){const k=th.dataset.k;if(tblSort.k===k)tblSort.dir*=-1;else tblSort={k,dir:k==="k"||k==="cpl"||k==="cpm"?1:-1};renderTable()}});
