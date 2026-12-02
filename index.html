@@ -1524,13 +1524,14 @@ function annSummary(c){
   const metas=(A,ids)=>{const v=ids.map(i=>A[i]).filter(a=>hasD(a)&&a.Lp>0).map(a=>a.Lc/a.Lp);return{ok:v.filter(x=>x>=1).length,n:v.length}};
   const pctV=rows=>{const a=agg(rows),v=vs(rows);return a.L>0?v.L/a.L:null},cplV=(rows,f)=>{const a=agg(rows.filter(r=>f(r)));return a.Lk>=10?D.cpl(a):null};
   const cC=conc(rY),cCc=conc(Rc),cPc=conc(Pc),bY=best(AY),bP=best(AP),mY=metas(AY,[...Array(12).keys()]),mYc=metas(AY,com),mPc=metas(AP,com);
-  const pv=tY.L>0?vs(rY).L/tY.L:null,cv=cplV(rY,r=>r.v==="VIS"),cn=cplV(rY,r=>r.v==="NO VIS"),pvc=pctV(Rc),pvp=pctV(Pc),cvp=cplV(Pc,r=>r.v==="VIS");
+  const vA=vs(rY),nA=nv(rY),pv=tY.L>0?vA.L/tY.L:null,pn=tY.L>0?nA.L/tY.L:null,sinP=tY.L>0?1-(vA.L+nA.L)/tY.L:null,cv=cplV(rY,r=>r.v==="VIS"),cn=cplV(rY,r=>r.v==="NO VIS"),pvc=pctV(Rc),pvp=pctV(Pc),cvp=cplV(Pc,r=>r.v==="VIS"),pnf=rows=>{const a=agg(rows);return a.L>0?nv(rows).L/a.L:null},pnc=pnf(Rc),pnp=pnf(Pc),cnp=cplV(Pc,r=>r.v==="NO VIS");
   const cmp=(chipHtml,txt)=>hasP&&com.length?`<div class="d cmpl">${chipHtml}<span>${txt}</span></div>`:"";
   const t=(k,val,d,x)=>`<div><div class="k">${k}</div><div class="v">${val}</div><div class="d">${d}</div>${x||""}</div>`;
   $("bSum").innerHTML=
     t("Concentración de leads",ok(cC.v)?PC(cC.v,0):"—",cC.n?`Las 5 primeras de ${cC.n} iniciativas`:"Sin iniciativas",cmp(chipPP(cCc.v,cPc.v).replace(/chipd (up|dn)/,"chipd nt"),`${P} · mismos meses: <b>${ok(cPc.v)?PC(cPc.v,0):"s/d"}</b>`))+
     t("CPL mensual: mejor mes",bY?$$(bY.lo[0]):"—",bY?`${MESF[bY.lo[1]]} · el más alto fue ${MESF[bY.hi[1]]} (${$$(bY.hi[0])})`:"Sin meses con 10 leads o más",hasP?`<div class="d cmpl">${bY&&bP?chip(bY.lo[0],bP.lo[0],-1):'<span class="chipd nt">s/d</span>'}<span>${P} · mejor mes: <b>${bP?$$(bP.lo[0])+" ("+MESF[bP.lo[1]]+")":"s/d"}</b></span></div>`:"")+
-    t("Leads VIS",ok(pv)?PC(pv,0):"—",`CPL VIS ${$$(cv)} · No VIS ${$$(cn)}`,cmp(chipPP(pvc,pvp),`${P} · mismos meses: <b>${ok(pvp)?PC(pvp,0):"s/d"}</b> · CPL VIS <b>${$$(cvp)}</b>`))+
+    t("Leads VIS",ok(pv)?PC(pv,0):"—",`${N(vA.L)} leads · CPL ${$$(cv)}`,cmp(chipPP(pvc,pvp),`${P} · mismos meses: <b>${ok(pvp)?PC(pvp,0):"s/d"}</b> · CPL <b>${$$(cvp)}</b>`))+
+    t("Leads No VIS",ok(pn)?PC(pn,0):"—",`${N(nA.L)} leads · CPL ${$$(cn)}`+(ok(sinP)&&sinP>=.05?` · ${PC(sinP,0)} sin clasificar`:""),cmp(chipPP(pnc,pnp),`${P} · mismos meses: <b>${ok(pnp)?PC(pnp,0):"s/d"}</b> · CPL <b>${$$(cnp)}</b>`))+
     t("Meses con meta cumplida",mY.n?mY.ok+" de "+mY.n:"—",ok(D.cumpl(tY))?`Cumplimiento del año ${PC(D.cumpl(tY),0)}`:"Sin meta de leads",cmp('<span class="chipd nt">'+mYc.ok+" de "+mYc.n+"</span>",`${P} · mismos meses: <b>${mPc.n?mPc.ok+" de "+mPc.n:"s/d"}</b>`))}
 function annMedCards(){
   const c0=annCtx({noMed:1}),{Y,P,hasP,rY,rP,com}=c0,mo=r=>+r.ym.slice(5)-1,M=MED_M[aMedM];
