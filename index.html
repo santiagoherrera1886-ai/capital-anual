@@ -582,28 +582,32 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
 
 .logout-form{margin:0;flex:0 0 auto}.logout-btn{display:flex;align-items:center;gap:6px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 10px;font-weight:650;font-size:12px}.logout-btn:hover{background:rgba(255,255,255,.12)}@media(max-width:1100px){.logout-btn span{display:none}}@media(max-width:380px){.logout-btn{padding:7px}}
 
-/* Project identity: use the original local assets, with clear-space normalization. */
-.ri:not(.post):has(.avl){grid-template-columns:64px minmax(0,1fr) auto;gap:3px 9px;padding:9px 8px;align-items:center}
-.ri:not(.post) .av.avl{width:64px;height:48px;border-radius:8px;background:#fff;padding:3px;box-shadow:none;overflow:visible}
-.ri:not(.post) .av.avl img{width:100%;height:100%;padding:0;object-fit:contain;border-radius:0}
-.ri:not(.post):has(.avl) .nm{white-space:normal;overflow-wrap:anywhere;line-height:1.15;font-size:11px;font-weight:750;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+
+/* Project cards: editorial composition, preserving each original logo's aspect ratio. */
+.ri:not(.post):has(.avl){grid-template-columns:65px minmax(0,1fr) auto;gap:3px 8px;padding:8px 9px;align-items:center}
+.ri:not(.post) .av.avl{width:65px;height:46px;border-radius:7px;background:#fff;padding:5px;box-shadow:none;overflow:visible}
+.ri:not(.post) .av.avl img{display:block;width:100%;height:100%;min-width:0;min-height:0;padding:0;object-fit:contain;border-radius:0}
+.ri:not(.post):has(.avl) .nm{white-space:normal;overflow-wrap:normal;line-height:1.2;font-size:11px;font-weight:700;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .ri:not(.post):has(.avl) .mv{font-size:13px}
 .ri:not(.post):has(.avl) .sub{font-size:10px}
 .ri .av.avl b{top:-5px;left:-4px;z-index:2}
-#pcover .pbox{height:184px;padding:16px 24px;gap:22px;border-radius:17px;background:#032B44;isolation:isolate;border:1px solid #032B44}
-#pcover .pimg{width:58%;max-width:none;background-position:center 47%;mask-image:none;-webkit-mask-image:none;z-index:0}
-#pcover .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#032B44 0%,rgba(3,43,68,.45) 17%,transparent 45%);pointer-events:none}
-#pcover .plogo{width:166px;height:110px;padding:12px;border-radius:12px;z-index:1;box-shadow:0 4px 15px #00172533}
-#pcover .plogo img{width:100%;height:100%;object-fit:contain;display:block}
-#pcover .ptx{z-index:1;max-width:calc(49% - 166px);min-width:0}
-#pcover h2{font-size:clamp(20px,2.1vw,30px);line-height:1.1;font-weight:800;overflow-wrap:break-word;margin:5px 0 8px}
-#pcover .pmeta{color:#e1e9ed;font-size:12px;line-height:1.5}
-#pcover .pmeta .p-label{display:block;color:#D6D6D6;font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:650;margin-bottom:4px}
-#pcover .project-source{display:inline-block;font-size:10px;margin-top:9px;color:white;text-decoration:underline;text-underline-offset:3px}
-#pcover .photo-caption{position:absolute;bottom:8px;right:10px;z-index:2;color:#fff;background:#032b44b3;padding:4px 7px;font-size:9px;border-radius:4px;text-decoration:none}
-@media(max-width:1300px){#pcover .pbox{height:158px;padding:14px 18px;gap:16px}#pcover .plogo{width:136px;height:96px}#pcover .ptx{max-width:calc(52% - 136px)}}
-@media(max-width:900px){#pcover .pbox{height:160px;padding:14px;gap:12px}#pcover .plogo{width:112px;height:82px;padding:8px}#pcover .ptx{max-width:calc(57% - 112px)}#pcover .pimg{width:53%}#pcover h2{font-size:18px}}
-@media(max-width:600px){#pcover .pbox{height:auto;min-height:230px;align-items:center;padding:15px 12px 110px;gap:13px}#pcover .plogo{width:104px;height:76px}#pcover .ptx{max-width:none;flex:1}#pcover .pimg{top:auto;bottom:0;left:0;width:100%;height:108px;background-position:center 54%}#pcover .pimg::after{background:linear-gradient(180deg,#032B44,transparent 32%)}#pcover .photo-caption{bottom:6px}#pcover .project-source{margin-top:5px}}
+#pcover.on{margin-top:10px;margin-bottom:10px}
+#pcover .pbox{height:132px;display:grid;grid-template-columns:132px minmax(0,1fr) minmax(160px,300px);align-items:center;gap:20px;padding:12px 14px 12px 20px;border-radius:13px;background:#fff;border:1px solid var(--line);border-left:4px solid #00839C;color:#032B44;isolation:isolate;box-shadow:var(--shadow)}
+#pcover .plogo{width:132px;height:96px;padding:10px 12px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:none;border:0;border-radius:0;overflow:hidden}
+#pcover .plogo img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;display:block}
+#pcover .ptx{grid-column:2;grid-row:1;position:relative;max-width:none;min-width:0;padding-left:20px;border-left:1px solid #D6D6D6}
+#pcover h2{font-size:clamp(19px,1.7vw,26px);line-height:1.15;letter-spacing:-.025em;font-weight:750;color:#032B44;overflow-wrap:break-word;margin:5px 0}
+#pcover .pmeta{color:#666666;font-size:12px;line-height:1.4}
+#pcover .pmeta .p-label{display:block;color:#00839C;font-size:9px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+#pcover .project-source{display:inline-block;font-size:10px;margin-top:6px;color:#0468AF;text-decoration:none;font-weight:650}
+#pcover .project-source:hover{text-decoration:underline}
+#pcover .pimg{grid-column:3;grid-row:1;position:relative;inset:auto;width:100%;height:106px;max-width:none;overflow:hidden;border-radius:8px;mask-image:none;-webkit-mask-image:none;background:#f1f4f5;animation:none}
+#pcover .pimg img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 52%}
+#pcover .pimg::after{display:none}
+#pcover .photo-caption{position:absolute;bottom:16px;right:19px;z-index:2;color:#fff;background:#032B44b3;padding:4px 7px;font-size:9px;border-radius:4px;text-decoration:none}
+#pcover.in .pimg,#pcover.in .plogo,#pcover.in .ptx{animation:none}
+@media(max-width:1000px){#pcover .pbox{grid-template-columns:110px minmax(0,1fr) 190px;gap:14px;padding-left:12px}#pcover .plogo{width:110px;height:88px;padding:8px}#pcover .ptx{padding-left:13px}}
+@media(max-width:600px){#pcover .pbox{height:auto;min-height:116px;grid-template-columns:100px minmax(0,1fr);gap:10px;padding:12px}#pcover .plogo{width:100px;height:72px}#pcover h2{font-size:18px}#pcover .ptx{padding-left:10px}#pcover .pimg{grid-column:1/-1;grid-row:2;height:116px}#pcover .photo-caption{right:17px;bottom:17px}}
 
 </style>
 </head>
@@ -1279,46 +1283,25 @@ const PROJECT_PRESENTATION={
 "CENTRIKO":{name:"CENTRIKO HAYUELOS",location:"Hayuelos",url:"https://www.constructoracapital.com/lpage-m/217/centriko/9"},
 "URBANIA ECO":{name:"URBANIA ECO",location:"Fontibón",url:"https://www.constructoracapital.com/lpage/207/urbania-eco"}
 };
-const trimmedProjectLogos=new Map();
-function normalizeProjectLogo(img){
-  if(img.dataset.normalized==="1"||!img.complete||!img.naturalWidth)return;
-  img.dataset.normalized="1";
-  const source=img.getAttribute("src");if(!source||!source.startsWith("proj/"))return;
-  if(trimmedProjectLogos.has(source)){img.src=trimmedProjectLogos.get(source);return}
-  try{
-    const w=img.naturalWidth,h=img.naturalHeight,cv=document.createElement("canvas");cv.width=w;cv.height=h;
-    const ctx=cv.getContext("2d",{willReadFrequently:true});if(!ctx)return;ctx.drawImage(img,0,0);
-    const a=ctx.getImageData(0,0,w,h).data;
-    // Only trim white or transparent canvas; never recolor artwork.
-    const white=i=>a[i+3]<18||(a[i]>240&&a[i+1]>240&&a[i+2]>240);
-    const corners=[0,4*(w-1),4*w*(h-1),4*(w*h-1)];
-    if(corners.filter(white).length<3)return;
-    let x0=w,y0=h,x1=-1,y1=-1;
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(!white(4*(y*w+x))){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}
-    if(x1<x0||y1<y0)return;
-    const pad=Math.max(2,Math.ceil(Math.max(x1-x0,y1-y0)*.035));
-    x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);
-    if(x1-x0+1>=w*.96&&y1-y0+1>=h*.96)return;
-    const out=document.createElement("canvas");out.width=x1-x0+1;out.height=y1-y0+1;
-    out.getContext("2d").drawImage(cv,x0,y0,out.width,out.height,0,0,out.width,out.height);
-    const src=out.toDataURL("image/png");trimmedProjectLogos.set(source,src);img.src=src;
-  }catch(e){/* The original asset is always retained on failure. */}
+const PROJECT_MEDIA={"VIVOPARK":["1738868507_logo-vivopark2.webp","1738853585_cap-vpk-terraza-v2-baja.webp"],"VITA":["1786031743_vita-logo-pequeno.webp","1790268468_cap-vtt-lobby-baja.webp"],"LAGGO":["1757188571_belari-mediosimpresos-laggo-01.webp","1762904318_cap-lgo-aerea-especifica.webp"],"URBANIA TERRA":["1724858363_urbania-terra.webp","1740415843_8-parque-zona-kids-nova-v2.webp"],"CENTRIKO":["1664478717_aktivo-centriko_logo_mediosdigitales_centriko.webp","1765464314_cap-ctk-plazoleta-juegos-v2.webp"],"URBANIA ECO":["1651249139_urbania-eco.webp","1654869529_c5_eco_peatonal-interna-1---zona-infantil.webp"]};
+const projectOfficialAsset=(k,i)=>PROJECT_MEDIA[k]?"https://www.constructoracapital.com/web_datas/"+PROJECT_MEDIA[k][i]:null;
+function setProjectImage(img,primary,local){
+  img.onerror=()=>{img.onerror=null;if(local&&img.getAttribute("src")!==local)img.src=local;};
+  img.referrerPolicy="no-referrer";img.src=primary||local;
 }
-document.addEventListener("load",e=>{if(e.target instanceof HTMLImageElement&&e.target.matches(".av.avl img,#pcover .plogo img"))normalizeProjectLogo(e.target)},true);
-
 function avIni(k,i){const p=PROJ[k];
-  return p&&p.logo?`<span class="av avl"><img class="limg" data-fb="${esc(initials(k))}" src="${esc(p.logo)}" alt="" loading="lazy"><b>${i+1}</b></span>`:`<span class="av" style="background:${gradOf(k)}">${esc(initials(k))}<b>${i+1}</b></span>`}
+return p&&p.logo?`<span class="av avl"><img class="project-rank-logo" src="${esc(p.logo)}" alt="" loading="lazy"><b>${i+1}</b></span>`:`<span class="av" style="background:${gradOf(k)}">${esc(initials(k))}<b>${i+1}</b></span>`}
 let pcKey=null;
 function renderPortada(){
   const el=$("pcover"),k=F.sel.size===1?[...F.sel][0]:null,p=k&&PROJ[k],next=p&&p.foto?k:null;
   if(next===pcKey)return;
   pcKey=next;
   if(!next){el.classList.remove("on","in");return}
-  el.querySelector(".pimg").style.backgroundImage=`url("${p.foto}")`;
-  const lg=el.querySelector(".plogo img");lg.dataset.normalized="0";lg.src=p.logo;lg.alt="Logo de "+k;if(lg.complete)normalizeProjectLogo(lg);
+  const pic=el.querySelector(".pimg");let im=pic.querySelector("img");if(!im){im=document.createElement("img");pic.append(im)}im.alt="Imagen de referencia de "+k;setProjectImage(im,projectOfficialAsset(k,1),p.foto);
+  const lg=el.querySelector(".plogo img");lg.alt="Logo de "+k;setProjectImage(lg,projectOfficialAsset(k,0),p.logo);
   const info=PROJECT_PRESENTATION[k]||{};el.querySelector("h2").textContent=info.name||k;
   const meta=el.querySelector(".pmeta");meta.innerHTML='<span class="p-label">Proyecto inmobiliario</span>'+esc(p.ciudad)+(info.location&&info.location!==p.ciudad?' · '+esc(info.location):'')+(info.url?'<br><a class="project-source" href="'+esc(info.url)+'" target="_blank" rel="noopener noreferrer">Ver proyecto oficial ↗</a>':'');
-  let photo=el.querySelector(".photo-caption");if(!photo){photo=document.createElement("a");photo.className="photo-caption";photo.target="_blank";photo.rel="noopener noreferrer";el.querySelector(".pbox").append(photo)}photo.href=p.foto;photo.textContent="Ver imagen completa ↗";
+  let photo=el.querySelector(".photo-caption");if(!photo){photo=document.createElement("a");photo.className="photo-caption";photo.target="_blank";photo.rel="noopener noreferrer";el.querySelector(".pbox").append(photo)}photo.href=p.foto;photo.textContent="Imagen de referencia ↗";im.onload=()=>{photo.href=im.currentSrc||p.foto};
   el.classList.remove("in");void el.offsetWidth;el.classList.add("on","in")}
 let paintIni=()=>{};
 function buildIniDd(host){
@@ -1342,7 +1325,7 @@ function buildIniDd(host){
   p.addEventListener("click",e=>e.stopPropagation());
   p.append(q,list,row);w.append(b,p);host.append(w);paintIni()}
 function renderAll(){
-  computeMA();const a=renderResumen();renderFlow(a);renderEvo();if(F.view==="ciu")renderCiu();if(F.view==="cpl")renderCplSec();if(F.view==="mar")renderMarca();if(F.view==="anu")renderAnual();if(F.view==="anu2")renderAnual2();renderMedios();renderCum();renderTable();renderInv();renderInvCharts();renderInsights(a);renderRank();renderPortada();document.querySelectorAll(".av.avl img").forEach(normalizeProjectLogo);paintIni();renderBanner(a);syncSegs();
+  computeMA();const a=renderResumen();renderFlow(a);renderEvo();if(F.view==="ciu")renderCiu();if(F.view==="cpl")renderCplSec();if(F.view==="mar")renderMarca();if(F.view==="anu")renderAnual();if(F.view==="anu2")renderAnual2();renderMedios();renderCum();renderTable();renderInv();renderInvCharts();renderInsights(a);renderRank();renderPortada();paintIni();renderBanner(a);syncSegs();
   if(typeof applyTitles==="function")applyTitles();
   $("perBtn").innerHTML=(F.from===F.to?ymLabel(F.from):ymLabel(F.from)+" – "+ymLabel(F.to))+" ▾"}
 
