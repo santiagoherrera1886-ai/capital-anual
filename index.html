@@ -689,7 +689,7 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
   <div class="card c12 only-anu2 abar" id="bBar"></div>
   <div class="card hcard auto-h bare c12 only-anu2" style="--h:168px"><div class="strip" id="bKpi"></div></div>
   <div class="card hcard auto-h bare c12 only-anu2"><div class="mk" id="bSum"></div></div>
-  <div class="card hcard c12 only-anu2" style="--h:350px"><div class="ph"><div><h3>Inversión por medio y mes</h3><span class="sub" id="bSub"></span></div><div class="phr"><button type="button" class="mtg" id="bMixCmp" aria-pressed="false" title="Mostrar junto a cada mes el mismo mes del año anterior, por medio">vs. año anterior</button></div></div><div class="legend" id="bMixL"></div><div class="chart" id="bMix"></div></div>
+  <div class="card hcard c12 only-anu2" style="--h:350px"><div class="ph"><div><h3 id="bMixT">Inversión por medio y mes</h3><span class="sub" id="bSub"></span></div><div class="phr"><div class="seg" id="bMixSeg" role="group" aria-label="Métrica de la gráfica por medio"></div><button type="button" class="mtg" id="bMixCmp" aria-pressed="false" title="Mostrar junto a cada mes el mismo mes del año anterior, por medio">vs. año anterior</button></div></div><div class="legend" id="bMixL"></div><div class="chart" id="bMix"></div></div>
   <div class="card hcard auto-h c12 only-anu2"><div class="ph"><div><h3>Medios del año</h3><span class="sub" id="bEcoSub"></span></div><div class="phr"><div class="seg" id="bMedSeg" role="group" aria-label="Métrica de los medios"></div><button type="button" class="mtg" id="bMedTr" aria-expanded="false" aria-controls="bMtr" title="Mostrar u ocultar la tendencia mensual de cada medio">Tendencia<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="scr eco" id="bEco"></div><div class="mtr" id="bMtr"><div class="mtr-w"><div class="mtr-h" id="bMtrH"></div><div class="mtr-g" id="bMtrG"></div></div></div><div class="scr tw" style="margin-top:14px"><table class="mtb" id="bMed"></table></div></div>
   <div class="card hcard c7 only-anu2" style="--h:560px"><div class="ph"><div><h3>Iniciativas del año</h3><span class="sub" id="bIniSub"></span></div></div><div class="scr tw"><table class="mtb" id="bIni"></table></div></div>
   <div class="card hcard c5 only-anu2" style="--h:560px"><div class="ph"><div><h3>Bogotá vs Medellín</h3><span class="sub">Leads por mes y resumen anual</span></div><div class="phr"><button type="button" class="mtg" id="bCityCmp" aria-pressed="false" title="Superponer el año anterior de cada ciudad y mostrar la variación en la tabla">Año anterior</button></div></div><div class="legend" id="bCityL"></div><div class="chart" id="bCityC" style="flex:0 0 220px"></div><div class="scr tw"><table class="mtb" id="bCityT"></table></div></div>
@@ -1556,6 +1556,9 @@ function annMedCards(){
   meds.forEach(m=>{const ra=by[m],rb=rP.filter(r=>r.m===m),cur=xs.map((_,i)=>mon(ra,i)),pri=xs.map((_,i)=>mon(rb,i)),v=M.v(agg(ra));$("bmv"+m).textContent=ok(v)?M.f(v):"";
     annChart($("bm"+m),{label:M.n()+" mensual de "+m,height:150,mt:10,ml:46,mr:10,ticks:3,x:xs.map(q=>q[0]),xfull:xf,yfmt:M.f,lfmt:M.f,tfmt:M.f,zero:!!M.add,peaks:false,series:[{name:M.n()+" "+Y,kind:"line",color:MC[m]||MC.Otro,area:1,dots:false,v:cur}].concat(pri.some(x=>x!=null)?[{name:M.n()+" "+P,kind:"line",color:C.plan,ghost:1,dash:1,dots:false,v:pri}]:[])})})}
 document.addEventListener("click",e=>{if(e.target.closest("#bMedTr")){aMedTr=!aMedTr;try{localStorage.setItem("capital.amedtr",aMedTr?"1":"0")}catch(_){}annMedCards()}});
+const BMIX={inv:{n:"Inversión",v:a=>a.inv,y:$M,t:$$,add:1},L:{n:"Leads",v:a=>a.L,y:NK,t:N,add:1},im:{n:"Impresiones",v:a=>a.im,y:NK,t:N,add:1},cl:{n:"Clics",v:a=>a.cl,y:NK,t:N,add:1},cpl:{n:"CPL",v:a=>D.cpl(a),y:$$,t:$$,min:1},cpc:{n:"CPC",v:a=>D.cpc(a),y:$$,t:$$},ctr:{n:"CTR",v:a=>D.ctr(a),y:v=>PC(v,1),t:v=>PC(v,2)}};
+let bMixM="inv";try{const q=localStorage.getItem("capital.bmixm");if(q&&BMIX[q])bMixM=q}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest("#bMixSeg button");if(b){bMixM=b.dataset.m;try{localStorage.setItem("capital.bmixm",bMixM)}catch(_){}renderAnual2()}});
 let bMixCmpOn=false;try{bMixCmpOn=localStorage.getItem("capital.bmixcmp")==="1"}catch(e){}
 document.addEventListener("click",e=>{if(e.target.closest("#bMixCmp")){bMixCmpOn=!bMixCmpOn;try{localStorage.setItem("capital.bmixcmp",bMixCmpOn?"1":"0")}catch(_){}renderAnual2()}});
 /* barras apiladas por medio: año actual (pleno) junto al anterior (translúcido) */
@@ -1564,7 +1567,7 @@ function pairStack(host,o){
   const tot=(set,i)=>o.meds.reduce((q,k)=>q+(set[k.name][i]||0),0);let mx=0;for(let i=0;i<n;i++)mx=Math.max(mx,tot(o.cur,i),tot(o.pri,i));
   const ticks=niceTicks(0,mx||1,4),y1=ticks[ticks.length-1],Yv=v=>m.t+ih-v/y1*ih,bw=iw/n,bar=Math.max(4,Math.min(24,bw*.36)),gp=2,X0=i=>m.l+bw*i+bw/2;
   let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Inversión por medio y mes, año actual frente al anterior"><defs><pattern id="hz3" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="7" fill="rgba(139,150,187,.28)"/></pattern></defs>`;
-  ticks.forEach(t=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Yv(t)}" y2="${Yv(t)}" stroke="${t===0?C.axis:C.grid}" ${t===0?"":'stroke-dasharray="2 4"'}/><text x="${m.l-8}" y="${Yv(t)+4}" text-anchor="end" font-size="10.5" fill="${C.ink3}">${$M(t)}</text>`});
+  ticks.forEach(t=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Yv(t)}" y2="${Yv(t)}" stroke="${t===0?C.axis:C.grid}" ${t===0?"":'stroke-dasharray="2 4"'}/><text x="${m.l-8}" y="${Yv(t)+4}" text-anchor="end" font-size="10.5" fill="${C.ink3}">${o.yf(t)}</text>`});
   const sg=d=>(d>=0?"+":"−")+nf0.format(Math.abs(d)*100)+"%";
   for(let i=0;i<n;i++){const tc=tot(o.cur,i),tp=tot(o.pri,i);if(bw>=30||i%2===0||i===n-1)g+=`<text x="${X0(i)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="${C.ink2}">${o.x[i]}</text>`;
     if(!tc&&!tp&&o.gaps.includes(i)){g+=`<rect x="${m.l+bw*i+3}" y="${m.t}" width="${bw-6}" height="${ih}" rx="6" fill="url(#hz3)" opacity=".7"/><text x="${X0(i)}" y="${Yv(0)-6}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${C.ink3}">s/d</text>`;continue}
@@ -1573,23 +1576,35 @@ function pairStack(host,o){
   g+=`<rect id="cb" x="0" y="${m.t}" width="${bw}" height="${ih}" rx="6" fill="${C.blue}" opacity=".07" style="display:none"/><rect id="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/></svg>`;
   host.innerHTML=g;const tip=tipEl(host),svg=host.querySelector("svg"),cb=svg.querySelector("#cb"),hit=svg.querySelector("#hit");
   const mv=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*(W/r.width);let i=Math.floor((px-m.l)/bw);i=Math.max(0,Math.min(n-1,i));cb.setAttribute("x",m.l+bw*i);cb.style.display="";
-    const rows=[];o.meds.forEach(md=>{const c=o.cur[md.name][i]||0,p=o.pri[md.name][i]||0;if(!c&&!p)return;rows.push({name:md.name,value:`${c?$M(c):"—"} · ${p?$M(p):"—"}${c&&p?" ("+sg(c/p-1)+")":""}`,color:md.color})});
-    const tc=tot(o.cur,i),tp=tot(o.pri,i);rows.push({name:"Total",value:`${tc?$M(tc):"—"} · ${tp?$M(tp):"—"}${tc&&tp?" ("+sg(tc/tp-1)+")":""}`,color:C.ink});
+    const rows=[];o.meds.forEach(md=>{const c=o.cur[md.name][i]||0,p=o.pri[md.name][i]||0;if(!c&&!p)return;rows.push({name:md.name,value:`${c?o.tf(c):"—"} · ${p?o.tf(p):"—"}${c&&p?" ("+sg(c/p-1)+")":""}`,color:md.color})});
+    const tc=tot(o.cur,i),tp=tot(o.pri,i);rows.push({name:"Total",value:`${tc?o.tf(tc):"—"} · ${tp?o.tf(tp):"—"}${tc&&tp?" ("+sg(tc/tp-1)+")":""}`,color:C.ink});
     showTip(host,tip,X0(i),`${o.mfull[i]} · ${o.Y} frente a ${o.P}`,rows)};
   hit.addEventListener("mousemove",mv);hit.addEventListener("mouseleave",()=>{cb.style.display="none";tip.style.opacity=0});hit.addEventListener("touchstart",e=>mv(e.touches[0]),{passive:true});hit.addEventListener("touchmove",e=>mv(e.touches[0]),{passive:true})}
 function renderAnual2(){
   const c=annCtx();annBar("bBar",c);annKpi(c,"bKpi");annSummary(c);annMedCards();const {Y,P,AY,AP,mY,rY,rP,tY}=c;
   const xs=MESL,xf=MESL.map((m,i)=>MESF[i][0].toUpperCase()+MESF[i].slice(1)+" "+Y),gaps=[...Array(12).keys()].filter(i=>!mY.includes(i)&&i<=Math.max(...mY,0));
   const meds=["Google","Meta","TikTok","YouTube","LinkedIn","Otro"].filter(m=>rY.some(r=>r.m===m&&r.inv>0));
-  /* mix mensual de inversión por medio (barras apiladas) */
-  $("bMixL").innerHTML=legendHtml(meds.map(m=>[m,MC[m]||C.blue,"bar"]));
-  const mm=m=>byMonth(rY.filter(r=>r.m===m)).map(a=>a&&a.inv>0?a.inv:0);
-  const mmP=m=>byMonth(rP.filter(r=>r.m===m)).map(a=>a&&a.inv>0?a.inv:0),cmpMix=bMixCmpOn&&c.hasP;
+  /* gráfica por medio y mes: métrica elegible; apiladas si suma, líneas si es razón */
+  const MX=BMIX[bMixM]||BMIX.inv,cmpMix=bMixCmpOn&&c.hasP,medClr=m=>MC[m]||C.blue;
+  $("bMixT").textContent=MX.n+" por medio y mes";
+  $("bMixSeg").innerHTML=Object.entries(BMIX).map(([k,o])=>`<button type="button" data-m="${k}" aria-pressed="${k===bMixM}">${o.n}</button>`).join("");
+  const val=(rows,m,i)=>{const r=rows.filter(x=>x.m===m&&+x.ym.slice(5)-1===i);if(!r.length)return MX.add?0:null;const a=agg(r),v=MX.v(a);return ok(v)&&!(MX.min&&a.Lk<10)&&(!MX.add||v>0)?v:(MX.add?0:null)};
+  const ser=(rows,m)=>xs.map((_,i)=>val(rows,m,i));
   $("bMixCmp").setAttribute("aria-pressed",String(cmpMix));$("bMixCmp").disabled=!c.hasP;$("bMixCmp").textContent=c.hasP?"vs. "+P:"Sin año previo";
-  if(cmpMix){const sw=(col,op)=>`<i style="background:${col};opacity:${op};height:10px;width:10px;border-radius:3px;vertical-align:0;${op<1?"border:1px solid "+col:""}"></i>`;
-    $("bMixL").innerHTML=legendHtml(meds.map(m=>[m,MC[m]||C.blue,"bar"]))+`<span style="margin-left:14px">${sw(C.ink,1)}${Y} pleno</span><span>${sw(C.ink,.3)}${P} translúcido (a la izquierda)</span>`;
-    pairStack($("bMix"),{Y,P,gaps,x:xs,mfull:MESF.map(q=>q[0].toUpperCase()+q.slice(1)),meds:meds.map(m=>({name:m,color:MC[m]||C.blue})),cur:Object.fromEntries(meds.map(m=>[m,mm(m)])),pri:Object.fromEntries(meds.map(m=>[m,mmP(m)]))})}
-  else   annChart($("bMix"),{label:"Inversión por medio y mes",x:xs,xfull:xf,gaps,stack:1,peaks:false,yfmt:$M,lfmt:$M,tfmt:$M,series:meds.map(m=>({name:m,kind:"bar",color:MC[m]||C.blue,v:mm(m)})),extraTip:i=>[{name:"Total",value:$M(AY[i]?AY[i].inv:0),color:C.ink}]});
+  const sw=(col,op)=>`<i style="background:${col};opacity:${op};height:10px;width:10px;border-radius:3px;vertical-align:0;${op<1?"border:1px solid "+col:""}"></i>`;
+  const mfull=MESF.map(q=>q[0].toUpperCase()+q.slice(1));
+  if(MX.add&&cmpMix){
+    $("bMixL").innerHTML=legendHtml(meds.map(m=>[m,medClr(m),"bar"]))+`<span style="margin-left:14px">${sw(C.ink,1)}${Y} pleno</span><span>${sw(C.ink,.3)}${P} translúcido (a la izquierda)</span>`;
+    pairStack($("bMix"),{Y,P,gaps,x:xs,mfull,yf:MX.y,tf:MX.t,meds:meds.map(m=>({name:m,color:medClr(m)})),cur:Object.fromEntries(meds.map(m=>[m,ser(rY,m)])),pri:Object.fromEntries(meds.map(m=>[m,ser(rP,m)]))})}
+  else if(MX.add){
+    $("bMixL").innerHTML=legendHtml(meds.map(m=>[m,medClr(m),"bar"]));
+    const S=meds.map(m=>ser(rY,m));
+    annChart($("bMix"),{label:MX.n+" por medio y mes",x:xs,xfull:xf,gaps,stack:1,peaks:false,yfmt:MX.y,lfmt:MX.y,tfmt:MX.t,series:meds.map((m,k)=>({name:m,kind:"bar",color:medClr(m),v:S[k]})),extraTip:i=>[{name:"Total",value:MX.t(S.reduce((q,a)=>q+(a[i]||0),0)),color:C.ink}]})}
+  else{
+    $("bMixL").innerHTML=legendHtml(meds.map(m=>[m,medClr(m)]))+(cmpMix?`<span style="margin-left:14px">${sw(C.ink,1)}${Y} línea continua</span><span><i style="background:transparent;border-top:2px dashed ${C.ink3};height:0;width:16px"></i>${P} punteada</span>`:"");
+    const lines=meds.map(m=>({name:m,kind:"line",color:medClr(m),dots:true,noEnd:1,v:ser(rY,m)}));
+    if(cmpMix)meds.forEach(m=>lines.push({name:m+" "+P,kind:"line",color:medClr(m),ghost:1,dash:1,dots:false,noEnd:1,v:ser(rP,m)}));
+    annChart($("bMix"),{label:MX.n+" por medio y mes",x:xs,xfull:xf,gaps,peaks:false,zero:false,yfmt:MX.y,lfmt:MX.y,tfmt:MX.t,series:lines})}
   /* iniciativas */
   const ini={};rY.forEach(r=>{(ini[r.i]||(ini[r.i]=[])).push(r)});const iniP={};rP.forEach(r=>{(iniP[r.i]||(iniP[r.i]=[])).push(r)});
   const IL=Object.entries(ini).map(([k,v])=>({k,a:agg(v),p:iniP[k]?agg(iniP[k]):null})).filter(x=>x.a.L>0||x.a.inv>0).sort((x,y)=>y.a.L-x.a.L||y.a.inv-x.a.inv);
