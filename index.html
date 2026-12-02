@@ -583,31 +583,48 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
 .logout-form{margin:0;flex:0 0 auto}.logout-btn{display:flex;align-items:center;gap:6px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 10px;font-weight:650;font-size:12px}.logout-btn:hover{background:rgba(255,255,255,.12)}@media(max-width:1100px){.logout-btn span{display:none}}@media(max-width:380px){.logout-btn{padding:7px}}
 
 
-/* Project cards: editorial composition, preserving each original logo's aspect ratio. */
-.ri:not(.post):has(.avl){grid-template-columns:65px minmax(0,1fr) auto;gap:3px 8px;padding:8px 9px;align-items:center}
-.ri:not(.post) .av.avl{width:65px;height:46px;border-radius:7px;background:#fff;padding:5px;box-shadow:none;overflow:visible}
-.ri:not(.post) .av.avl img{display:block;width:100%;height:100%;min-width:0;min-height:0;padding:0;object-fit:contain;border-radius:0}
-.ri:not(.post):has(.avl) .nm{white-space:normal;overflow-wrap:normal;line-height:1.2;font-size:11px;font-weight:700;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.ri:not(.post):has(.avl) .mv{font-size:13px}
-.ri:not(.post):has(.avl) .sub{font-size:10px}
-.ri .av.avl b{top:-5px;left:-4px;z-index:2}
-#pcover.on{margin-top:10px;margin-bottom:10px}
-#pcover .pbox{height:132px;display:grid;grid-template-columns:132px minmax(0,1fr) minmax(160px,300px);align-items:center;gap:20px;padding:12px 14px 12px 20px;border-radius:13px;background:#fff;border:1px solid var(--line);border-left:4px solid #00839C;color:#032B44;isolation:isolate;box-shadow:var(--shadow)}
-#pcover .plogo{width:132px;height:96px;padding:10px 12px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:none;border:0;border-radius:0;overflow:hidden}
-#pcover .plogo img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;display:block}
-#pcover .ptx{grid-column:2;grid-row:1;position:relative;max-width:none;min-width:0;padding-left:20px;border-left:1px solid #D6D6D6}
-#pcover h2{font-size:clamp(19px,1.7vw,26px);line-height:1.15;letter-spacing:-.025em;font-weight:750;color:#032B44;overflow-wrap:break-word;margin:5px 0}
-#pcover .pmeta{color:#666666;font-size:12px;line-height:1.4}
-#pcover .pmeta .p-label{display:block;color:#00839C;font-size:9px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
-#pcover .project-source{display:inline-block;font-size:10px;margin-top:6px;color:#0468AF;text-decoration:none;font-weight:650}
+
+/* Capital project workspace: one continuous surface for project identity and KPIs. */
+#rank{padding:0 8px 8px}
+#rank:has(.avl){margin:0 8px 10px;padding:0;background:#fff;border-radius:9px;scrollbar-color:#b4c6ca transparent}
+#rank:has(.avl) .ri:not(.post){grid-template-columns:60px minmax(0,1fr) auto;gap:4px 7px;margin:0;padding:10px 8px;border:0;border-bottom:1px solid #e3e9eb;border-radius:0;background:#fff;color:#032B44;box-shadow:none;align-items:center}
+#rank:has(.avl) .ri:not(.post):hover{background:#f3f8f9}
+#rank:has(.avl) .ri:not(.post)[aria-pressed="true"]{background:#e5f2f4;box-shadow:inset 3px 0 #00839C}
+#rank .ri:not(.post) .av.avl{width:60px;height:43px;border:0;border-radius:0;background:none;box-shadow:none;padding:3px 2px;overflow:visible}
+#rank .ri:not(.post) .av.avl img{width:100%;height:100%;object-fit:contain;padding:0;border-radius:0;mix-blend-mode:multiply}
+#rank .ri:not(.post) .av.avl b{top:-5px;left:-3px;min-width:14px;height:14px;font-size:8px;background:#032B44;border:0;color:white;z-index:2}
+#rank:has(.avl) .ri:not(.post) .nm{white-space:normal;overflow-wrap:normal;line-height:1.2;font-size:10.5px;font-weight:700}
+#rank:has(.avl) .ri:not(.post) .mv{font-size:13px;color:#032B44!important}
+#rank:has(.avl) .ri:not(.post) .sub{font-size:9.5px;color:#666}
+#rank:has(.avl) .ri:not(.post) .bar{height:2px;background:#e0e8eb;margin-top:3px}
+#rank:has(.avl) .ri:not(.post) .bar i{background:#00839C}
+#rank:has(.avl) .ri:not(.post) .bar u{background:#666}
+#rank:has(.avl) .tag{color:#032B44;background:#e8eff1}
+#resumen.project-active{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden;box-shadow:var(--shadow)}
+#resumen.project-active #pcover{margin:0;border-bottom:1px solid var(--line);transition:none}
+#resumen.project-active #pcover .pbox{height:122px;padding:0;gap:0;border:0;border-radius:0;display:grid;grid-template-columns:minmax(0,1fr) 42%;background:#f5f9f9;color:#032B44;isolation:isolate;overflow:hidden}
+#pcover .project-identity{display:flex;align-items:center;min-width:0;padding:15px 22px;gap:22px;grid-row:1;grid-column:1;position:relative;z-index:1}
+#pcover .plogo{flex:none;width:125px;height:77px;background:none;border:0;border-radius:0;padding:0;box-shadow:none;display:flex;align-items:center;justify-content:center}
+#pcover .plogo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;display:block}
+#pcover .ptx{min-width:0;max-width:none;padding-left:18px;border-left:1px solid #cbd9dc}
+#pcover h2{font-size:clamp(18px,1.7vw,25px);font-weight:750;line-height:1.12;letter-spacing:-.025em;color:#032B44;margin:4px 0 5px;overflow-wrap:break-word}
+#pcover .pmeta{color:#666;font-size:11px;line-height:1.45}
+#pcover .p-label{display:block;color:#00839C;font-size:9px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+#pcover .project-source{font-size:10px;color:#0468AF;text-decoration:none;font-weight:600;display:inline-block;margin-top:5px}
 #pcover .project-source:hover{text-decoration:underline}
-#pcover .pimg{grid-column:3;grid-row:1;position:relative;inset:auto;width:100%;height:106px;max-width:none;overflow:hidden;border-radius:8px;mask-image:none;-webkit-mask-image:none;background:#f1f4f5;animation:none}
+#pcover .pimg{grid-row:1;grid-column:2;position:relative;inset:auto;width:100%;height:100%;max-width:none;border-radius:0;overflow:hidden;mask-image:none;-webkit-mask-image:none;background:#e3ebec;animation:none}
 #pcover .pimg img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 52%}
-#pcover .pimg::after{display:none}
-#pcover .photo-caption{position:absolute;bottom:16px;right:19px;z-index:2;color:#fff;background:#032B44b3;padding:4px 7px;font-size:9px;border-radius:4px;text-decoration:none}
+#pcover .pimg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#f5f9f9 0%,rgba(245,249,249,0) 12%)}
+#pcover .photo-caption{position:absolute;bottom:7px;right:10px;z-index:2;color:#fff;background:#032B44a6;padding:3px 6px;font-size:8px;border-radius:3px;text-decoration:none}
 #pcover.in .pimg,#pcover.in .plogo,#pcover.in .ptx{animation:none}
-@media(max-width:1000px){#pcover .pbox{grid-template-columns:110px minmax(0,1fr) 190px;gap:14px;padding-left:12px}#pcover .plogo{width:110px;height:88px;padding:8px}#pcover .ptx{padding-left:13px}}
-@media(max-width:600px){#pcover .pbox{height:auto;min-height:116px;grid-template-columns:100px minmax(0,1fr);gap:10px;padding:12px}#pcover .plogo{width:100px;height:72px}#pcover h2{font-size:18px}#pcover .ptx{padding-left:10px}#pcover .pimg{grid-column:1/-1;grid-row:2;height:116px}#pcover .photo-caption{right:17px;bottom:17px}}
+#resumen.project-active .strip{margin:0;gap:0;grid-template-columns:minmax(220px,265px) minmax(0,1fr);align-items:stretch}
+#resumen.project-active .strip .hero{border:0;border-radius:0;box-shadow:none;padding:13px 16px;background:#032B44}
+#resumen.project-active .sc{gap:0;margin:0;background:#fff;align-items:stretch}
+#resumen.project-active .scard{border:0;border-right:1px solid #e0e6e8;border-radius:0;box-shadow:none;padding:14px 11px 8px}
+#resumen.project-active .scard:last-child{border-right:0}
+#resumen.project-active .scard svg.sp{margin-top:10px}
+@media(max-width:1100px){#resumen.project-active .strip{grid-template-columns:1fr}#resumen.project-active .scard{border-bottom:1px solid #e0e6e8}#pcover .project-identity{padding:12px 14px;gap:12px}#pcover .plogo{width:100px;height:65px}#pcover .ptx{padding-left:12px}}
+@media(max-width:600px){#resumen.project-active #pcover .pbox{height:auto;min-height:0;grid-template-columns:1fr;grid-template-rows:auto 120px}#pcover .project-identity{grid-row:1;grid-column:1;padding:13px}#pcover .pimg{grid-row:2;grid-column:1;height:120px}#pcover .pimg::after{background:linear-gradient(180deg,#f5f9f9,transparent 15%)}#pcover .photo-caption{bottom:7px}#pcover h2{font-size:18px}}
 
 </style>
 </head>
@@ -667,8 +684,8 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
 <div id="loading">Cargando datos…</div>
 <div id="content" style="display:none">
 
-<div id="pcover" aria-live="polite"><div class="pclip"><div class="pbox"><div class="pimg"></div><div class="plogo"><img alt=""></div><div class="ptx"><h2></h2><div class="pmeta"></div></div></div></div></div>
 <section id="resumen" style="padding-top:0">
+<div id="pcover" aria-live="polite"><div class="pclip"><div class="pbox"><div class="project-identity"><div class="plogo"><img alt=""></div><div class="ptx"><h2></h2><div class="pmeta"></div></div></div><div class="pimg"></div></div></div></div>
   <div class="strip"><div class="hero" id="hero"></div><div class="sc" id="sc"></div></div>
 </section>
 
@@ -913,7 +930,7 @@ function renderResumen(){
     hl=`<div class="lb">CPL promedio</div><div class="hv">${$$(cp)}</div><div class="hm"><span>${chip(cp,D.cpl(ap),-1)}</span><span class="dsub">${cmpLbl()}</span></div><div class="meter"><i style="width:${pl&&cp?Math.min(100,pl/cp*50):0}%;background:${gap!=null&&gap<=0?"#6ef0a0":"#ffb36b"}"></i><u></u></div><div class="hm"><span>CPL planeado <b>${$$(pl)}</b></span><span>${gap==null?"":(gap<=0?"▼ ":"▲ ")+nf1.format(Math.abs(gap)*100)+"% "+(gap<=0?"por debajo del plan":"por encima del plan")}</span></div>`}
   else{const lb=ALC()?"Impresiones":"Leads",pl=planOf(a);
     hl=`<div class="lb">${lb}</div><div class="hv">${N(main(a))}</div><div class="hm"><span>${chip(main(a),main(ap),1)}</span><span class="dsub">${cmpLbl()}</span></div><div class="meter"><i style="width:${Math.min(100,(cu||0)*50)}%;background:${col==="#22a85a"?"#6ef0a0":col==="#e8a100"?"#ffd36b":"#ff9b9b"}"></i><u></u></div><div class="hm"><span>Meta <b>${N(pl)}</b></span><span>${cu==null?"Sin meta":PC(cu,1)+" · "+semTxt(cu)}</span></div>`}
-  $("hero").innerHTML=`<div class="eb">${esc(view)}</div><div class="hct">${F.view==="ciu"?"Bogotá vs Medellín":esc(city)} · ${per}</div><div class="hl" title="${esc(desc)}">${hl}</div>`;
+  $("hero").innerHTML=`<div class="eb">${esc(nsel===1?"Resultados del proyecto":view)}</div><div class="hct">${F.view==="ciu"?"Bogotá vs Medellín":esc(city)} · ${per}</div><div class="hl" title="${esc(desc)}">${hl}</div>`;
   const ej=D.ejec(a);
   const gR=(r,mode,txt)=>{if(!ok(r))return `<div class="prog"></div><div class="pl">${txt||"Sin meta"}</div>`;const w=Math.min(r,1.5)/1.5*100,col=mode==="hi"?semColor(r):mode==="lo"?(r<=1?C.good:r<=1.15?C.warn:C.bad):(r>1.05?C.warn:C.blue);return `<div class="prog"><i style="width:${w}%;background:${col}"></i><u style="left:66.7%"></u></div><div class="pl">${txt}</div>`};
   const gG=(fn,cur,fmt)=>{const arr=sparkSeries(fn).filter(ok);if(arr.length<2||!ok(cur))return '<div class="prog"></div><div class="pl">Sin historial</div>';const mn=Math.min(...arr),mx=Math.max(...arr),p=Math.max(0,Math.min(1,(cur-mn)/((mx-mn)||1)));return `<div class="prog"><i style="width:${Math.max(5,p*100)}%"></i></div><div class="pl">12 m: ${fmt(mn)} – ${fmt(mx)}</div>`};
@@ -1294,6 +1311,7 @@ return p&&p.logo?`<span class="av avl"><img class="project-rank-logo" src="${esc
 let pcKey=null;
 function renderPortada(){
   const el=$("pcover"),k=F.sel.size===1?[...F.sel][0]:null,p=k&&PROJ[k],next=p&&p.foto?k:null;
+  const active=!!next&&!["anu","anu2","mar","ciu"].includes(F.view);$("resumen").classList.toggle("project-active",active);
   if(next===pcKey)return;
   pcKey=next;
   if(!next){el.classList.remove("on","in");return}
