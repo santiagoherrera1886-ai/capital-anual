@@ -583,6 +583,7 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
 .logout-form{margin:0;flex:0 0 auto}.logout-btn{display:flex;align-items:center;gap:6px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 10px;font-weight:650;font-size:12px}.logout-btn:hover{background:rgba(255,255,255,.12)}@media(max-width:1100px){.logout-btn span{display:none}}@media(max-width:380px){.logout-btn{padding:7px}}
 
 /* --- Nico: filtro por medio, cuadro de inversiones, origen en barra lateral, VIS --- */
+.mk .cmpl{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);flex-wrap:wrap}.mk .cmpl b{color:var(--ink)}
 .mcard .pv{font-size:11px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:5px;margin-top:2px}.mcard .pv b{color:var(--ink)}
 .mcard{cursor:pointer;transition:opacity .2s,box-shadow .2s}.mcard.on{box-shadow:0 0 0 2px var(--c),0 10px 24px rgba(3,43,68,.18)}.mcard.dim{opacity:.5}.mcard.dim:hover{opacity:1}.mcard:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .invw{container-type:inline-size;overflow-x:hidden!important}
@@ -1516,17 +1517,21 @@ function mixTable(rY,rP,key,label,hasP,P,order){
   return `<thead><tr><th class="l" style="text-align:left">${label}</th><th>Inversión</th><th>% mix</th>${hasP?`<th>% ${P}</th>`:""}<th>Leads</th><th>CPL</th>${hasP?`<th>CPL ${P}</th>`:""}</tr></thead><tbody>${L.map(x=>`<tr><td class="l" style="text-align:left"><span class="dot" style="background:${MC[x.k]||C.blue}"></span>${esc(x.k||"—")}</td><td>${x.a.inv>0?$M(x.a.inv):"—"}</td><td>${PC(x.a.inv/tY,0)}<span class="bar"><i style="width:${x.a.inv/tY*100}%"></i></span></td>${hasP?`<td>${x.b.inv>0?PC(x.b.inv/tP,0):"—"}</td>`:""}<td>${x.a.L>0?N(x.a.L):"—"}</td><td>${$$(x.a.Lk>=10?D.cpl(x.a):null)}</td>${hasP?`<td>${$$(x.b.Lk>=10?D.cpl(x.b):null)}</td>`:""}</tr>`).join("")}</tbody>`}
 let aMedM="L",aMedTr=false;try{aMedTr=localStorage.getItem("capital.amedtr")==="1"}catch(e){}
 function annSummary(c){
-  const {Y,P,AY,rY,tY}=c,vs=rows=>agg(rows.filter(r=>r.v==="VIS")),nv=rows=>agg(rows.filter(r=>r.v==="NO VIS"));
-  const by={};rY.forEach(r=>{(by[r.i]||(by[r.i]=[])).push(r)});const IL=Object.values(by).map(v=>agg(v)).filter(a=>a.L>0).sort((x,y)=>y.L-x.L),top5=IL.slice(0,5).reduce((s,a)=>s+a.L,0);
-  const cp=AY.map((a,i)=>[hasD(a)&&a.Lk>=10?D.cpl(a):null,i]).filter(x=>x[0]!=null),lo=cp.length?cp.reduce((a,b)=>b[0]<a[0]?b:a):null,hi=cp.length?cp.reduce((a,b)=>b[0]>a[0]?b:a):null;
-  const cum=AY.map(a=>hasD(a)&&a.Lp>0?a.Lc/a.Lp:null).filter(v=>v!=null),okm=cum.filter(v=>v>=1).length;
-  const v=vs(rY),n=nv(rY),pv=tY.L>0?v.L/tY.L:null,cv=v.Lk>=10?D.cpl(v):null,cn=n.Lk>=10?D.cpl(n):null;
-  const t=(k,val,d)=>`<div><div class="k">${k}</div><div class="v">${val}</div><div class="d">${d}</div></div>`;
+  const {Y,P,AY,AP,rY,rP,tY,com,hasP}=c,mo=r=>+r.ym.slice(5)-1,vs=rows=>agg(rows.filter(r=>r.v==="VIS")),nv=rows=>agg(rows.filter(r=>r.v==="NO VIS"));
+  const Rc=rY.filter(r=>com.includes(mo(r))),Pc=rP.filter(r=>com.includes(mo(r)));
+  const conc=rows=>{const by={};rows.forEach(r=>{(by[r.i]||(by[r.i]=[])).push(r)});const L=Object.values(by).map(v=>agg(v)).filter(a=>a.L>0).sort((x,y)=>y.L-x.L),t=L.reduce((s,a)=>s+a.L,0);return{n:L.length,v:t>0?L.slice(0,5).reduce((s,a)=>s+a.L,0)/t:null}};
+  const best=A=>{const cp=A.map((a,i)=>[hasD(a)&&a.Lk>=10?D.cpl(a):null,i]).filter(x=>x[0]!=null);return cp.length?{lo:cp.reduce((a,b)=>b[0]<a[0]?b:a),hi:cp.reduce((a,b)=>b[0]>a[0]?b:a)}:null};
+  const metas=(A,ids)=>{const v=ids.map(i=>A[i]).filter(a=>hasD(a)&&a.Lp>0).map(a=>a.Lc/a.Lp);return{ok:v.filter(x=>x>=1).length,n:v.length}};
+  const pctV=rows=>{const a=agg(rows),v=vs(rows);return a.L>0?v.L/a.L:null},cplV=(rows,f)=>{const a=agg(rows.filter(r=>f(r)));return a.Lk>=10?D.cpl(a):null};
+  const cC=conc(rY),cCc=conc(Rc),cPc=conc(Pc),bY=best(AY),bP=best(AP),mY=metas(AY,[...Array(12).keys()]),mYc=metas(AY,com),mPc=metas(AP,com);
+  const pv=tY.L>0?vs(rY).L/tY.L:null,cv=cplV(rY,r=>r.v==="VIS"),cn=cplV(rY,r=>r.v==="NO VIS"),pvc=pctV(Rc),pvp=pctV(Pc),cvp=cplV(Pc,r=>r.v==="VIS");
+  const cmp=(chipHtml,txt)=>hasP&&com.length?`<div class="d cmpl">${chipHtml}<span>${txt}</span></div>`:"";
+  const t=(k,val,d,x)=>`<div><div class="k">${k}</div><div class="v">${val}</div><div class="d">${d}</div>${x||""}</div>`;
   $("bSum").innerHTML=
-    t("Concentración de leads",IL.length?PC(top5/(tY.L||1),0):"—",IL.length?`Las 5 primeras de ${IL.length} iniciativas`:"Sin iniciativas")+
-    t("CPL mensual: mejor mes",lo?$$(lo[0]):"—",lo?`${MESF[lo[1]]} · el más alto fue ${MESF[hi[1]]} (${$$(hi[0])})`:"Sin meses con 10 leads o más")+
-    t("Leads VIS",ok(pv)?PC(pv,0):"—",`CPL VIS ${$$(cv)} · No VIS ${$$(cn)}`)+
-    t("Meses con meta cumplida",cum.length?okm+" de "+cum.length:"—",ok(D.cumpl(tY))?`Cumplimiento del año ${PC(D.cumpl(tY),0)}`:"Sin meta de leads")}
+    t("Concentración de leads",ok(cC.v)?PC(cC.v,0):"—",cC.n?`Las 5 primeras de ${cC.n} iniciativas`:"Sin iniciativas",cmp(chipPP(cCc.v,cPc.v).replace(/chipd (up|dn)/,"chipd nt"),`${P} · mismos meses: <b>${ok(cPc.v)?PC(cPc.v,0):"s/d"}</b>`))+
+    t("CPL mensual: mejor mes",bY?$$(bY.lo[0]):"—",bY?`${MESF[bY.lo[1]]} · el más alto fue ${MESF[bY.hi[1]]} (${$$(bY.hi[0])})`:"Sin meses con 10 leads o más",hasP?`<div class="d cmpl">${bY&&bP?chip(bY.lo[0],bP.lo[0],-1):'<span class="chipd nt">s/d</span>'}<span>${P} · mejor mes: <b>${bP?$$(bP.lo[0])+" ("+MESF[bP.lo[1]]+")":"s/d"}</b></span></div>`:"")+
+    t("Leads VIS",ok(pv)?PC(pv,0):"—",`CPL VIS ${$$(cv)} · No VIS ${$$(cn)}`,cmp(chipPP(pvc,pvp),`${P} · mismos meses: <b>${ok(pvp)?PC(pvp,0):"s/d"}</b> · CPL VIS <b>${$$(cvp)}</b>`))+
+    t("Meses con meta cumplida",mY.n?mY.ok+" de "+mY.n:"—",ok(D.cumpl(tY))?`Cumplimiento del año ${PC(D.cumpl(tY),0)}`:"Sin meta de leads",cmp('<span class="chipd nt">'+mYc.ok+" de "+mYc.n+"</span>",`${P} · mismos meses: <b>${mPc.n?mPc.ok+" de "+mPc.n:"s/d"}</b>`))}
 function annMedCards(){
   const c0=annCtx({noMed:1}),{Y,P,hasP,rY,rP,com}=c0,mo=r=>+r.ym.slice(5)-1,M=MED_M[aMedM];
   const dirOf={L:1,inv:0,cpl:-1,cpc:-1,cpm:-1,ctr:1};
