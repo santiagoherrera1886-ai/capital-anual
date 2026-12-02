@@ -626,6 +626,48 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
 @media(max-width:1100px){#resumen.project-active .strip{grid-template-columns:1fr}#resumen.project-active .scard{border-bottom:1px solid #e0e6e8}#pcover .project-identity{padding:12px 14px;gap:12px}#pcover .plogo{width:100px;height:65px}#pcover .ptx{padding-left:12px}}
 @media(max-width:600px){#resumen.project-active #pcover .pbox{height:auto;min-height:0;grid-template-columns:1fr;grid-template-rows:auto 120px}#pcover .project-identity{grid-row:1;grid-column:1;padding:13px}#pcover .pimg{grid-row:2;grid-column:1;height:120px}#pcover .pimg::after{background:linear-gradient(180deg,#f5f9f9,transparent 15%)}#pcover .photo-caption{bottom:7px}#pcover h2{font-size:18px}}
 
+
+/* Integrated project masthead v2 — tested layout: identity, primary KPI, photography. */
+#resumen.project-active #pcover .pbox{height:auto;min-height:164px;grid-template-columns:minmax(170px,1fr) minmax(225px,1.35fr) minmax(230px,1.8fr);align-items:stretch;background:#fff}
+#pcover .project-identity{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:15px 22px}
+#pcover .plogo{width:138px;max-width:100%;height:58px;margin-bottom:7px}
+#pcover .ptx{padding:0;border:0}
+#pcover h2{font-size:clamp(16px,1.4vw,21px);margin:3px 0 4px;letter-spacing:-.035em}
+#pcover .p-label{display:none}
+#pcover .project-source{margin-top:5px}
+#pcover .pimg{grid-column:3;grid-row:1;height:100%;min-height:164px}
+#pcover .pimg img{position:absolute;inset:0;object-fit:cover;object-position:50% 52%}
+#pcover .pimg::after{display:none}
+#pcover .photo-caption{bottom:8px;right:10px}
+#resumen.project-active #pcover #hero{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;align-self:center;min-width:0;margin:8px 0;background:#fff;color:#032B44;border:0;border-left:1px solid #e0e6e8;border-radius:0;box-shadow:none;padding:12px 22px;gap:5px;overflow:visible}
+#resumen.project-active #hero .eb{display:none}
+#resumen.project-active #hero .hct{font-size:11px;font-weight:700;color:#00839C;line-height:1.25}
+#resumen.project-active #hero .hl{position:relative;background:none;backdrop-filter:none;border:0;border-radius:0;padding:0}
+#resumen.project-active #hero .hl .lb{font-size:10px;color:#666;letter-spacing:.13em}
+#resumen.project-active #hero .hv{color:#032B44;font-size:clamp(30px,3vw,43px);font-weight:800;line-height:1;margin:5px 0}
+#resumen.project-active #hero .hm{font-size:11px;color:#666;gap:6px;justify-content:space-between}
+#resumen.project-active #hero .dsub{color:#666}
+#resumen.project-active #hero .chipd.up{background:#e4f3e9;color:#167c41}
+#resumen.project-active #hero .chipd.dn{background:#fdebec;color:#b62e35}
+#resumen.project-active #hero .chipd.nt{background:#f0f2f3;color:#666}
+#resumen.project-active #hero .meter{height:6px;margin:9px 0 7px;background:#e4eaec}
+#resumen.project-active #hero .meter u{background:#898989}
+#resumen.project-active #hero .meter i[style*="#6ef0a0"]{background:#1a9a52!important}
+#resumen.project-active #hero .meter i[style*="#ffd36b"],#resumen.project-active #hero .meter i[style*="#ffb36b"]{background:#c98500!important}
+#resumen.project-active #hero .meter i[style*="#ff9b9b"]{background:#d83c43!important}
+#resumen.project-active .strip{display:block;margin:0}
+#resumen.project-active .sc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#resumen.project-active .scard{padding:14px 13px 9px;border-bottom:0;min-width:0}
+#resumen.project-active .scard .lb{font-size:9.5px;letter-spacing:.08em}
+#resumen.project-active .scard .v{font-size:clamp(16px,1.45vw,22px);white-space:normal;overflow-wrap:anywhere}
+#resumen.project-active .scard .pl{font-size:10px;line-height:1.25}
+#resumen.project-active .scard svg.sp{width:100%;margin:8px 0 0;height:26px}
+#rank:has(.avl) .ri:not(.post) .mv[style*="#6ef0a0"]{color:#167c41!important}
+#rank:has(.avl) .ri:not(.post) .mv[style*="#ffd36b"]{color:#946400!important}
+#rank:has(.avl) .ri:not(.post) .mv[style*="#ff9b9b"]{color:#b62e35!important}
+@media(max-width:1250px){#resumen.project-active #pcover .pbox{grid-template-columns:minmax(155px,.95fr) minmax(185px,1.2fr) minmax(170px,1.35fr)}#pcover .project-identity{padding:13px 15px}#resumen.project-active #pcover #hero{padding:10px 14px}#resumen.project-active .sc{grid-template-columns:repeat(3,minmax(0,1fr))}#resumen.project-active .scard{border-bottom:1px solid #e0e6e8}}
+@media(max-width:620px){#resumen.project-active #pcover .pbox{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 135px;min-height:0}#pcover .project-identity{grid-row:1;grid-column:1;padding:12px;gap:0}#pcover .plogo{max-width:112px;height:50px}#pcover h2{font-size:15px}#pcover .pmeta{font-size:10px}#resumen.project-active #pcover #hero{grid-column:2;grid-row:1;padding:9px 11px;margin:8px 0}#resumen.project-active #hero .hv{font-size:30px}#resumen.project-active #hero .hm{font-size:10px}#pcover .pimg{grid-column:1/-1;grid-row:2;height:135px;min-height:0}#resumen.project-active .sc{grid-template-columns:repeat(2,minmax(0,1fr))}#resumen.project-active .scard{padding:12px}#resumen.project-active .scard .v{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -1311,7 +1353,11 @@ return p&&p.logo?`<span class="av avl"><img class="project-rank-logo" src="${esc
 let pcKey=null;
 function renderPortada(){
   const el=$("pcover"),k=F.sel.size===1?[...F.sel][0]:null,p=k&&PROJ[k],next=p&&p.foto?k:null;
-  const active=!!next&&!["anu","anu2","mar","ciu"].includes(F.view);$("resumen").classList.toggle("project-active",active);
+  const active=!!next&&!["anu","anu2","mar","ciu"].includes(F.view);
+  const resumen=$("resumen"),hero=$("hero"),strip=resumen.querySelector(".strip"),pbox=el.querySelector(".pbox"),picSlot=el.querySelector(".pimg");
+  resumen.classList.toggle("project-active",active);
+  if(active&&hero.parentElement!==pbox)pbox.insertBefore(hero,picSlot);
+  if(!active&&hero.parentElement!==strip)strip.insertBefore(hero,$("sc"));
   if(next===pcKey)return;
   pcKey=next;
   if(!next){el.classList.remove("on","in");return}
