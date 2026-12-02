@@ -685,10 +685,10 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
   <div class="card c12 only-anu"><div class="ph"><div><h3>Cómo se calcula y qué tan completo está</h3><span class="sub">Definiciones, cobertura y chequeos de la página</span></div></div><div id="aDef"></div></div>
   <!-- Anual p2 -->
   <div class="card c12 only-anu2 abar" id="bBar"></div>
-  <div class="card hcard auto-h c12 only-anu2" style="--h:186px"><div class="ph"><div><h3>Medios del año</h3><span class="sub" id="bEcoSub"></span></div></div><div class="scr eco" id="bEco"></div></div>
-  <div class="card hcard c7 only-anu2" style="--h:350px"><div class="ph"><div><h3>Inversión por medio y mes</h3><span class="sub" id="bSub"></span></div></div><div class="legend" id="bMixL"></div><div class="chart" id="bMix"></div></div>
-  <div class="card hcard c5 only-anu2" style="--h:350px"><div class="ph"><div><h3>Mix y eficiencia por medio</h3><span class="sub">Participación de la inversión y CPL del año</span></div></div><div class="scr tw"><table class="mtb" id="bMed"></table></div></div>
-  <div class="card hcard c12 only-anu2" style="--h:250px"><div class="ph"><div><h3>CPL mensual por medio</h3><span class="sub">Mismo eje de lectura por medio · línea punteada = año anterior</span></div></div><div class="smg" id="bCpl"></div></div>
+  <div class="card hcard auto-h bare c12 only-anu2" style="--h:168px"><div class="strip" id="bKpi"></div></div>
+  <div class="card hcard auto-h bare c12 only-anu2"><div class="mk" id="bSum"></div></div>
+  <div class="card hcard c12 only-anu2" style="--h:350px"><div class="ph"><div><h3>Inversión por medio y mes</h3><span class="sub" id="bSub"></span></div></div><div class="legend" id="bMixL"></div><div class="chart" id="bMix"></div></div>
+  <div class="card hcard auto-h c12 only-anu2"><div class="ph"><div><h3>Medios del año</h3><span class="sub" id="bEcoSub"></span></div><div class="phr"><div class="seg" id="bMedSeg" role="group" aria-label="Métrica de los medios"></div><button type="button" class="mtg" id="bMedTr" aria-expanded="false" aria-controls="bMtr" title="Mostrar u ocultar la tendencia mensual de cada medio">Tendencia<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="scr eco" id="bEco"></div><div class="mtr" id="bMtr"><div class="mtr-w"><div class="mtr-h" id="bMtrH"></div><div class="mtr-g" id="bMtrG"></div></div></div><div class="scr tw" style="margin-top:14px"><table class="mtb" id="bMed"></table></div></div>
   <div class="card hcard c7 only-anu2" style="--h:560px"><div class="ph"><div><h3>Iniciativas del año</h3><span class="sub" id="bIniSub"></span></div></div><div class="scr tw"><table class="mtb" id="bIni"></table></div></div>
   <div class="card hcard c5 only-anu2" style="--h:560px"><div class="ph"><div><h3>Bogotá vs Medellín</h3><span class="sub">Leads por mes y resumen anual</span></div><div class="phr"><button type="button" class="mtg" id="bCityCmp" aria-pressed="false" title="Superponer el año anterior de cada ciudad y mostrar la variación en la tabla">Año anterior</button></div></div><div class="legend" id="bCityL"></div><div class="chart" id="bCityC" style="flex:0 0 220px"></div><div class="scr tw"><table class="mtb" id="bCityT"></table></div></div>
   <div class="card hcard c6 only-anu2" style="--h:300px"><div class="ph"><div><h3>Por estrategia</h3><span class="sub">La taxonomía cambió entre años: compara con cuidado</span></div></div><div class="scr tw"><table class="mtb" id="bEst"></table></div></div>
@@ -1513,29 +1513,51 @@ function mixTable(rY,rP,key,label,hasP,P,order){
   const tY=rY.reduce((s,r)=>s+r.inv,0)||1,tP=rP.reduce((s,r)=>s+r.inv,0)||1,keys=[...new Set(rY.map(r=>r[key]).concat(rP.map(r=>r[key])))];
   const L=keys.map(k=>{const a=agg(rY.filter(r=>r[key]===k)),b=agg(rP.filter(r=>r[key]===k));return{k,a,b}}).filter(x=>x.a.inv>0||x.b.inv>0).sort((x,y)=>y.a.inv-x.a.inv);
   return `<thead><tr><th class="l" style="text-align:left">${label}</th><th>Inversión</th><th>% mix</th>${hasP?`<th>% ${P}</th>`:""}<th>Leads</th><th>CPL</th>${hasP?`<th>CPL ${P}</th>`:""}</tr></thead><tbody>${L.map(x=>`<tr><td class="l" style="text-align:left"><span class="dot" style="background:${MC[x.k]||C.blue}"></span>${esc(x.k||"—")}</td><td>${x.a.inv>0?$M(x.a.inv):"—"}</td><td>${PC(x.a.inv/tY,0)}<span class="bar"><i style="width:${x.a.inv/tY*100}%"></i></span></td>${hasP?`<td>${x.b.inv>0?PC(x.b.inv/tP,0):"—"}</td>`:""}<td>${x.a.L>0?N(x.a.L):"—"}</td><td>${$$(x.a.Lk>=10?D.cpl(x.a):null)}</td>${hasP?`<td>${$$(x.b.Lk>=10?D.cpl(x.b):null)}</td>`:""}</tr>`).join("")}</tbody>`}
+let aMedM="L",aMedTr=false;try{aMedTr=localStorage.getItem("capital.amedtr")==="1"}catch(e){}
+function annSummary(c){
+  const {Y,P,AY,rY,tY}=c,vs=rows=>agg(rows.filter(r=>r.v==="VIS")),nv=rows=>agg(rows.filter(r=>r.v==="NO VIS"));
+  const by={};rY.forEach(r=>{(by[r.i]||(by[r.i]=[])).push(r)});const IL=Object.values(by).map(v=>agg(v)).filter(a=>a.L>0).sort((x,y)=>y.L-x.L),top5=IL.slice(0,5).reduce((s,a)=>s+a.L,0);
+  const cp=AY.map((a,i)=>[hasD(a)&&a.Lk>=10?D.cpl(a):null,i]).filter(x=>x[0]!=null),lo=cp.length?cp.reduce((a,b)=>b[0]<a[0]?b:a):null,hi=cp.length?cp.reduce((a,b)=>b[0]>a[0]?b:a):null;
+  const cum=AY.map(a=>hasD(a)&&a.Lp>0?a.Lc/a.Lp:null).filter(v=>v!=null),okm=cum.filter(v=>v>=1).length;
+  const v=vs(rY),n=nv(rY),pv=tY.L>0?v.L/tY.L:null,cv=v.Lk>=10?D.cpl(v):null,cn=n.Lk>=10?D.cpl(n):null;
+  const t=(k,val,d)=>`<div><div class="k">${k}</div><div class="v">${val}</div><div class="d">${d}</div></div>`;
+  $("bSum").innerHTML=
+    t("Concentración de leads",IL.length?PC(top5/(tY.L||1),0):"—",IL.length?`Las 5 primeras de ${IL.length} iniciativas`:"Sin iniciativas")+
+    t("CPL mensual: mejor mes",lo?$$(lo[0]):"—",lo?`${MESF[lo[1]]} · el más alto fue ${MESF[hi[1]]} (${$$(hi[0])})`:"Sin meses con 10 leads o más")+
+    t("Leads VIS",ok(pv)?PC(pv,0):"—",`CPL VIS ${$$(cv)} · No VIS ${$$(cn)}`)+
+    t("Meses con meta cumplida",cum.length?okm+" de "+cum.length:"—",ok(D.cumpl(tY))?`Cumplimiento del año ${PC(D.cumpl(tY),0)}`:"Sin meta de leads")}
 function annMedCards(){
-  const c0=annCtx({noMed:1}),{Y,P,hasP,rY,rP,com}=c0,mo=r=>+r.ym.slice(5)-1,by={},pb={};
-  rY.forEach(r=>{(by[r.m]||(by[r.m]=[])).push(r)});rP.filter(r=>com.includes(mo(r))).forEach(r=>{(pb[r.m]||(pb[r.m]=[])).push(r)});
-  const cm=com.length?rY.filter(r=>com.includes(mo(r))):[],cby={};cm.forEach(r=>{(cby[r.m]||(cby[r.m]=[])).push(r)});
-  const list=Object.entries(by).map(([k,v])=>({k,a:agg(v)})).filter(x=>x.a.inv>0||x.a.L>0).sort((p,q)=>q.a.inv-p.a.inv),totI=list.reduce((s,x)=>s+x.a.inv,0)||1,totL=list.reduce((s,x)=>s+x.a.L,0)||1,mx=Math.max(...list.map(x=>x.a.L),1);
-  $("bEcoSub").textContent=`${Y} · leads por medio${hasP?" · variación vs. "+P+" con los mismos meses":""} · clic para filtrar`;
-  $("bEco").innerHTML=list.length?list.map(x=>{const a=x.a,col=MC[x.k]||MC.Otro,on=F.med.has(x.k),ch=hasP&&pb[x.k]&&cby[x.k]?chip(agg(cby[x.k]).L,agg(pb[x.k]).L,1):"";
-    return `<div class="mcard${on?" on":""}${F.med.size&&!on?" dim":""}" role="button" tabindex="0" aria-pressed="${on}" data-med="${esc(x.k)}" style="--c:${col}" title="${esc(x.k)} · Clic para ${on?"quitar el filtro":"filtrar por este medio"}"><span class="logo"><img class="limg" data-fb="${esc(x.k.slice(0,1))}" src="logos/${esc(x.k.toLowerCase())}.png" alt="" loading="lazy"></span><div class="mn" style="color:${col}">${esc(x.k)} <em>${PC(a.inv/totI,0)} inv.</em></div><div class="mv"><span class="num">${N(a.L)}</span><small>leads</small></div><div class="tr"><i style="width:${Math.max(3,a.L/mx*100)}%"></i></div><div class="ms"><span class="cx">Inversión ${$M(a.inv)} · CPL ${$$(a.Lk>=10?D.cpl(a):null)}</span>${ch}</div></div>`}).join(""):'<div class="empty">Sin datos con estos filtros</div>'}
+  const c0=annCtx({noMed:1}),{Y,P,hasP,rY,rP,com}=c0,mo=r=>+r.ym.slice(5)-1,M=MED_M[aMedM];
+  const dirOf={L:1,inv:0,cpl:-1,cpc:-1,cpm:-1,ctr:1};
+  $("bMedSeg").innerHTML=Object.entries(MED_M).map(([k,o])=>`<button type="button" data-m="${k}" aria-pressed="${k===aMedM}">${o.n()}</button>`).join("");
+  $("bMedSeg").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{aMedM=b.dataset.m;annMedCards()}));
+  const by={},pb={},cb={};rY.forEach(r=>{(by[r.m]||(by[r.m]=[])).push(r)});
+  rY.filter(r=>com.includes(mo(r))).forEach(r=>{(cb[r.m]||(cb[r.m]=[])).push(r)});rP.filter(r=>com.includes(mo(r))).forEach(r=>{(pb[r.m]||(pb[r.m]=[])).push(r)});
+  const list=Object.entries(by).map(([k,v])=>({k,a:agg(v)})).filter(x=>x.a.inv>0||x.a.L>0).sort((p,q)=>q.a.inv-p.a.inv),totI=list.reduce((s,x)=>s+x.a.inv,0)||1,totV=M.add?list.reduce((s,x)=>s+(M.v(x.a)||0),0)||1:1,vals=list.map(x=>M.v(x.a)).filter(v=>ok(v)&&v>0),mxV=Math.max(...vals,1);
+  $("bEcoSub").textContent=`${Y} · ${M.n().toLowerCase()} por medio${hasP?" · variación vs. "+P+" con los mismos meses":""} · clic para filtrar`;
+  $("bEco").innerHTML=list.length?list.map(x=>{const a=x.a,col=MC[x.k]||MC.Otro,on=F.med.has(x.k),v=M.v(a),share=M.add?(v||0)/totV:(ok(v)?v/mxV:0),em=M.add?PC(share,0):PC(a.inv/totI,0)+" inv.";
+    const pa=pb[x.k]&&cb[x.k]?M.v(agg(pb[x.k])):null,ca=cb[x.k]?M.v(agg(cb[x.k])):null,ch=hasP&&ok(pa)&&ok(ca)&&pa!==0?chip(ca,pa,dirOf[aMedM]):"";
+    const ctx=aMedM==="inv"?`${N(a.L)} leads`:`Inversión ${$M(a.inv)}`;
+    return `<div class="mcard${on?" on":""}${F.med.size&&!on?" dim":""}" role="button" tabindex="0" aria-pressed="${on}" data-med="${esc(x.k)}" style="--c:${col}" title="${esc(x.k)} · Clic para ${on?"quitar el filtro":"filtrar por este medio"}"><span class="logo"><img class="limg" data-fb="${esc(x.k.slice(0,1))}" src="logos/${esc(x.k.toLowerCase())}.png" alt="" loading="lazy"></span><div class="mn" style="color:${col}">${esc(x.k)} <em>${em}</em></div><div class="mv"><span class="num">${ok(v)?M.f(v):"s/d"}</span><small>${M.n().toLowerCase()}</small></div><div class="tr"><i style="width:${Math.max(3,share*100)}%"></i></div><div class="ms"><span class="cx">${ctx}</span>${ch}</div></div>`}).join(""):'<div class="empty">Sin datos con estos filtros</div>';
+  $("bMed").innerHTML=mixTable(rY,rP,"m","Medio",hasP,P);
+  /* tendencia mensual por medio (desplegable) */
+  const box=$("bMtr"),bt=$("bMedTr");bt.setAttribute("aria-expanded",aMedTr);box.classList.toggle("on",aMedTr);
+  if(!aMedTr)return;
+  const meds=list.filter(x=>x.k!=="Otro").slice(0,4).map(x=>x.k),xs=MESL,xf=MESL.map((m,i)=>MESF[i][0].toUpperCase()+MESF[i].slice(1)+" "+Y);
+  const mon=(rows,i)=>{const r=rows.filter(x=>mo(x)===i);if(!r.length)return null;const a=agg(r),v=M.v(a);if(!ok(v))return null;if(aMedM==="cpl"&&a.Lk<10)return null;return v};
+  $("bMtrH").textContent=`${Y} · ${M.n()} por mes.`+(hasP?` Línea punteada: ${P}.`:"");
+  $("bMtrG").innerHTML=meds.map(m=>`<div class="sm"><div class="sm-h"><span class="dot" style="background:${MC[m]||MC.Otro}"></span><b>${esc(m)}</b><span class="sub" id="bmv${esc(m)}"></span></div><div class="chart" id="bm${esc(m)}"></div></div>`).join("")||'<div class="empty">Sin datos</div>';
+  meds.forEach(m=>{const ra=by[m],rb=rP.filter(r=>r.m===m),cur=xs.map((_,i)=>mon(ra,i)),pri=xs.map((_,i)=>mon(rb,i)),v=M.v(agg(ra));$("bmv"+m).textContent=ok(v)?M.f(v):"";
+    annChart($("bm"+m),{label:M.n()+" mensual de "+m,height:150,mt:10,ml:46,mr:10,ticks:3,x:xs.map(q=>q[0]),xfull:xf,yfmt:M.f,lfmt:M.f,tfmt:M.f,zero:!!M.add,peaks:false,series:[{name:M.n()+" "+Y,kind:"line",color:MC[m]||MC.Otro,area:1,dots:false,v:cur}].concat(pri.some(x=>x!=null)?[{name:M.n()+" "+P,kind:"line",color:C.plan,ghost:1,dash:1,dots:false,v:pri}]:[])})})}
+document.addEventListener("click",e=>{if(e.target.closest("#bMedTr")){aMedTr=!aMedTr;try{localStorage.setItem("capital.amedtr",aMedTr?"1":"0")}catch(_){}annMedCards()}});
 function renderAnual2(){
-  const c=annCtx();annBar("bBar",c);annMedCards();const {Y,P,AY,AP,mY,rY,rP,tY}=c;
+  const c=annCtx();annBar("bBar",c);annKpi(c,"bKpi");annSummary(c);annMedCards();const {Y,P,AY,AP,mY,rY,rP,tY}=c;
   const xs=MESL,xf=MESL.map((m,i)=>MESF[i][0].toUpperCase()+MESF[i].slice(1)+" "+Y),gaps=[...Array(12).keys()].filter(i=>!mY.includes(i)&&i<=Math.max(...mY,0));
   const meds=["Google","Meta","TikTok","YouTube","LinkedIn","Otro"].filter(m=>rY.some(r=>r.m===m&&r.inv>0));
   /* mix mensual de inversión por medio (barras apiladas) */
   $("bMixL").innerHTML=legendHtml(meds.map(m=>[m,MC[m]||C.blue,"bar"]));
   const mm=m=>byMonth(rY.filter(r=>r.m===m)).map(a=>a&&a.inv>0?a.inv:0);
   annChart($("bMix"),{label:"Inversión por medio y mes",x:xs,xfull:xf,gaps,stack:1,peaks:false,yfmt:$M,lfmt:$M,tfmt:$M,series:meds.map(m=>({name:m,kind:"bar",color:MC[m]||C.blue,v:mm(m)})),extraTip:i=>[{name:"Total",value:$M(AY[i]?AY[i].inv:0),color:C.ink}]});
-  $("bMed").innerHTML=mixTable(rY,rP,"m","Medio",c.hasP,P);
-  /* CPL por medio: múltiplos pequeños */
-  const cm=["Google","Meta","TikTok","YouTube"].filter(m=>rY.some(r=>r.m===m));
-  $("bCpl").innerHTML=cm.map(m=>`<div class="sm"><div class="sm-h"><span class="dot" style="background:${MC[m]}"></span><b>${m}</b><span class="sub" id="smv${m}"></span></div><div class="chart" id="sm${m}"></div></div>`).join("")||'<div class="empty">Sin datos</div>';
-  cm.forEach(m=>{const a=byMonth(rY.filter(r=>r.m===m)),b=byMonth(rP.filter(r=>r.m===m)),f=A=>A.map(x=>hasD(x)&&x.Lk>=10?D.cpl(x):null),ta=agg(rY.filter(r=>r.m===m));
-    $("smv"+m).textContent="CPL año "+$$(D.cpl(ta));
-    annChart($("sm"+m),{label:"CPL mensual "+m,height:150,mt:10,ml:46,mr:10,ticks:3,x:xs.map(s=>s[0]),xfull:xf,yfmt:$$,lfmt:$$,tfmt:$$,zero:false,peaks:false,series:[{name:"CPL "+Y,kind:"line",color:MC[m],area:1,dots:false,v:f(a)}].concat(c.hasP?[{name:"CPL "+P,kind:"line",color:PRIOR,ghost:1,dash:1,dots:false,v:f(b)}]:[])})});
   /* iniciativas */
   const ini={};rY.forEach(r=>{(ini[r.i]||(ini[r.i]=[])).push(r)});const iniP={};rP.forEach(r=>{(iniP[r.i]||(iniP[r.i]=[])).push(r)});
   const IL=Object.entries(ini).map(([k,v])=>({k,a:agg(v),p:iniP[k]?agg(iniP[k]):null})).filter(x=>x.a.L>0||x.a.inv>0).sort((x,y)=>y.a.L-x.a.L||y.a.inv-x.a.inv);
