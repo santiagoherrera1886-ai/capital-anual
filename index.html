@@ -395,8 +395,8 @@ body[data-dark] select{background:var(--card2)!important;color:var(--ink)!import
 .editing [data-te]{outline:1px dashed #0468af;outline-offset:2px;border-radius:4px;cursor:text;min-width:40px}#mGasSeg{display:none!important}.editing #mGasSeg{display:inline-flex!important}
 .riw{position:relative}.plk{position:absolute;right:8px;top:8px;z-index:3;width:24px;height:24px;border-radius:8px;background:#fff;color:#00839c;font-weight:900;display:grid;place-items:center;text-decoration:none;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.ri.post .av{position:relative;overflow:hidden}.ri.post .av .limg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ptb .plg{width:14px;height:14px;object-fit:contain;vertical-align:-2px;margin-right:4px;background:#fff;border-radius:3px;padding:1px}.av .plogo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px;background:#fff;border-radius:inherit}
-#eco{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;grid-auto-rows:minmax(100px,1fr)!important;gap:20px 10px!important}
-.hcard.auto-h{height:auto!important;min-height:0;overflow:visible}.hcard.auto-h>.scr{overflow:visible;flex:none}.hcard.auto-h #eco{padding-bottom:6px}
+#eco,#bEco{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;grid-auto-rows:minmax(100px,1fr)!important;gap:20px 10px!important}
+.hcard.auto-h{height:auto!important;min-height:0;overflow:visible}.hcard.auto-h>.scr{overflow:visible;flex:none}.hcard.auto-h #eco,.hcard.auto-h #bEco{padding-bottom:6px}
 .only-mar{display:none}.v-mar .only-mar{display:block}.v-mar .only-mar.hcard{display:flex}.v-mar .no-ciu,.v-mar .no-cpl,.v-mar #resumen{display:none}
 .only-mar.mbar{display:none}.v-mar .only-mar.mbar{display:flex}.mbar{gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px!important}.mbar label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
 .mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%}.mk>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px}.mk .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--ink2)}.mk .v{font-size:26px;font-weight:900;letter-spacing:-.03em;margin:2px 0}.mk .d{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--ink2)}.mk svg.sp{width:100%;height:30px;display:block;margin-top:4px}
@@ -685,7 +685,7 @@ body[data-skin="constructora"] .tabs button[aria-pressed="true"]{background:#032
   <div class="card c12 only-anu"><div class="ph"><div><h3>Cómo se calcula y qué tan completo está</h3><span class="sub">Definiciones, cobertura y chequeos de la página</span></div></div><div id="aDef"></div></div>
   <!-- Anual p2 -->
   <div class="card c12 only-anu2 abar" id="bBar"></div>
-  <div class="card hcard auto-h bare c12 only-anu2" style="--h:168px"><div class="strip" id="bKpi"></div></div>
+  <div class="card hcard auto-h c12 only-anu2" style="--h:186px"><div class="ph"><div><h3>Medios del año</h3><span class="sub" id="bEcoSub"></span></div></div><div class="scr eco" id="bEco"></div></div>
   <div class="card hcard c7 only-anu2" style="--h:350px"><div class="ph"><div><h3>Inversión por medio y mes</h3><span class="sub" id="bSub"></span></div></div><div class="legend" id="bMixL"></div><div class="chart" id="bMix"></div></div>
   <div class="card hcard c5 only-anu2" style="--h:350px"><div class="ph"><div><h3>Mix y eficiencia por medio</h3><span class="sub">Participación de la inversión y CPL del año</span></div></div><div class="scr tw"><table class="mtb" id="bMed"></table></div></div>
   <div class="card hcard c12 only-anu2" style="--h:250px"><div class="ph"><div><h3>CPL mensual por medio</h3><span class="sub">Mismo eje de lectura por medio · línea punteada = año anterior</span></div></div><div class="smg" id="bCpl"></div></div>
@@ -1513,8 +1513,16 @@ function mixTable(rY,rP,key,label,hasP,P,order){
   const tY=rY.reduce((s,r)=>s+r.inv,0)||1,tP=rP.reduce((s,r)=>s+r.inv,0)||1,keys=[...new Set(rY.map(r=>r[key]).concat(rP.map(r=>r[key])))];
   const L=keys.map(k=>{const a=agg(rY.filter(r=>r[key]===k)),b=agg(rP.filter(r=>r[key]===k));return{k,a,b}}).filter(x=>x.a.inv>0||x.b.inv>0).sort((x,y)=>y.a.inv-x.a.inv);
   return `<thead><tr><th class="l" style="text-align:left">${label}</th><th>Inversión</th><th>% mix</th>${hasP?`<th>% ${P}</th>`:""}<th>Leads</th><th>CPL</th>${hasP?`<th>CPL ${P}</th>`:""}</tr></thead><tbody>${L.map(x=>`<tr><td class="l" style="text-align:left"><span class="dot" style="background:${MC[x.k]||C.blue}"></span>${esc(x.k||"—")}</td><td>${x.a.inv>0?$M(x.a.inv):"—"}</td><td>${PC(x.a.inv/tY,0)}<span class="bar"><i style="width:${x.a.inv/tY*100}%"></i></span></td>${hasP?`<td>${x.b.inv>0?PC(x.b.inv/tP,0):"—"}</td>`:""}<td>${x.a.L>0?N(x.a.L):"—"}</td><td>${$$(x.a.Lk>=10?D.cpl(x.a):null)}</td>${hasP?`<td>${$$(x.b.Lk>=10?D.cpl(x.b):null)}</td>`:""}</tr>`).join("")}</tbody>`}
+function annMedCards(){
+  const c0=annCtx({noMed:1}),{Y,P,hasP,rY,rP,com}=c0,mo=r=>+r.ym.slice(5)-1,by={},pb={};
+  rY.forEach(r=>{(by[r.m]||(by[r.m]=[])).push(r)});rP.filter(r=>com.includes(mo(r))).forEach(r=>{(pb[r.m]||(pb[r.m]=[])).push(r)});
+  const cm=com.length?rY.filter(r=>com.includes(mo(r))):[],cby={};cm.forEach(r=>{(cby[r.m]||(cby[r.m]=[])).push(r)});
+  const list=Object.entries(by).map(([k,v])=>({k,a:agg(v)})).filter(x=>x.a.inv>0||x.a.L>0).sort((p,q)=>q.a.inv-p.a.inv),totI=list.reduce((s,x)=>s+x.a.inv,0)||1,totL=list.reduce((s,x)=>s+x.a.L,0)||1,mx=Math.max(...list.map(x=>x.a.L),1);
+  $("bEcoSub").textContent=`${Y} · leads por medio${hasP?" · variación vs. "+P+" con los mismos meses":""} · clic para filtrar`;
+  $("bEco").innerHTML=list.length?list.map(x=>{const a=x.a,col=MC[x.k]||MC.Otro,on=F.med.has(x.k),ch=hasP&&pb[x.k]&&cby[x.k]?chip(agg(cby[x.k]).L,agg(pb[x.k]).L,1):"";
+    return `<div class="mcard${on?" on":""}${F.med.size&&!on?" dim":""}" role="button" tabindex="0" aria-pressed="${on}" data-med="${esc(x.k)}" style="--c:${col}" title="${esc(x.k)} · Clic para ${on?"quitar el filtro":"filtrar por este medio"}"><span class="logo"><img class="limg" data-fb="${esc(x.k.slice(0,1))}" src="logos/${esc(x.k.toLowerCase())}.png" alt="" loading="lazy"></span><div class="mn" style="color:${col}">${esc(x.k)} <em>${PC(a.inv/totI,0)} inv.</em></div><div class="mv"><span class="num">${N(a.L)}</span><small>leads</small></div><div class="tr"><i style="width:${Math.max(3,a.L/mx*100)}%"></i></div><div class="ms"><span class="cx">Inversión ${$M(a.inv)} · CPL ${$$(a.Lk>=10?D.cpl(a):null)}</span>${ch}</div></div>`}).join(""):'<div class="empty">Sin datos con estos filtros</div>'}
 function renderAnual2(){
-  const c=annCtx();annBar("bBar",c);annKpi(c,"bKpi");const {Y,P,AY,AP,mY,rY,rP,tY}=c;
+  const c=annCtx();annBar("bBar",c);annMedCards();const {Y,P,AY,AP,mY,rY,rP,tY}=c;
   const xs=MESL,xf=MESL.map((m,i)=>MESF[i][0].toUpperCase()+MESF[i].slice(1)+" "+Y),gaps=[...Array(12).keys()].filter(i=>!mY.includes(i)&&i<=Math.max(...mY,0));
   const meds=["Google","Meta","TikTok","YouTube","LinkedIn","Otro"].filter(m=>rY.some(r=>r.m===m&&r.inv>0));
   /* mix mensual de inversión por medio (barras apiladas) */
