@@ -429,9 +429,9 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:34px;backgroun
 .don-r{display:grid;grid-template-columns:10px 22px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border-2);font-size:13px;color:var(--navy)}
 .don-r:last-child{border-bottom:0}
 .don-r>i{width:10px;height:10px;border-radius:50%}
-.don-r .mlg{width:22px;height:22px;display:grid;place-items:center}
-.don-r .mlg img{max-width:22px;max-height:22px;object-fit:contain}
-.don-r .mlg .fb{border-radius:6px;font-size:10px}
+.don-r .mlg,.amd-r .mlg{width:22px;height:22px;display:grid;place-items:center}
+.don-r .mlg,.amd-r .mlg img{max-width:22px;max-height:22px;object-fit:contain}
+.don-r .mlg,.amd-r .mlg .fb{border-radius:6px;font-size:10px}
 .don-r .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .don-r b{min-width:38px;text-align:right;font-weight:700}
 .don-r .v{min-width:54px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
@@ -1022,6 +1022,16 @@ body.app-in>.body,body.app-in>#top{animation:appin .45s cubic-bezier(.2,.7,.2,1)
 @media(prefers-reduced-motion:reduce){.fl-row,.fl-svg,.fl-val,#tlBody:not([hidden]){animation:none!important}}
 .dn-seg,.dn-row{cursor:pointer;transition:opacity .2s,filter .15s}.dn-seg:hover{filter:brightness(1.1)}.dn-row:hover{background:#EDF4F7}.dn-off{opacity:.3}.dn-row:focus-visible{outline:2px solid var(--capital);outline-offset:2px}
 .hmt td[data-r]{cursor:pointer}.hmt td[data-r]:hover{outline:2px solid var(--navy);outline-offset:-2px}
+/* Pop-up de mes en Anual */
+.amd-s{padding:2px 18px 12px}.amd-s h4{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.amd-k .s{margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:11.5px;color:var(--text-2)}
+.amd-r{display:grid;grid-template-columns:minmax(90px,150px) 1fr 84px 92px 78px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border-2);font-size:13px;color:var(--navy);font-variant-numeric:tabular-nums}
+.amd-r:last-child{border-bottom:0}.amd-r .nm{display:flex;align-items:center;gap:7px;min-width:0}.amd-r .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amd-r .tr{height:10px;border-radius:0 5px 5px 0;background:#EEF2F4;position:relative}.amd-r .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:0 5px 5px 0;background:var(--capital)}
+.amd-r .n{text-align:right}.amd-r.hd{font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-2);border-bottom:1px solid var(--border)}
+.amd-b{overflow:auto;flex:1}.amd-f{display:flex;gap:8px;justify-content:flex-end;padding:10px 18px 16px;border-top:1px solid var(--border-2)}
+.amd-two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+@media(max-width:760px){.amd-two{grid-template-columns:1fr}.amd-r{grid-template-columns:minmax(80px,1fr) 70px 80px 66px}.amd-r .tr{display:none}}
 </style>
 </head>
 <body class="story-open">
@@ -1165,10 +1175,9 @@ body.app-in>.body,body.app-in>#top{animation:appin .45s cubic-bezier(.2,.7,.2,1)
   <div class="card c12 only-anu abar" id="aBar"></div>
   <div class="card hcard auto-h bare c12 only-anu" style="--h:168px"><div class="strip" id="aKpi"></div></div>
   <div class="card hcard c12 only-anu" style="--h:500px"><div class="ph"><div><h3>Comportamiento mensual</h3><span class="sub" id="aSub"></span></div><div class="seg" id="aSeg" role="group" aria-label="Métrica de la gráfica anual"></div></div><div class="legend" id="aMainL"></div><div class="chart" id="aMain"></div><div class="cstrip" id="aStrip"></div></div>
-  <div class="card hcard c6 only-anu" style="--h:320px"><div class="ph"><div><h3>Inversión mensual</h3><span class="sub">Real vs plan, con el año anterior de referencia</span></div></div><div class="legend" id="aInvL"></div><div class="chart" id="aInv"></div></div>
-  <div class="card hcard c6 only-anu" style="--h:320px"><div class="ph"><div><h3>Inversión acumulada</h3><span class="sub">Ritmo de ejecución del año frente al plan</span></div></div><div class="legend" id="aAcL"></div><div class="chart" id="aAc"></div></div>
-  <div class="card hcard c8 only-anu" style="--h:320px"><div class="ph"><div><h3>CPL mensual</h3><span class="sub">Costo por lead real, plan y año anterior</span></div></div><div class="legend" id="aCplL"></div><div class="chart" id="aCpl"></div></div>
-  <div class="card hcard c4 only-anu" style="--h:320px"><div class="ph"><div><h3>Por trimestre</h3><span class="sub">Δ solo con meses comunes</span></div></div><div class="scr tw"><table class="mtb" id="aQ"></table></div></div>
+  <div class="card hcard c7 only-anu" style="--h:320px"><div class="ph"><div><h3>Inversión acumulada</h3><span class="sub">Ritmo de ejecución del año frente al plan</span></div></div><div class="legend" id="aAcL"></div><div class="chart" id="aAc"></div></div>
+  <div class="card hcard c5 only-anu" style="--h:320px"><div class="ph"><div><h3>Por trimestre</h3><span class="sub">Δ solo con meses comunes</span></div></div><div class="scr tw"><table class="mtb" id="aQ"></table></div></div>
+  <div class="card hcard c12 only-anu" style="--h:320px"><div class="ph"><div><h3>CPL mensual</h3><span class="sub">Costo por lead real, plan y año anterior</span></div></div><div class="legend" id="aCplL"></div><div class="chart" id="aCpl"></div></div>
   <div class="card c12 only-anu"><div class="ph"><div><h3>Insights del año</h3><span class="sub">Resumen de los datos y conclusión del equipo</span></div></div><div id="aIns"></div></div>
   <div class="card c12 only-anu"><div class="ph"><div><h3>Cómo se calcula y qué tan completo está</h3><span class="sub">Definiciones, cobertura y chequeos de la página</span></div></div><div id="aDef"></div></div>
   <!-- Anual p2 -->
@@ -2062,8 +2071,6 @@ function renderAnual(){
   annMain(c);
   const cum=AY.map(a=>hasD(a)&&a.Lp>0?a.Lc/a.Lp:null);
   /* inversión */
-  $("aInvL").innerHTML=legendHtml([["Inversión real "+Y,C.blue,"bar"],["Inversión plan",C.plan,"dash"]].concat(c.hasP?[["Real "+P,PRIOR,"dash"]]:[]));
-  annChart($("aInv"),{label:"Inversión mensual",x:xs,xfull:xf,gaps,yfmt:$M,lfmt:$M,tfmt:$M,series:[{name:"Inversión real",kind:"bar",color:C.blue,v:AY.map(a=>hasD(a)?a.inv:null)},{name:"Inversión plan",kind:"line",color:C.plan,dash:1,dots:false,smooth:false,noEnd:1,v:AY.map(a=>a&&a.ip>0?a.ip:null)}].concat(c.hasP?[{name:"Real "+P,kind:"line",color:PRIOR,ghost:1,dash:1,dots:false,noEnd:1,v:AP.map(a=>hasD(a)?a.inv:null)}]:[]),extraTip:i=>{const a=AY[i];return a&&a.ip>0?[{name:"Ejecución",value:PC(a.inv/a.ip,0),color:C.ink3}]:[]}});
   /* acumulado */
   const cumul=(A,f,need)=>{let t=0;return A.map(a=>{if(!hasD(a))return null;t+=f(a);return t})};
   const cY=cumul(AY,a=>a.inv),cPl=cumul(AY,a=>a.ip),cP=cumul(AP,a=>a.inv);
@@ -2359,7 +2366,7 @@ function annMain(c){
     if(AM==="inv"&&a&&a.ip>0&&hasD(a))o.push({name:"Ejecución "+Y,value:PC(a.inv/a.ip,0),color:C.ink});
     if(hp&&b&&hasD(b)&&b.Lp>0&&AM==="L")o.push({name:"Cumplimiento "+P,value:PC(b.Lc/b.Lp,0)+" "+semGlyph(b.Lc/b.Lp),color:semColor(b.Lc/b.Lp)});return o};
   const drawMain=()=>annChart($("aMain"),{label:M.n+" por mes, "+Y+(hp?" y "+P:""),x:xs,xfull:xf,gaps,yfmt:M.f,lfmt:M.f,tfmt:M.t,zero:!!M.bar,ticks:4,peaks:!!M.bar,endLabels:!M.bar&&AM!=="cum",
-    thr:AM==="cum"?[{v:1,label:"Meta 100%",color:C.good}]:undefined,series:S,extraTip:extra});
+    thr:AM==="cum"?[{v:1,label:"Meta 100%",color:C.good}]:undefined,series:S,extraTip:extra,onPick:i=>openAnnMonth(i)});
   /* franja de cumplimiento alineada con los meses */
   const T={L:{t:"Cumplimiento de leads: cumplidos sobre meta",r:a=>a.Lp>0?a.Lc/a.Lp:null,col:v=>semColor(v),al:v=>20+60*Math.min(1,Math.abs(v-1)/.35)},
     inv:{t:"Ejecución del presupuesto: inversión real sobre plan",r:a=>a.ip>0?a.inv/a.ip:null,col:()=>C.blue,al:v=>14+62*Math.min(1,Math.abs(v-1)/.4)}}[AM];
@@ -2416,8 +2423,8 @@ document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG")
   if(t.dataset.fb){const sp=document.createElement("span");sp.className=("fb "+(t.dataset.fbc||"")).trim();sp.textContent=t.dataset.fb;sp.style.cssText=t.style.cssText;if(t.title)sp.title=t.title;sp.setAttribute("aria-label",t.alt||t.dataset.fb);t.replaceWith(sp)}else if(t.dataset.hide)t.style.display="none"},true);
 
 /* ---------- modo editor ---------- */
-const CARD_IDS={medDon:"medd",cmpTbl:"camp",ciuMap:"map",ciuCmp:"cmp",ciuChart:"ciuevo",cplChart:"cplevo",cplBars:"cplbars",cplMx:"cplmx",evoChart:"evo",flow:"flow",eco:"eco",cumList:"cum",tbl:"tbl",fmtBars:"fmt",inv:"inv",ins:"ins",invmChart:"invm",invBul:"invb",invDon:"invd",mKpi:"mkpi",mAlc:"malc",mGas:"mgas",mDay:"mday",mCtr:"mctr",mPosts:"mpos",aMain:"amain",aInv:"ainv",aAc:"aac",aCpl:"acpl",aQ:"aq",bMix:"bmix",qChart:"bquad",hmChart:"bheat",bMed:"bmed",bCpl:"bcpl",bIni:"bini",bCityC:"bcity",bEst:"best",bFmt:"bfmt",tlWrap:"ltl",lcChart:"lcur",lsChart:"lsta",ldChart:"ldum"};
-const CARD_NAMES={medd:"Distribución por medio",camp:"Detalle por campaña",amain:"Comportamiento mensual",ainv:"Inversión mensual",aac:"Inversión acumulada",acpl:"CPL mensual",aq:"Por trimestre",bmix:"Inversión por medio",bquad:"Eficiencia por iniciativa",bheat:"Mapa de calor",ltl:"Línea de tiempo de lanzamientos",lcur:"Curva desde el lanzamiento",lsta:"Arranque de cada lanzamiento",ldum:"Lanzamiento frente a post-lanzamiento",bmed:"Mix por medio",bcpl:"CPL por medio",bini:"Iniciativas",bcity:"Ciudades",best:"Estrategia",bfmt:"Formato",map:"Mapa",cmp:"Cara a cara",ciuevo:"Evolución comparada",cplevo:"CPL por medio",cplbars:"Inversión por medio",cplmx:"Matriz",evo:"Evolución",flow:"Embudo",eco:"Medios",cum:"Cumplimiento",tbl:"Detalle",fmt:"Formatos",inv:"Inversiones",ins:"Lectura",mkpi:"KPIs de marca",malc:"Alcance mensual",mgas:"Gasto mensual",mday:"Impresiones diarias",mctr:"CTR diario",mpos:"Posts"};
+const CARD_IDS={medDon:"medd",cmpTbl:"camp",ciuMap:"map",ciuCmp:"cmp",ciuChart:"ciuevo",cplChart:"cplevo",cplBars:"cplbars",cplMx:"cplmx",evoChart:"evo",flow:"flow",eco:"eco",cumList:"cum",tbl:"tbl",fmtBars:"fmt",inv:"inv",ins:"ins",invmChart:"invm",invBul:"invb",invDon:"invd",mKpi:"mkpi",mAlc:"malc",mGas:"mgas",mDay:"mday",mCtr:"mctr",mPosts:"mpos",aMain:"amain",aAc:"aac",aCpl:"acpl",aQ:"aq",bMix:"bmix",qChart:"bquad",hmChart:"bheat",bMed:"bmed",bCpl:"bcpl",bIni:"bini",bCityC:"bcity",bEst:"best",bFmt:"bfmt",tlWrap:"ltl",lcChart:"lcur",lsChart:"lsta",ldChart:"ldum"};
+const CARD_NAMES={medd:"Distribución por medio",camp:"Detalle por campaña",amain:"Comportamiento mensual",aac:"Inversión acumulada",acpl:"CPL mensual",aq:"Por trimestre",bmix:"Inversión por medio",bquad:"Eficiencia por iniciativa",bheat:"Mapa de calor",ltl:"Línea de tiempo de lanzamientos",lcur:"Curva desde el lanzamiento",lsta:"Arranque de cada lanzamiento",ldum:"Lanzamiento frente a post-lanzamiento",bmed:"Mix por medio",bcpl:"CPL por medio",bini:"Iniciativas",bcity:"Ciudades",best:"Estrategia",bfmt:"Formato",map:"Mapa",cmp:"Cara a cara",ciuevo:"Evolución comparada",cplevo:"CPL por medio",cplbars:"Inversión por medio",cplmx:"Matriz",evo:"Evolución",flow:"Embudo",eco:"Medios",cum:"Cumplimiento",tbl:"Detalle",fmt:"Formatos",inv:"Inversiones",ins:"Lectura",mkpi:"KPIs de marca",malc:"Alcance mensual",mgas:"Gasto mensual",mday:"Impresiones diarias",mctr:"CTR diario",mpos:"Posts"};
 const DEFSRC={mkpi:"marca",malc:"marca",mday:"marca",mctr:"marca",mpos:"marca"};
 const SOURCES=[{id:"cons",name:"Consolidado_semanal",ok:true},{id:"marca",name:"capital_marca_tab",ok:true},{id:"posts",name:"Tabla de posts",ok:false},{id:"otra",name:"Otra tabla (por definir)",ok:false}];
 const LKEY="capital.layout.v1";let LAY={order:[],span:{},h:{},src:{},t:{}},editing=false,DEF={};
@@ -2826,6 +2833,34 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const d
     document.querySelectorAll(SEL).forEach((el,i)=>{if(el.offsetParent===null)return;const key=v+"|"+(el.className||"")+"|"+i,t=el.textContent;
       if(snap[key]!==undefined&&snap[key]!==t){el.classList.remove("fl-val");void el.offsetWidth;el.classList.add("fl-val");setTimeout(()=>el.classList.remove("fl-val"),650)}snap[key]=t})};
 })();
+/* ---------- Pop-up de mes en Anual ---------- */
+let AMD=null;
+(function(){document.body.insertAdjacentHTML("beforeend",`<div class="mdl" id="amd" role="dialog" aria-modal="true" aria-labelledby="amdT"><div class="mdl-b" data-x="1"></div><div class="mdl-c"><div class="mdl-h"><button type="button" class="ib" id="amdPrev" aria-label="Mes anterior">&#8249;</button><div><h3 id="amdT"></h3><span class="sub" id="amdS"></span></div><button type="button" class="ib" id="amdNext" aria-label="Mes siguiente">&#8250;</button><span class="sp"></span><button type="button" class="ib" id="amdX" aria-label="Cerrar">&#10005;</button></div><div class="amd-b" id="amdB"></div><div class="amd-f"><button type="button" class="pill" id="amdCamp">Ver campañas de este mes</button></div></div></div>`);
+  const L=$("amd");L.addEventListener("click",e=>{if(e.target.dataset.x)closeAnnMonth()});$("amdX").addEventListener("click",closeAnnMonth);
+  $("amdPrev").addEventListener("click",()=>amdStep(-1));$("amdNext").addEventListener("click",()=>amdStep(1));
+  $("amdCamp").addEventListener("click",()=>{const ym=AMD.Y+"-"+String(AMD.i+1).padStart(2,"0");closeAnnMonth();openMonth(ym)});
+  document.addEventListener("keydown",e=>{if(!L.classList.contains("on"))return;if(e.key==="Escape"){e.stopImmediatePropagation();closeAnnMonth()}if(e.key==="ArrowLeft")amdStep(-1);if(e.key==="ArrowRight")amdStep(1)},true)})();
+let amdFocus=null;
+function openAnnMonth(i){const c=annCtx();AMD={Y:c.Y,i};amdFocus=document.activeElement;$("amd").classList.add("on");renderAnnMonth();$("amdX").focus()}
+function closeAnnMonth(){$("amd").classList.remove("on");if(amdFocus&&amdFocus.focus)try{amdFocus.focus()}catch(e){}}
+function amdStep(d){const n=AMD.i+d;if(n>=0&&n<12){AMD.i=n;renderAnnMonth()}}
+function renderAnnMonth(){
+  const c=annCtx(),i=AMD.i,Y=c.Y,P=c.P,mo=r=>+r.ym.slice(5)-1,rs=c.rY.filter(r=>mo(r)===i),rp=c.hasP?c.rP.filter(r=>mo(r)===i):[],a=agg(rs),b=agg(rp);
+  $("amdT").textContent=MESF[i][0].toUpperCase()+MESF[i].slice(1)+" "+Y;$("amdS").textContent=cityLbl()+(c.hasP?" · frente a "+MESF[i]+" "+P:"");
+  $("amdPrev").disabled=i<=0;$("amdNext").disabled=i>=11;$("amdCamp").style.display=hasD(a)?"":"none";
+  if(!hasD(a)){$("amdB").innerHTML='<div class="empty" style="padding:30px">Este mes aún no tiene datos con los filtros activos.</div>';return}
+  const hb=c.hasP&&hasD(b),ch=(x,y,d)=>hb?chip(x,y,d):"",sp=t=>`<span>${t}</span>`;
+  const cu=a.Lp>0?a.Lc/a.Lp:null,ej=a.ip>0?a.inv/a.ip:null,cp=D.cpl(a),cpp=D.cplp(a);
+  const K=[["Leads",N(a.L),(cu!=null?`<span style="color:${semColor(cu)};font-weight:700">${PC(cu,0)} de la meta</span>`:sp("Sin meta"))+ch(a.L,b.L,1)],
+    ["Inversión",$M(a.inv),(ej!=null?sp(PC(ej,0)+" del plan"):sp("Sin plan"))+ch(a.inv,b.inv,0)],
+    ["CPL",$$(cp),(cpp?sp("Plan "+$$(cpp)):sp("Sin plan de CPL"))+ch(cp,D.cpl(b),-1)],
+    ["CTR",PC(D.ctr(a),2),sp(NK(a.im)+" impresiones")+ch(D.ctr(a),D.ctr(b),1)]];
+  const med=grpAgg(rs,r=>r.m).filter(o=>o.k).sort((x,y)=>y.a.L-x.a.L),mx=Math.max(1,...med.map(o=>o.a.L));
+  const ini=grpAgg(rs,r=>r.i).filter(o=>o.a.L>0||o.a.inv>0).sort((x,y)=>y.a.L-x.a.L).slice(0,6);
+  const iniRow=o=>{const q=o.a.Lp>0?o.a.Lc/o.a.Lp:null;return `<div class="amd-r" style="grid-template-columns:minmax(90px,1fr) 78px 70px 74px"><span class="nm"><span title="${esc(o.k)}">${esc(o.k)}</span></span><span class="n">${N(o.a.L)}</span><span class="n" style="color:${semColor(q)};font-weight:600">${q==null?"s/m":PC(q,0)}</span><span class="n">${o.a.Lk>=5?$$(D.cpl(o.a)):"—"}</span></div>`};
+  $("amdB").innerHTML=`<div class="mdl-k amd-k">${K.map(k=>`<div><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("")}</div>
+  <div class="amd-s"><h4>Por medio</h4><div class="amd-r hd"><span>Medio</span><span></span><span class="n">Leads</span><span class="n">Inversión</span><span class="n">CPL</span></div>${med.map(o=>`<div class="amd-r"><span class="nm"><span class="mlg">${medLogo(o.k)}</span><span>${esc(mName(o.k))}</span></span><span class="tr"><i style="width:${Math.max(2,o.a.L/mx*100)}%;background:${MC[o.k]||MC.Otro}"></i></span><span class="n">${N(o.a.L)}</span><span class="n">${$M(o.a.inv)}</span><span class="n">${o.a.Lk>=5?$$(D.cpl(o.a)):"—"}</span></div>`).join("")||'<div class="empty">Sin medios</div>'}</div>
+  <div class="amd-s"><h4>Iniciativas con más leads</h4><div class="amd-r hd" style="grid-template-columns:minmax(90px,1fr) 78px 70px 74px"><span>Iniciativa</span><span class="n">Leads</span><span class="n">Meta</span><span class="n">CPL</span></div>${ini.map(iniRow).join("")||'<div class="empty">Sin iniciativas</div>'}</div>`}
 /* Destinos de los botones principales. Para cambiar a dónde lleva cada uno basta con editar este objeto:
    "portada" abre la pantalla de inicio (portada narrativa) · "inicio" va a la pestaña Inicio del tablero · "guia" abre la guía de lectura */
 const NAV_DEST={logo:"portada",recorrido:"portada"};
