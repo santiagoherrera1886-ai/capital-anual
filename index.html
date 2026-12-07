@@ -843,6 +843,62 @@ details.dq li b{color:var(--navy)}
 .ph h3:has(+.hlp){display:inline}.ph h3:has(+.hlp)~.sub{display:block}.ph>h3+.hlp{margin-right:auto;align-self:center}
 .medc{container-type:inline-size}
 @container (max-width:270px){.medc-h{gap:8px}.medc-lg{width:34px;height:34px}.medc-lg img{max-width:34px;max-height:30px}.medc .chipd{padding:2px 6px;font-size:11px;gap:2px}.medc-t b{font-size:14px}.medc-v strong{font-size:18px}}
+/* franja compacta de proyecto en Anual, Desglose y Bogotá vs Medellín */
+#pstrip{display:none}
+.v-anu #pstrip,.v-anu2 #pstrip,.v-ciu #pstrip{display:grid;grid-template-rows:0fr;margin-bottom:0;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.22,.8,.24,1),margin-bottom .4s cubic-bezier(.22,.8,.24,1),visibility 0s .4s}
+.v-anu #pstrip.on,.v-anu2 #pstrip.on,.v-ciu #pstrip.on{grid-template-rows:1fr;margin-bottom:12px;visibility:visible;transition-delay:0s}
+#pstrip .pclip{min-height:0;overflow:hidden;border-radius:14px}
+.pst{position:relative;display:flex;align-items:center;gap:0;height:62px;padding:0 20px 0 22px;border-radius:14px;color:#fff;background:linear-gradient(100deg,#032B44 0%,#04324B 55%,#063F58 100%);overflow:hidden;box-shadow:0 8px 22px rgba(3,43,68,.14)}
+.pst::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#20BACB,#00839C)}
+.pst::after{content:"";position:absolute;inset:0;background:radial-gradient(380px 120px at 18% 50%,rgba(0,131,156,.24),transparent 70%);pointer-events:none}
+.pst-lg{position:relative;z-index:1;flex:none;display:flex;align-items:center;justify-content:center;width:118px;height:44px;padding:4px 8px;border-radius:9px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.pst-lg img{max-width:100%;max-height:100%;object-fit:contain}
+.pst .pc-sep{position:relative;z-index:1;margin:14px 18px}
+.pst-tx{position:relative;z-index:1;min-width:0;line-height:1.2}
+.pst-tx b{display:block;font-size:16px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pst-tx span{display:block;font-size:12.5px;color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pstrip.in .pst-tx{animation:pc-rise .45s .08s cubic-bezier(.22,.8,.24,1) backwards}
+#pstrip.in .pst-lg img{animation:pc-fade .5s .05s ease-out backwards}
+#pstrip.multi .pst-lg,#pstrip.multi .pc-sep{display:none}
+/* cuadrante y mapa de calor */
+.qlg{display:inline-flex;align-items:center;gap:6px;margin-right:16px;font-size:12px;color:var(--text-2)}.qhint{margin-left:auto;margin-right:0;font-style:italic}
+.qp{cursor:pointer;transition:opacity .2s}.qp:focus-visible{outline:none}.qp:focus-visible circle:first-child{stroke:var(--capital);stroke-width:2}
+#qChart svg{display:block;max-width:100%}
+.hm-w{overflow:auto;padding-bottom:2px}
+.hmt{width:100%;min-width:760px;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.hmt th{font-size:11px;font-weight:600;color:var(--text-2);padding:2px 0}
+.hmt th.hl{width:150px;text-align:left;padding-right:8px;font-size:12px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmt th.hl button{appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0}
+.hmt th.hl button:hover{text-decoration:underline}.hmt th.hl.on{color:var(--capital);font-weight:700}
+.hmt td{height:30px;padding:0 2px;text-align:center;font-size:11.5px;font-weight:600;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:clip;cursor:default}
+.hmt td.e{background:#F3F6F7;color:#B3C0C6;font-weight:400}
+.hmt .hy{width:84px;border-left:0}.hmt td.hy{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--border)}
+.hm-leg{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11.5px;color:var(--text-2)}.hm-leg i{display:block;width:160px;height:10px;border-radius:99px}.hm-leg em{margin-left:10px;font-style:normal}
+@media(max-width:700px){.qhint{display:none}.hmt th.hl{width:96px}}
+/* lecturas automáticas, alertas, panel y guía */
+.sv{display:inline-block;width:12px;height:12px;flex:none;vertical-align:-1px}.sv.hi{background:var(--bad);clip-path:polygon(50% 0,100% 100%,0 100%)}.sv.mid{background:var(--warn);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.sv.ok{background:var(--good);border-radius:50%}
+.lec{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 10px;padding:9px 12px;border-left:3px solid var(--capital);border-radius:0 10px 10px 0;background:#F1F9FA;color:var(--navy);animation:lec-in .35s cubic-bezier(.22,.8,.24,1) backwards}
+.lec-k{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--capital)}.lec p{flex:1 1 320px;margin:0;font-size:12.5px;line-height:1.45}
+.lec-a{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.lec-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--border);border-radius:99px;background:#fff;font-size:11.5px;color:var(--navy);cursor:pointer;text-align:left}.lec-chip:hover{border-color:var(--capital)}.lec-chip b{font-weight:700}
+@keyframes lec-in{from{opacity:0;transform:translateY(-4px)}}
+#lecBtn[aria-pressed="true"],#guiaBtn[aria-pressed="true"]{background:#ffffff26;border-color:#9FF2F7;box-shadow:0 0 12px #36F9FF55}
+.acc{margin-bottom:12px;padding:14px 18px 8px;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm);animation:lec-in .35s backwards}
+.acc-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}.acc-h h3{font-size:16px;font-weight:700;color:var(--navy)}.acc-h span{flex:1;font-size:12.5px;color:var(--text-2)}.acc-h button{font-size:12px;color:var(--text-2);padding:2px 6px}.acc-h button:hover{color:var(--navy)}
+.acc-l{list-style:none;margin:0;padding:0}.acc-l li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--border)}.acc-l li div{flex:1;min-width:0}.acc-l b{display:block;font-size:13.5px;color:var(--navy)}.acc-l span{display:block;font-size:12px;color:var(--text-2)}
+.acc-go{flex:none;padding:5px 12px;border:1px solid var(--border);border-radius:99px;font-size:12px;font-weight:600;color:var(--capital);background:#fff}.acc-go:hover{border-color:var(--capital);background:#F1F9FA}
+#gdDim[hidden],#gdPanel[hidden],#lecPanel[hidden]{display:none!important}
+#gdDim{position:fixed;inset:0;z-index:900;background:rgba(3,43,68,.62);backdrop-filter:blur(1.5px)}
+.gd-run #dash>.card.gd-on{position:relative;z-index:910;scroll-margin-top:92px;box-shadow:0 0 0 2px #7AFAFF,0 0 26px 4px rgba(66,224,233,.55),0 0 80px 10px rgba(0,131,156,.4);animation:gd-glow 2.4s ease-in-out infinite}
+@keyframes gd-glow{50%{box-shadow:0 0 0 2px #A8FDFF,0 0 38px 8px rgba(66,224,233,.7),0 0 100px 16px rgba(0,131,156,.5)}}
+#gdPanel{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:920;width:min(980px,calc(100% - 28px));max-height:34vh;overflow:auto;padding:14px 18px 14px;background:#032B44;color:#fff;border:1px solid #2EC3D3;border-radius:16px;box-shadow:0 0 30px rgba(54,249,255,.25),0 18px 50px rgba(0,0,0,.4)}
+.gd-top{display:flex;align-items:baseline;gap:12px}.gd-top span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7FE3EC}.gd-top b{flex:1;font-size:16px}.gd-top button{color:#cfe9ee;font-size:12px;padding:2px 8px;border:1px solid #ffffff40;border-radius:99px}
+.gd-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 18px;margin:8px 0 10px}.gd-body h4{margin:6px 0 2px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7FE3EC}.gd-body p{margin:0;font-size:12.5px;line-height:1.45;color:#E4F1F6}.gd-lec{grid-column:1/-1;padding-top:4px;border-top:1px dashed #ffffff30}
+.gd-nav{display:flex;align-items:center;gap:12px}.gd-nav button{padding:6px 14px;border:1px solid #ffffff55;border-radius:99px;color:#fff;font-size:12.5px;font-weight:600}.gd-nav button:disabled{opacity:.35}.gd-top button,.gd-nav button{background:transparent;box-shadow:none}.gd-nav .pri{background:#00839C;border-color:#7AFAFF}
+.gd-dots{flex:1;display:flex;justify-content:center;gap:5px;flex-wrap:wrap}.gd-dots i{width:6px;height:6px;border-radius:50%;background:#ffffff40}.gd-dots i.on{background:#7AFAFF;box-shadow:0 0 8px #36F9FF}
+.gd-run{overflow-x:hidden}
+@media(max-width:700px){#lecBtn span,#guiaBtn span{display:none}#lecBtn,#guiaBtn{padding:0 9px}.lec p{flex-basis:100%}.gd-body{grid-template-columns:1fr}#gdPanel{max-height:52vh}}
+@media(prefers-reduced-motion:reduce){.gd-run #dash>.card.gd-on{animation:none}}
 /* filas de tarjetas siempre a todo el ancho: una fila si caben, si no 2 columnas sin huecos, luego 1 */
 @media(max-width:1180px){.eco{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1380px){.mtr-g{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -928,7 +984,7 @@ body.story-open>#top,body.story-open>.body{visibility:hidden}
     <button type="button" data-v="ciu" aria-pressed="false">Bogotá vs Medellín</button>
   </nav>
   <span class="top-deco" aria-hidden="true"></span>
-  <div class="top-actions"><button id="storyReopen" class="story-reopen" type="button" title="Volver al recorrido" aria-label="Volver al recorrido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 12 3l8 7v10h-6v-7h-4v7H4Z"/></svg><span>Recorrido</span></button>
+  <div class="top-actions"><button id="lecBtn" class="story-reopen" type="button" aria-pressed="false" title="Lecturas automáticas, alertas y qué requiere acción"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/></svg><span>Lectura</span></button><button id="guiaBtn" class="story-reopen" type="button" aria-pressed="false" title="Recorrido guiado gráfica por gráfica"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg><span>Guía</span></button><button id="storyReopen" class="story-reopen" type="button" title="Volver al recorrido" aria-label="Volver al recorrido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 12 3l8 7v10h-6v-7h-4v7H4Z"/></svg><span>Recorrido</span></button>
     <div class="pop-w">
       <button type="button" class="icon-btn framed" id="expBtn" aria-haspopup="true" aria-expanded="false" aria-controls="expPop" title="Exportar" aria-label="Exportar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
       <div class="pop pop-menu" id="expPop" role="menu" aria-label="Exportar">
@@ -1008,6 +1064,7 @@ body.story-open>#top,body.story-open>.body{visibility:hidden}
 <div id="loading"><span class="spin" aria-hidden="true"></span>Cargando datos…</div>
 <div id="content" style="display:none">
 
+<div id="pstrip" aria-live="polite"><div class="pclip"><div class="pst"><span class="pst-lg"><img alt=""></span><span class="pc-sep" aria-hidden="true"></span><div class="pst-tx"><b></b><span></span></div></div></div></div>
 <section id="resumen">
   <div id="pcover" aria-live="polite"><div class="pclip"><div class="pbox">
     <div class="pimg"></div>
@@ -1017,6 +1074,9 @@ body.story-open>#top,body.story-open>.body{visibility:hidden}
   <div class="strip"><div class="hero" id="hero"></div><div class="sc" id="sc"></div></div>
 </section>
 
+
+<div id="lecPanel" class="acc" hidden></div>
+<div id="gdDim" hidden></div><div id="gdPanel" hidden role="dialog" aria-label="Guía de lectura"></div>
 <div class="dash g12" id="dash">
   <!-- Bogotá vs Medellín -->
   <div class="card hcard c6 only-ciu" style="--h:500px"><div class="ph"><div><h3>Mapa de operación</h3><span class="sub">Elige la métrica · la saturación muestra su cumplimiento</span></div><div class="seg" id="ciuMapSeg" role="group" aria-label="Variable del mapa"></div></div><div class="mapw" id="ciuMap"></div></div>
@@ -1048,6 +1108,8 @@ body.story-open>#top,body.story-open>.body{visibility:hidden}
   <div class="card hcard auto-h c12 only-anu2"><div class="ph"><div><h3>Medios del año</h3><span class="sub" id="bEcoSub"></span></div><div class="phr"><div class="seg" id="bMedSeg" role="group" aria-label="Métrica de los medios"></div><button type="button" class="mtg" id="bMedTr" aria-expanded="false" aria-controls="bMtr" title="Mostrar u ocultar la tendencia mensual de cada medio">Tendencia<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="scr eco" id="bEco"></div><div class="mtr" id="bMtr"><div class="mtr-w"><div class="mtr-h" id="bMtrH"></div><div class="mtr-g" id="bMtrG"></div></div></div><div class="scr tw" style="margin-top:14px"><table class="mtb" id="bMed"></table></div></div>
   <div class="card hcard c7 only-anu2" style="--h:560px"><div class="ph"><div><h3>Iniciativas del año</h3><span class="sub" id="bIniSub"></span></div></div><div class="scr tw"><table class="mtb" id="bIni"></table></div></div>
   <div class="card hcard c5 only-anu2" style="--h:560px"><div class="ph"><div><h3>Bogotá vs Medellín</h3><span class="sub">Leads por mes y resumen anual</span></div><div class="phr"><button type="button" class="mtg" id="bCityCmp" aria-pressed="false" title="Superponer el año anterior de cada ciudad y mostrar la variación en la tabla">Año anterior</button></div></div><div class="legend" id="bCityL"></div><div class="chart" id="bCityC" style="flex:0 0 220px"></div><div class="scr tw"><table class="mtb" id="bCityT"></table></div></div>
+  <div class="card hcard c12 only-anu2" style="--h:560px"><div class="ph"><div><h3>Eficiencia por iniciativa</h3><span class="sub" id="qSub"></span></div></div><div class="legend" id="qLeg"></div><div class="chart" id="qChart"></div></div>
+  <div class="card hcard auto-h c12 only-anu2"><div class="ph"><div><h3>Mapa de calor</h3><span class="sub" id="hmSub"></span></div><div class="phr"><select class="pill" id="hmDim" aria-label="Filas del mapa de calor"></select><div class="seg" id="hmMet" role="group" aria-label="Métrica del mapa de calor"></div><div class="seg" id="hmSc" role="group" aria-label="Escala de color"></div></div></div><div class="hm-w" id="hmChart"></div><div class="hm-leg" id="hmLeg"></div></div>
   <div class="card hcard c6 only-anu2" style="--h:300px"><div class="ph"><div><h3>Por estrategia</h3><span class="sub">La taxonomía cambió entre años: compara con cuidado</span></div></div><div class="scr tw"><table class="mtb" id="bEst"></table></div></div>
   <div class="card hcard c6 only-anu2" style="--h:300px"><div class="ph"><div><h3>Por formato</h3><span class="sub">Inversión, leads y CPL del año</span></div></div><div class="scr tw"><table class="mtb" id="bFmt"></table></div></div>
   <div class="card c12 only-anu2"><div class="ph"><div><h3>Insights del año</h3><span class="sub">Resumen de los datos y conclusión del equipo</span></div></div><div id="bIns"></div></div>
@@ -1752,8 +1814,19 @@ function setProjectImage(img,primary,local){
   img.onerror=()=>{img.onerror=null;if(local&&img.getAttribute("src")!==local)img.src=local;};
   img.referrerPolicy="no-referrer";img.src=primary||local;
 }
-let pcKey=null;
-function renderPortada(){
+let pcKey=null,psKey=null;
+function renderPstrip(){
+  const el=$("pstrip");if(!el)return;const sel=[...F.sel],key=sel.join("|");
+  if(key===psKey)return;psKey=key;
+  if(!sel.length){el.classList.remove("on","in");return}
+  const one=sel.length===1,k=sel[0],p=one&&PROJ[k],info=one&&(PROJECT_PRESENTATION[k]||{});
+  el.classList.toggle("multi",!(one&&p&&p.logo));
+  const lg=el.querySelector(".pst-lg img");
+  if(one&&p&&p.logo){lg.alt="Logo de "+k;lg.dataset.tone="1";delete lg.dataset.done;delete lg.dataset.src0;applyTone(lg,LOGO_TONE.get(p.logo)||"lt");setProjectImage(lg,projectOfficialAsset(k,0),p.logo)}
+  el.querySelector("b").textContent=one?(info.name||k):sel.length+" iniciativas seleccionadas";
+  el.querySelector(".pst-tx span").textContent=one?"Proyecto inmobiliario"+(p&&p.ciudad?" · "+p.ciudad:""):sel.slice(0,4).join(" · ")+(sel.length>4?" · …":"");
+  el.classList.remove("in");void el.offsetWidth;el.classList.add("on","in")}
+function renderPortada(){renderPstrip();
   const el=$("pcover"),k=F.sel.size===1?[...F.sel][0]:null,p=k&&PROJ[k],next=p&&p.foto?k:null;
   $("resumen").classList.toggle("project-active",!!next&&!["anu","anu2","mar","ciu"].includes(F.view));
   if(next===pcKey)return;
@@ -1787,8 +1860,10 @@ function buildIniDd(host){
   p.addEventListener("click",e=>e.stopPropagation());
   p.append(q,list,row);w.append(b,p);host.append(w);paintIni()}
 function renderAll(){
+  if(typeof lecClear==="function")lecClear();
   computeMA();const a=renderResumen();renderFlow(a);renderEvo();if(F.view==="ciu")renderCiu();if(F.view==="cpl")renderCplSec();if(F.view==="mar")renderMarca();if(F.view==="anu")renderAnual();if(F.view==="anu2")renderAnual2();renderMedDon();renderMedios();renderCampTable();renderCum();renderTable();renderInv();renderInvCharts();renderInsights(a);renderRank();renderPortada();paintIni();renderBanner(a);syncSegs();
   if(typeof applyTitles==="function")applyTitles();
+  if(typeof renderExtra==="function")renderExtra();
   const fc=$("fCity");$("fCityLbl").textContent=fc.selectedIndex>=0?fc.options[fc.selectedIndex].text:F.city;
   $("perBtn").innerHTML=ic("calendar")+"<span>"+(F.from===F.to?ymLabel(F.from):ymLabel(F.from)+" – "+ymLabel(F.to))+"</span>"+ic("chevron","chev")}
 
@@ -2265,8 +2340,8 @@ document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG")
   if(t.dataset.fb){const sp=document.createElement("span");sp.className=("fb "+(t.dataset.fbc||"")).trim();sp.textContent=t.dataset.fb;sp.style.cssText=t.style.cssText;if(t.title)sp.title=t.title;sp.setAttribute("aria-label",t.alt||t.dataset.fb);t.replaceWith(sp)}else if(t.dataset.hide)t.style.display="none"},true);
 
 /* ---------- modo editor ---------- */
-const CARD_IDS={medDon:"medd",cmpTbl:"camp",ciuMap:"map",ciuCmp:"cmp",ciuChart:"ciuevo",cplChart:"cplevo",cplBars:"cplbars",cplMx:"cplmx",evoChart:"evo",flow:"flow",eco:"eco",cumList:"cum",tbl:"tbl",fmtBars:"fmt",inv:"inv",ins:"ins",invmChart:"invm",invBul:"invb",invDon:"invd",mKpi:"mkpi",mAlc:"malc",mGas:"mgas",mDay:"mday",mCtr:"mctr",mPosts:"mpos",aMain:"amain",aInv:"ainv",aAc:"aac",aCpl:"acpl",aQ:"aq",bMix:"bmix",bMed:"bmed",bCpl:"bcpl",bIni:"bini",bCityC:"bcity",bEst:"best",bFmt:"bfmt"};
-const CARD_NAMES={medd:"Distribución por medio",camp:"Detalle por campaña",amain:"Comportamiento mensual",ainv:"Inversión mensual",aac:"Inversión acumulada",acpl:"CPL mensual",aq:"Por trimestre",bmix:"Inversión por medio",bmed:"Mix por medio",bcpl:"CPL por medio",bini:"Iniciativas",bcity:"Ciudades",best:"Estrategia",bfmt:"Formato",map:"Mapa",cmp:"Cara a cara",ciuevo:"Evolución comparada",cplevo:"CPL por medio",cplbars:"Inversión por medio",cplmx:"Matriz",evo:"Evolución",flow:"Embudo",eco:"Medios",cum:"Cumplimiento",tbl:"Detalle",fmt:"Formatos",inv:"Inversiones",ins:"Lectura",mkpi:"KPIs de marca",malc:"Alcance mensual",mgas:"Gasto mensual",mday:"Impresiones diarias",mctr:"CTR diario",mpos:"Posts"};
+const CARD_IDS={medDon:"medd",cmpTbl:"camp",ciuMap:"map",ciuCmp:"cmp",ciuChart:"ciuevo",cplChart:"cplevo",cplBars:"cplbars",cplMx:"cplmx",evoChart:"evo",flow:"flow",eco:"eco",cumList:"cum",tbl:"tbl",fmtBars:"fmt",inv:"inv",ins:"ins",invmChart:"invm",invBul:"invb",invDon:"invd",mKpi:"mkpi",mAlc:"malc",mGas:"mgas",mDay:"mday",mCtr:"mctr",mPosts:"mpos",aMain:"amain",aInv:"ainv",aAc:"aac",aCpl:"acpl",aQ:"aq",bMix:"bmix",qChart:"bquad",hmChart:"bheat",bMed:"bmed",bCpl:"bcpl",bIni:"bini",bCityC:"bcity",bEst:"best",bFmt:"bfmt"};
+const CARD_NAMES={medd:"Distribución por medio",camp:"Detalle por campaña",amain:"Comportamiento mensual",ainv:"Inversión mensual",aac:"Inversión acumulada",acpl:"CPL mensual",aq:"Por trimestre",bmix:"Inversión por medio",bquad:"Eficiencia por iniciativa",bheat:"Mapa de calor",bmed:"Mix por medio",bcpl:"CPL por medio",bini:"Iniciativas",bcity:"Ciudades",best:"Estrategia",bfmt:"Formato",map:"Mapa",cmp:"Cara a cara",ciuevo:"Evolución comparada",cplevo:"CPL por medio",cplbars:"Inversión por medio",cplmx:"Matriz",evo:"Evolución",flow:"Embudo",eco:"Medios",cum:"Cumplimiento",tbl:"Detalle",fmt:"Formatos",inv:"Inversiones",ins:"Lectura",mkpi:"KPIs de marca",malc:"Alcance mensual",mgas:"Gasto mensual",mday:"Impresiones diarias",mctr:"CTR diario",mpos:"Posts"};
 const DEFSRC={mkpi:"marca",malc:"marca",mday:"marca",mctr:"marca",mpos:"marca"};
 const SOURCES=[{id:"cons",name:"Consolidado_semanal",ok:true},{id:"marca",name:"capital_marca_tab",ok:true},{id:"posts",name:"Tabla de posts",ok:false},{id:"otra",name:"Otra tabla (por definir)",ok:false}];
 const LKEY="capital.layout.v1";let LAY={order:[],span:{},h:{},src:{},t:{}},editing=false,DEF={};
@@ -2356,6 +2431,178 @@ function applySkin(n,re){
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){pop.classList.remove("on");bt.setAttribute("aria-expanded","false")}})})();
 
 let _sk="capital";try{_sk=localStorage.getItem("capital.skin.brandbook")||"capital"}catch(e){}
+
+/* ================= Desglose: cuadrante de eficiencia y mapa de calor ================= */
+const QCOL={good:C.good,warn:C.warn,bad:C.bad,none:"#6F7C85"};
+const qKind=cu=>cu==null?"none":cu>=1?"good":cu>=.75?"warn":"bad";
+const qMark=(k,r,col)=>{const sw='stroke="#fff" stroke-width="2"';
+  if(k==="good")return`<circle r="${r}" fill="${col}" ${sw}/>`;
+  if(k==="warn")return`<polygon points="0,${-r-2} ${r+2},0 0,${r+2} ${-r-2},0" fill="${col}" ${sw}/>`;
+  if(k==="bad")return`<polygon points="0,${-r-2} ${r+2},${r+1} ${-r-2},${r+1}" fill="${col}" ${sw} stroke-linejoin="round"/>`;
+  return`<circle r="${r}" fill="#fff" stroke="${col}" stroke-width="2"/>`};
+const medianOf=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):0};
+function quadPoints(){const c=annCtx(),g=new Map();c.rY.forEach(r=>{let a=g.get(r.i);if(!a)g.set(r.i,a=[]);a.push(r)});
+  return{c,pts:[...g].map(([i,rs])=>{const a=agg(rs);return{i,a,inv:a.inv,L:a.L,cu:D.cumpl(a),cpl:D.cpl(a)}}).filter(p=>p.inv>0&&p.L>0)}}
+function renderQuad(){
+  const host=$("qChart");if(!host||F.view!=="anu2")return;
+  const{c,pts}=quadPoints();
+  $("qSub").textContent=pts.length?`${pts.length} iniciativas en ${c.Y} · cada punto es una iniciativa; la forma y el color indican su cumplimiento de meta`:"Sin datos con estos filtros";
+  $("qLeg").innerHTML=[["good","Cumple la meta (100 % o más)"],["warn","En riesgo (75–99 %)"],["bad","Bajo la meta (menos de 75 %)"],["none","Sin meta"]].map(([k,t])=>`<span class="qlg"><svg width="18" height="18" viewBox="-10 -10 20 20" aria-hidden="true">${qMark(k,5,QCOL[k])}</svg>${t}</span>`).join("")+'<span class="qlg qhint">Clic en un punto para filtrar por esa iniciativa</span>';
+  host.innerHTML="";if(!pts.length)return;
+  const W=Math.max(300,host.clientWidth),H=Math.max(300,(host.clientHeight||380)-6),m={l:58,r:18,t:14,b:44},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const xt=niceTicks(0,Math.max(...pts.map(p=>p.inv))*1.06,5),yt=niceTicks(0,Math.max(...pts.map(p=>p.L))*1.08,5),xm=xt[xt.length-1],ym=yt[yt.length-1];
+  const X=v=>m.l+v/xm*iw,Y=v=>m.t+ih-v/ym*ih,mi=medianOf(pts.map(p=>p.inv)),ml=medianOf(pts.map(p=>p.L));
+  const lab=new Set([...pts].sort((a,b)=>b.L-a.L).slice(0,7).map(p=>p.i).concat([...pts].sort((a,b)=>b.inv-a.inv).slice(0,4).map(p=>p.i)));
+  const sel=F.sel.size>0,short=s=>s.length>15?s.slice(0,14)+"…":s;
+  let g=`<svg width="${W}" height="${H}" role="img" aria-label="Cuadrante de inversión contra leads por iniciativa">`;
+  yt.forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.grid}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${C.ink2}">${NK(v)}</text>`});
+  xt.forEach(v=>{g+=`<text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle" font-size="11" fill="${C.ink2}">${v?$M(v):"$ 0"}</text>`});
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="${C.axis}"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${Y(0)}" stroke="${C.axis}"/>`;
+  g+=`<text x="${m.l+iw/2}" y="${H-6}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${C.ink2}">Inversión del año</text><text transform="translate(13 ${m.t+ih/2}) rotate(-90)" text-anchor="middle" font-size="11.5" font-weight="600" fill="${C.ink2}">Leads del año</text>`;
+  g+=`<rect x="${X(mi)}" y="${Y(ml)}" width="${W-m.r-X(mi)}" height="${Y(0)-Y(ml)}" fill="${C.bad}" opacity=".045"/>`;
+  g+=`<line x1="${X(mi)}" x2="${X(mi)}" y1="${m.t}" y2="${Y(0)}" stroke="${C.ink3}" stroke-dasharray="4 4"/><line x1="${m.l}" x2="${W-m.r}" y1="${Y(ml)}" y2="${Y(ml)}" stroke="${C.ink3}" stroke-dasharray="4 4"/>`;
+  const ql=(x,y,t,an,b)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="10.5" letter-spacing=".06em" font-weight="${b?700:600}" fill="${b?C.bad:C.ink3}" paint-order="stroke" stroke="#fff" stroke-width="3">${t}</text>`;
+  g+=ql(m.l+8,m.t+12,"POCA INVERSIÓN · MUCHOS LEADS","start")+ql(W-m.r-8,m.t+12,"MUCHA INVERSIÓN · MUCHOS LEADS","end")+ql(W-m.r-8,Y(0)-8,"MUCHA INVERSIÓN · POCOS LEADS: REVISAR","end",1);
+  const ord=[...pts].sort((a,b)=>(sel&&F.sel.has(a.i)?1:0)-(sel&&F.sel.has(b.i)?1:0));
+  ord.forEach(p=>{const k=qKind(p.cu),col=QCOL[k],on=F.sel.has(p.i),dim=sel&&!on,x=X(p.inv),y=Y(p.L),right=x<W-m.r-120;
+    g+=`<g class="qp" data-i="${esc(p.i)}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(p.i)}: inversión ${$M(p.inv)}, ${N(p.L)} leads, cumplimiento ${p.cu==null?"sin meta":PC(p.cu,0)}" opacity="${dim?.28:1}"><circle r="16" fill="transparent"/>${on?`<circle r="13" fill="none" stroke="${C.ink}" stroke-width="2"/>`:""}${qMark(k,6,col)}</g>`});
+  const used=[];[...pts].sort((a,b)=>(F.sel.has(b.i)?1:0)-(F.sel.has(a.i)?1:0)||b.L-a.L).forEach(p=>{const on=F.sel.has(p.i);if(!(lab.has(p.i)||on))return;const t=short(p.i),w=t.length*6.2,x=X(p.inv),y=Y(p.L),right=x<W-m.r-w-24,x0=right?x+12:x-12-w,bx={a:x0,b:x0+w,c:y-8,d:y+6};
+    if(!on&&used.some(u=>bx.a<u.b&&bx.b>u.a&&bx.c<u.d&&bx.d>u.c))return;used.push(bx);
+    g+=`<text x="${right?x+12:x-12}" y="${y+4}" text-anchor="${right?"start":"end"}" font-size="11" font-weight="${on?700:500}" fill="${C.ink}" paint-order="stroke" stroke="#fff" stroke-width="3" pointer-events="none">${esc(t)}</text>`});
+  g+="</svg>";host.innerHTML=g;host.style.position="relative";
+  const tip=tipEl(host);
+  host.querySelectorAll(".qp").forEach(el=>{const p=pts.find(q=>q.i===el.dataset.i),k=qKind(p.cu),show=ev=>{const r=host.getBoundingClientRect(),b=el.getBoundingClientRect();showTip(host,tip,b.left-r.left+b.width/2,p.i,[{color:QCOL[k],name:"Cumplimiento",value:p.cu==null?"sin meta":PC(p.cu,0)},{color:C.ink3,name:"Inversión",value:$M(p.inv)},{color:C.ink3,name:"Leads",value:N(p.L)},{color:C.ink3,name:"CPL",value:$$(p.cpl)}]);tip.style.top=Math.max(6,b.top-r.top-tip.offsetHeight-8)+"px"};
+    el.addEventListener("mouseenter",show);el.addEventListener("focus",show);el.addEventListener("mouseleave",()=>tip.style.opacity=0);el.addEventListener("blur",()=>tip.style.opacity=0);
+    el.addEventListener("click",()=>toggleIni(p.i));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleIni(p.i)}})})}
+
+const HM={dim:"m",met:"L",sc:"g"};
+const HMD={m:["Medio",r=>r.m],i:["Iniciativa",r=>r.i],c:["Ciudad",r=>r.c],f:["Formato",r=>r.f],e:["Estrategia",r=>r.e],o:["Origen del presupuesto",r=>r.o],v:["Tipo de vivienda",r=>r.v]};
+const HMM={L:{n:"Leads",v:a=>a.L,f:N,k:"seq",m:"más oscuro = más leads"},inv:{n:"Inversión",v:a=>a.inv,f:$M,k:"seq",m:"más oscuro = más inversión"},cpl:{n:"CPL",v:a=>D.cpl(a),f:$$,k:"cost",m:"más oscuro = más caro por lead"},cpc:{n:"CPC",v:a=>D.cpc(a),f:$$,k:"cost",m:"más oscuro = más caro por clic"},ctr:{n:"CTR",v:a=>D.ctr(a),f:q=>PC(q,2),k:"seq",m:"más oscuro = más clics por impresión"},cumpl:{n:"Cumplimiento",v:a=>D.cumpl(a),f:q=>PC(q,0),k:"div",m:"rojo = bajo la meta · gris = 100 % · verde azulado = sobre la meta"}};
+const HMR={seq:["#E3F1F4","#B5DBE3","#6FBBCB","#2A97AE","#00728B","#044A63","#032B44"],cost:["#FDF1DC","#F8D9A6","#EFB36B","#DD8A36","#B8620F","#7F3F06"]};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mixc=(a,b,t)=>"#"+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,"0")).join("");
+function rampAt(stops,t){t=Math.max(0,Math.min(1,t));const f=t*(stops.length-1),i=Math.min(stops.length-2,Math.floor(f));return mixc(hx(stops[i]),hx(stops[i+1]),f-i)}
+const lumOf=h=>{const[r,g,b]=hx(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+function hmColor(k,t,cu){if(k==="div"){const z=Math.max(-1,Math.min(1,(cu-1)/.5));return z<0?mixc(hx("#EEF1F2"),hx("#C43C43"),-z):mixc(hx("#EEF1F2"),hx("#00839C"),z)}return rampAt(HMR[k],t)}
+function renderHeat(){
+  const host=$("hmChart");if(!host||F.view!=="anu2")return;
+  const dsel=$("hmDim");if(!dsel.options.length){dsel.innerHTML=Object.entries(HMD).map(([k,o])=>`<option value="${k}">${o[0]}</option>`).join("")}dsel.value=HM.dim;
+  $("hmMet").innerHTML=Object.entries(HMM).map(([k,o])=>`<button type="button" data-m="${k}" aria-pressed="${k===HM.met}">${o.n}</button>`).join("");
+  const M=HMM[HM.met],c=annCtx(),dm=HMD[HM.dim];
+  $("hmSc").style.display=M.k==="div"?"none":"";
+  $("hmSc").innerHTML=[["g","Escala global"],["r","Por fila"]].map(([k,t])=>`<button type="button" data-s="${k}" aria-pressed="${k===HM.sc}">${t}</button>`).join("");
+  const groups=new Map();c.rY.forEach(r=>{const k=dm[1](r);if(k==null||k==="")return;let a=groups.get(k);if(!a)groups.set(k,a=[]);a.push(r)});
+  let rows=[...groups].map(([k,rs])=>({k,tot:agg(rs),mo:byMonth(rs)})).filter(r=>r.mo.some(a=>a&&hasD(a)&&ok(M.v(a)))).sort((a,b)=>b.tot.inv-a.tot.inv);
+  const more=Math.max(0,rows.length-24);rows=rows.slice(0,24);
+  $("hmSub").textContent=`${c.Y} · ${dm[0].toLowerCase()} por mes · ${M.n}${more?` · ${more} filas menores no se muestran`:""}`;
+  if(!rows.length){host.innerHTML='<div class="empty">Sin datos con estos filtros</div>';$("hmLeg").innerHTML="";return}
+  const val=a=>a&&hasD(a)?M.v(a):null,all=rows.flatMap(r=>r.mo.map(val)).filter(ok),gmin=Math.min(...all),gmax=Math.max(...all);
+  const scale=(row,v)=>{if(HM.sc==="r"){const f=row.mo.map(val).filter(ok),lo=Math.min(...f),hi=Math.max(...f);return hi>lo?(v-lo)/(hi-lo):.5}return gmax>gmin?(v-gmin)/(gmax-gmin):.5};
+  const lbl=k=>HM.dim==="m"?mName(k):k,isF=HM.dim==="m"||HM.dim==="i";
+  const cols=MESL.map((_,i)=>i).filter(i=>rows.some(r=>hasD(r.mo[i]))),skip=MESL.map((x,i)=>cols.includes(i)?null:x).filter(Boolean);
+  let h='<table class="hmt"><thead><tr><th class="hl">'+dm[0]+"</th>"+cols.map(i=>`<th>${MESL[i]}</th>`).join("")+'<th class="hy">Año</th></tr></thead><tbody>';
+  rows.forEach(row=>{const on=HM.dim==="m"?F.med.has(row.k):HM.dim==="i"?F.sel.has(row.k):false;
+    h+=`<tr><th class="hl${on?" on":""}" scope="row">${isF?`<button type="button" data-k="${esc(row.k)}" aria-pressed="${on}" title="Clic para filtrar">${esc(lbl(row.k))}</button>`:esc(lbl(row.k))}</th>`;
+    cols.forEach(i=>{const a=row.mo[i],v=val(a);if(!ok(v)){h+='<td class="e" aria-label="sin datos">·</td>';return}
+      const t=scale(row,v),bg=hmColor(M.k,t,v),fg=lumOf(bg)<.3?"#fff":"#032B44";
+      h+=`<td data-r="${esc(row.k)}" data-i="${i}" style="background:${bg};color:${fg}">${M.f(v)}</td>`});
+    const tv=M.v(row.tot);h+=`<td class="hy"${M.k==="div"&&ok(tv)?` style="background:${hmColor("div",0,tv)};color:${lumOf(hmColor("div",0,tv))<.3?"#fff":"#032B44"}"`:""}>${M.f(tv)}</td></tr>`});
+  HM.last={rows,M,c,cols,lbl};
+  host.innerHTML=h+"</tbody></table>";host.style.position="relative";
+  let lg;if(M.k==="div")lg=`<span>50 %</span><i style="background:linear-gradient(90deg,#C43C43,#EEF1F2,#00839C)"></i><span>150 %</span>`;
+  else lg=`<span>${M.f(HM.sc==="r"?null:gmin)==="—"?"mín. de la fila":M.f(gmin)}</span><i style="background:linear-gradient(90deg,${HMR[M.k].join(",")})"></i><span>${HM.sc==="r"?"máx. de la fila":M.f(gmax)}</span>`;
+  $("hmLeg").innerHTML=lg+`<em>${skip.length?"Sin datos: "+skip.join(", ").toLowerCase()+" · ":""}${M.m}${HM.sc==="r"&&M.k!=="div"?" · escala propia por fila":""}</em>`;
+  const tip=tipEl(host);
+  host.onmouseover=e=>{const td=e.target.closest("td[data-r]");if(!td){tip.style.opacity=0;return}const row=rows.find(r=>r.k===td.dataset.r),i=+td.dataset.i,a=row.mo[i],r=host.getBoundingClientRect(),b=td.getBoundingClientRect();
+    showTip(host,tip,b.left-r.left+b.width/2,lbl(row.k)+" · "+MESF[i]+" "+c.Y,[{color:C.ink3,name:"Leads",value:N(a.L)},{color:C.ink3,name:"Inversión",value:$M(a.inv)},{color:C.ink3,name:"CPL",value:$$(D.cpl(a))},{color:C.ink3,name:"Cumplimiento",value:PC(D.cumpl(a),0)}]);tip.style.top=Math.max(4,b.top-r.top-tip.offsetHeight-6)+"px"};
+  host.onmouseleave=()=>tip.style.opacity=0;
+  host.onclick=e=>{const td=e.target.closest("td[data-r]");if(td&&HM.dim==="m"){openMonth(c.Y+"-"+String(+td.dataset.i+1).padStart(2,"0"),td.dataset.r,HM.met in MED_M?HM.met:null);return}
+    const bt=e.target.closest("button[data-k]");if(!bt)return;if(HM.dim==="m")toggleMed(bt.dataset.k);else toggleIni(bt.dataset.k)}}
+document.addEventListener("change",e=>{if(e.target.id==="hmDim"){HM.dim=e.target.value;renderHeat()}});
+document.addEventListener("click",e=>{const b=e.target.closest("#hmMet button,#hmSc button");if(!b)return;if(b.dataset.m)HM.met=b.dataset.m;if(b.dataset.s)HM.sc=b.dataset.s;renderHeat()});
+function renderExtra(){renderQuad();renderHeat()}
+
+/* ================= Lectura (lecturas automáticas, alertas, qué requiere acción) y Guía ================= */
+let lecOn=false;try{lecOn=localStorage.getItem("capital.lec")==="1"}catch(e){}
+const sgn=v=>ok(v)?(v>=0?"+":"")+PC(v,1):"s/d",vrt=(a,b)=>ok(a)&&ok(b)&&b!==0?a/b-1:null;
+const cardOf=id=>{const e=$(id);return e&&e.closest(".card")};
+const grpAgg=(rows,f)=>{const g={};rows.forEach(r=>{const k=f(r);(g[k]||(g[k]=[])).push(r)});return Object.entries(g).map(([k,v])=>({k,a:agg(v),rows:v}))};
+const lecCtx=()=>{const an=F.view==="anu"||F.view==="anu2";
+  if(an){const c=annCtx(),mo=r=>+r.ym.slice(5)-1;return{an,c,rows:c.rY,prows:c.rP.filter(r=>c.com.includes(mo(r))),rowsC:c.rY.filter(r=>c.com.includes(mo(r))),label:"en "+c.Y,pl:"2025"}}
+  const pr=prevRange();return{an,rows:rowsF(),prows:rowsF(pr),label:F.from===F.to?"en "+ymLabel(F.from):"en el periodo",pl:"el periodo previo"}};
+const LEC={
+ evoTitle:()=>{if(["anu","anu2","mar","ciu"].includes(F.view))return null;
+  const f={L:N,inv:$M,cpl:$$,ctr:q=>PC(q,2)}[evoM],v=a=>a&&hasD(a)?metricOf(a,evoM):null,i0=ymIdx(F.to)-MFIRST,cur=v(MA[i0]),prv=v(MA[i0-1]),yoy=v(MA[i0-12]);if(!ok(cur))return null;
+  const nm={L:"se registraron",inv:"la inversión fue de",cpl:"el CPL fue de",ctr:"el CTR fue de"}[evoM],un=evoM==="L"?" "+MAINL().toLowerCase():"";
+  const last=MA.map((a,i)=>({i,v:v(a)})).filter(x=>ok(x.v)&&x.i>i0-12&&x.i<=i0),best=[...last].sort((a,b)=>b.v-a.v)[0],low=[...last].sort((a,b)=>a.v-b.v)[0],lbl=x=>ymLabel(idxYm(MFIRST+x.i));
+  const up=evoM==="cpl";let t=`En ${ymLabel(F.to)} ${nm} ${f(cur)}${un}`+(ok(vrt(cur,prv))?` (${sgn(vrt(cur,prv))} frente al mes anterior`+(ok(vrt(cur,yoy))?`, ${sgn(vrt(cur,yoy))} frente al mismo mes del año pasado)`:")"):"")+".";
+  if(best&&low&&best.i!==low.i)t+=` En los últimos 12 meses el ${up?"valor más bajo":"punto más alto"} fue ${lbl(up?low:best)} (${f(up?low.v:best.v)}) y el ${up?"más alto":"más bajo"}, ${lbl(up?best:low)} (${f(up?best.v:low.v)}).`;
+  const a=[];last.forEach((x,k)=>{const p=last[k-1];if(!p||x.i!==p.i+1)return;const d=vrt(x.v,p.v);if(!ok(d))return;const bad=evoM==="cpl"?d>.25:(evoM==="L"||evoM==="inv"||evoM==="ctr")&&d<-.25&&evoM!=="inv";if(bad)a.push({lv:Math.abs(d)>.4?"hi":"mid",t:`${lbl(x)}: ${sgn(d)} frente a ${lbl(p)}`,ym:idxYm(MFIRST+x.i)})});
+  return{t,a:a.slice(-3)}},
+ eco:()=>{if(["anu","anu2","mar","ciu"].includes(F.view))return null;const x=lecCtx(),A=grpAgg(rowsF({noMed:1}),r=>r.m),P=Object.fromEntries(grpAgg(rowsF({...prevRange(),noMed:1}),r=>r.m).map(o=>[o.k,o.a]));
+  const tot=A.reduce((s,o)=>s+main(o.a),0);if(!(tot>0))return null;const L=[...A].sort((a,b)=>main(b.a)-main(a.a));
+  let t=`${mName(L[0].k)} lidera con el ${PC(main(L[0].a)/tot,0)} de ${MAINL().toLowerCase()}`;
+  const ch=A.map(o=>({k:o.k,d:vrt(main(o.a),main(P[o.k]||{L:0,im:0})),cp:vrt(D.cpl(o.a),D.cpl(P[o.k]||{Lk:0})),sh:main(o.a)/tot})).filter(o=>ok(o.d)&&o.sh>=.03).sort((a,b)=>b.d-a.d);
+  if(ch.length>1)t+=`. Mayor avance frente al periodo previo: ${mName(ch[0].k)} (${sgn(ch[0].d)}); mayor caída: ${mName(ch[ch.length-1].k)} (${sgn(ch[ch.length-1].d)}).`;else t+=".";
+  const a=[];ch.forEach(o=>{if(o.d<-.25)a.push({lv:"hi",t:`${mName(o.k)}: ${MAINL().toLowerCase()} ${sgn(o.d)}`,med:o.k});else if(ok(o.cp)&&o.cp>.2&&!ALC())a.push({lv:"mid",t:`${mName(o.k)}: CPL ${sgn(o.cp)}`,med:o.k})});
+  return{t,a:a.slice(0,3)}},
+ cumTitle:()=>{const l=iniAgg().filter(x=>planOf(x.a)>0).map(x=>({...x,cu:D.cumpl(x.a)})).filter(x=>x.cu!=null).sort((p,q)=>p.cu-q.cu);if(!l.length)return null;
+  const ok1=l.filter(x=>x.cu>=1).length,lo=l.filter(x=>x.cu<.75);
+  return{t:`${ok1} de ${l.length} iniciativas cumplen su meta y ${lo.length} están por debajo del 75 %. La más rezagada es ${l[0].k} (${PC(l[0].cu,0)}) y la más avanzada, ${l[l.length-1].k} (${PC(l[l.length-1].cu,0)}).`,a:lo.slice(0,3).map(x=>({lv:x.cu<.5?"hi":"mid",t:`${x.k}: ${PC(x.cu,0)} de la meta`,ini:x.k}))}},
+ medDonTitle:()=>{if(["anu","anu2","mar","ciu"].includes(F.view))return null;const A=grpAgg(rowsF({noMed:1}),r=>r.m).sort((a,b)=>main(b.a)-main(a.a)),tot=A.reduce((s,o)=>s+main(o.a),0);if(!(tot>0))return null;const s1=main(A[0].a)/tot,s2=A[1]?main(A[1].a)/tot:0;
+  return{t:`${mName(A[0].k)} y ${A[1]?mName(A[1].k):"el resto"} suman el ${PC(s1+s2,0)} del total.`+(s1>=.6?" La dependencia de un solo medio es alta.":" El reparto no depende de un solo medio."),a:s1>=.6?[{lv:"mid",t:`${mName(A[0].k)} concentra el ${PC(s1,0)}`,med:A[0].k}]:[]}},
+ aMainT:()=>null,
+ bMixT:()=>{if(F.view!=="anu2")return null;const x=lecCtx(),A=grpAgg(x.rows,r=>r.m).filter(o=>o.k),ti=A.reduce((s,o)=>s+o.a.inv,0),tl=A.reduce((s,o)=>s+o.a.L,0);if(!(ti>0))return null;
+  const L=[...A].sort((a,b)=>b.a.inv-a.a.inv),t0=L[0];let t=`${mName(t0.k)} concentra el ${PC(t0.a.inv/ti,0)} de la inversión de ${x.c.Y} y aporta el ${PC(tl>0?t0.a.L/tl:0,0)} de los leads.`;
+  const a=[];L.forEach(o=>{const si=o.a.inv/ti,sl=tl>0?o.a.L/tl:0;if(si>=.05&&sl<si*.6)a.push({lv:"mid",t:`${mName(o.k)}: ${PC(si,0)} de la inversión, ${PC(sl,0)} de los leads`,med:o.k})});return{t,a:a.slice(0,2)}},
+ bEcoT:()=>{if(F.view!=="anu2")return null;const x=lecCtx(),A=grpAgg(x.rowsC,r=>r.m),P=Object.fromEntries(grpAgg(x.prows,r=>r.m).map(o=>[o.k,o.a])),ch=A.map(o=>({k:o.k,d:vrt(o.a.L,(P[o.k]||{}).L),c:vrt(D.cpl(o.a),D.cpl(P[o.k]||{Lk:0}))})).filter(o=>ok(o.d)).sort((a,b)=>b.d-a.d);if(!ch.length)return null;
+  const a=[];ch.forEach(o=>{if(ok(o.c)&&o.c>.2)a.push({lv:"mid",t:`${mName(o.k)}: CPL ${sgn(o.c)} frente a ${x.c.P}`,med:o.k})});
+  return{t:`Con los mismos meses, ${mName(ch[0].k)} es el medio que más crece frente a ${x.c.P} (${sgn(ch[0].d)} en leads)`+(ch.length>1?` y ${mName(ch[ch.length-1].k)} el que menos (${sgn(ch[ch.length-1].d)}).`:"."),a:a.slice(0,2)}},
+ qT:()=>{if(F.view!=="anu2")return null;const{c,pts}=quadPoints();if(!pts.length)return null;const mi=medianOf(pts.map(p=>p.inv)),ml=medianOf(pts.map(p=>p.L)),bad=pts.filter(p=>p.inv>mi&&p.L<ml).sort((a,b)=>b.inv-a.inv),good=pts.filter(p=>p.cu!=null&&p.cu>=1&&p.cpl!=null).sort((a,b)=>a.cpl-b.cpl)[0];
+  return{t:`La mitad de las iniciativas invierte más de ${$M(mi)} en el año y la mitad produce más de ${N(ml)} leads. ${bad.length?`${bad.length} combinan inversión alta con leads bajos`+(bad.length<=3?": "+bad.map(p=>p.i).join(", ")+".":"."):"Ninguna combina inversión alta con leads bajos."}`+(good?` Con meta cumplida, la de menor CPL es ${good.i} (${$$(good.cpl)}).`:""),a:bad.slice(0,3).map(p=>({lv:"hi",t:`${p.i}: ${$M(p.inv)} para ${N(p.L)} leads`,ini:p.i}))}},
+ hmT:()=>{if(F.view!=="anu2"||!HM.last)return null;const{rows,M,c,cols,lbl}=HM.last,cells=[];rows.forEach(r=>cols.forEach(i=>{const a=r.mo[i];if(a&&hasD(a)){const v=M.v(a);if(ok(v))cells.push({r:r.k,i,v})}}));if(cells.length<2)return null;
+  const hi=[...cells].sort((a,b)=>b.v-a.v)[0],lo=[...cells].sort((a,b)=>a.v-b.v)[0],f=x=>`${lbl(x.r)} en ${MESF[x.i]} (${M.f(x.v)})`;
+  if(M.k==="div"){const n=cells.filter(x=>x.v<.75).length;return{t:`${n} de ${cells.length} celdas están por debajo del 75 % de la meta. El peor registro es ${f(lo)} y el mejor, ${f(hi)}.`,a:n?[{lv:"mid",t:`Peor celda: ${f(lo)}`}]:[]}}
+  const cost=M.k==="cost";return{t:`El valor más alto es ${f(hi)} y el más bajo, ${f(lo)}.`+(cost?" En costos, más oscuro significa más caro.":""),a:cost&&hi.v>2*medianOf(cells.map(x=>x.v))?[{lv:"mid",t:`Atípico: ${f(hi)}`}]:[]}},
+ ciuTitle:()=>null
+};
+const LEC_RULES=[["evoTitle","evoTitle"],["eco","ecoT"],["cumTitle","cumTitle"],["medDonTitle","medDonTitle"],["bMixT","bMixT"],["bEco","bEcoT"],["qChart","qT"],["hmChart","hmT"]];
+function lecCards(){return[["evoTitle",LEC.evoTitle],["medH3",LEC.eco,()=>$("medSeg")],["cumTitle",LEC.cumTitle],["medDonTitle",LEC.medDonTitle],["bMixT",LEC.bMixT],["bEco",LEC.bEcoT,null,1],["qChart",LEC.qT],["hmChart",LEC.hmT]]}
+function lecNode(r){const d=document.createElement("div");d.className="lec";const sv=l=>`<i class="sv ${l}" aria-hidden="true"></i>`;
+  d.innerHTML=`<span class="lec-k">Lectura</span><p>${esc(r.t)}</p>`+(r.a&&r.a.length?`<div class="lec-a">${r.a.map(x=>`<button type="button" class="lec-chip ${x.lv}"${x.ym?` data-ym="${x.ym}"`:""}${x.lm?` data-lm="${esc(x.lm)}"`:""}${x.med?` data-lm="${esc(x.med)}"`:""}${x.ini?` data-li="${esc(x.ini)}"`:""}>${sv(x.lv)}<span><b>${x.lv==="hi"?"Atención":"Revisar"}</b> ${esc(x.t)}</span></button>`).join("")}</div>`:"");return d}
+function lecClear(){document.querySelectorAll(".lec").forEach(e=>e.remove());document.querySelectorAll("[data-h0]").forEach(c=>{c.style.setProperty("--h",c.dataset.h0);delete c.dataset.h0})}
+function renderLectura(){
+  lecClear();const pn=$("lecPanel");
+  $("lecBtn").setAttribute("aria-pressed",String(lecOn));document.body.classList.toggle("lec-on",lecOn);
+  if(!lecOn||F.view==="mar"){pn.hidden=true;return}
+  lecCards().forEach(([id,fn,alt,anchorEco])=>{let card=id==="medH3"?$("medSeg").closest(".card"):cardOf(id);if(!card||!card.offsetParent)return;let r=null;try{r=fn()}catch(e){r=null}if(!r)return;const ph=card.querySelector(":scope>.ph");if(ph){const n=lecNode(r);ph.after(n);if(card.classList.contains("hcard")&&!card.classList.contains("auto-h")){const cur=card.style.getPropertyValue("--h")||getComputedStyle(card).getPropertyValue("--h");const v=parseInt(cur);if(v){card.dataset.h0=v+"px";card.style.setProperty("--h",(v+n.offsetHeight+10)+"px")}}}});
+  renderAcc(pn)}
+function accItems(){const x=lecCtx(),it=[];
+  const byI=grpAgg(x.rows.filter(r=>!NOPERF.includes(r.e)),r=>r.i),cu=byI.map(o=>({...o,cu:D.cumpl(o.a)})).filter(o=>o.cu!=null&&planOf(o.a)>=200).sort((a,b)=>a.cu-b.cu);
+  cu.filter(o=>o.cu<.75).slice(0,3).forEach(o=>it.push({lv:o.cu<.5?"hi":"mid",p:o.cu<.5?1:3,t:`${o.k} va en ${PC(o.cu,0)} de su meta`,s:`${N(o.a.Lc)} de ${N(o.a.Lp)} leads planeados`,ini:o.k}));
+  byI.filter(o=>o.a.inv>=1e6&&o.a.L===0).slice(0,2).forEach(o=>it.push({lv:"hi",p:0,t:`${o.k} invirtió ${$M(o.a.inv)} sin generar leads`,s:"Revisa si la campaña es de alcance o si falta cargar leads",ini:o.k}));
+  const A=grpAgg(x.rows,r=>r.m),P=Object.fromEntries(grpAgg(x.prows,r=>r.m).map(o=>[o.k,o.a])),tot=A.reduce((s,o)=>s+o.a.inv,0);
+  A.forEach(o=>{const d=vrt(D.cpl(o.a),D.cpl(P[o.k]||{Lk:0}));if(ok(d)&&d>.2&&tot>0&&o.a.inv/tot>.1&&!ALC())it.push({lv:"mid",p:4,t:`El CPL de ${mName(o.k)} sube ${sgn(d)}`,s:`${$$(D.cpl(o.a))} frente a ${$$(D.cpl(P[o.k]))} en ${x.pl}`,lm:o.k})});
+  const a=agg(x.rows),e=D.ejec(a);if(ok(e)&&(e<.8||e>1.05))it.push({lv:"mid",p:5,t:e<.8?`Se ejecutó el ${PC(e,0)} del presupuesto planeado`:`Se superó el presupuesto planeado: ${PC(e,0)}`,s:e<.8?"Hay presupuesto sin usar frente al plan":"El gasto va por encima de lo planeado"});
+  if(!x.an){const i0=ymIdx(F.to)-MFIRST,c=MA[i0],p=MA[i0-1];if(hasD(c)&&hasD(p)){const d=vrt(main(c),main(p));if(ok(d)&&d<-.2)it.push({lv:"hi",p:2,t:`${MAINL()} ${sgn(d)} en ${ymLabel(F.to)} frente al mes anterior`,s:"Abre el mes para ver qué campañas cayeron",ym:F.to})}}
+  return it.sort((a,b)=>a.p-b.p).slice(0,5)}
+function renderAcc(pn){const it=accItems();pn.hidden=false;
+  pn.innerHTML=`<div class="acc-h"><h3>Qué requiere acción</h3><span>${it.length?it.length+" "+(it.length===1?"punto prioritario":"puntos prioritarios")+" con los filtros actuales":"Sin alertas con los filtros actuales"}</span><button type="button" id="accX" aria-label="Ocultar el panel">Ocultar</button></div>`+(it.length?`<ul class="acc-l">${it.map(x=>`<li><i class="sv ${x.lv}" aria-hidden="true"></i><div><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div><button type="button" class="acc-go"${x.ym?` data-ym="${x.ym}"`:""}${x.lm?` data-lm="${esc(x.lm)}"`:""}${x.ini?` data-li="${esc(x.ini)}"`:""}>${x.ym?"Ver mes":"Filtrar"}</button></li>`).join("")}</ul>`:"")}
+document.addEventListener("click",e=>{const b=e.target.closest(".lec-chip,.acc-go");if(b){if(b.dataset.ym)openMonth(b.dataset.ym,b.dataset.lm||null);else if(b.dataset.li)toggleIni(b.dataset.li);else if(b.dataset.lm)toggleMed(b.dataset.lm);return}
+  if(e.target.closest("#accX")){$("lecPanel").hidden=true;return}
+  const t=e.target.closest("#lecBtn");if(t){lecOn=!lecOn;try{localStorage.setItem("capital.lec",lecOn?"1":"0")}catch(x){}renderAll()}});
+const _renderExtra=renderExtra;renderExtra=function(){_renderExtra();renderLectura()};
+
+/* Guía: recorrido gráfica por gráfica con resaltado neón */
+const GD={on:false,i:0,steps:[]};
+function gdSteps(){return[...document.querySelectorAll("#dash>.card")].filter(c=>c.offsetParent&&c.offsetHeight>40&&c.querySelector(".ph .hlp")).map(c=>({c,k:c.querySelector(".ph .hlp").dataset.hk}))}
+function gdShow(){const s=GD.steps[GD.i];if(!s)return;document.querySelectorAll(".gd-on").forEach(e=>e.classList.remove("gd-on"));s.c.classList.add("gd-on");
+  s.c.scrollIntoView({behavior:"smooth",block:"start"});const H=HELP[s.k]||["","","",""],lec=s.c.querySelector(".lec p"),p=$("gdPanel");
+  p.innerHTML=`<div class="gd-top"><span>${GD.i+1} de ${GD.steps.length}</span><b>${esc(s.k)}</b><button type="button" id="gdX" aria-label="Salir de la guía">Salir</button></div><div class="gd-body"><section><h4>Qué muestra</h4><p>${esc(H[0])}</p></section><section><h4>Cómo leerla</h4><p>${esc(H[1])}</p></section>${H[3]?`<section><h4>Ojo con</h4><p>${esc(H[3])}</p></section>`:`<section><h4>Para qué sirve</h4><p>${esc(H[2])}</p></section>`}${lec?`<section class="gd-lec"><h4>Lectura de hoy</h4><p>${esc(lec.textContent)}</p></section>`:""}</div><div class="gd-nav"><button type="button" id="gdP"${GD.i?"":" disabled"}>Anterior</button><div class="gd-dots">${GD.steps.map((_,i)=>`<i class="${i===GD.i?"on":""}"></i>`).join("")}</div><button type="button" id="gdN" class="pri">${GD.i===GD.steps.length-1?"Terminar":"Siguiente"}</button></div>`}
+function gdStart(){GD.steps=gdSteps();if(!GD.steps.length)return;GD.on=true;GD.i=0;document.body.classList.add("gd-run");$("gdDim").hidden=false;$("gdPanel").hidden=false;$("guiaBtn").setAttribute("aria-pressed","true");gdShow()}
+function gdStop(){GD.on=false;document.body.classList.remove("gd-run");$("gdDim").hidden=true;$("gdPanel").hidden=true;$("guiaBtn").setAttribute("aria-pressed","false");document.querySelectorAll(".gd-on").forEach(e=>e.classList.remove("gd-on"))}
+document.addEventListener("click",e=>{if(e.target.closest("#guiaBtn")){GD.on?gdStop():gdStart();return}if(!GD.on)return;
+  if(e.target.closest("#gdX")||e.target.id==="gdDim")gdStop();else if(e.target.closest("#gdN")){if(GD.i>=GD.steps.length-1)gdStop();else{GD.i++;gdShow()}}else if(e.target.closest("#gdP")&&GD.i){GD.i--;gdShow()}});
+document.addEventListener("keydown",e=>{if(!GD.on)return;if(e.key==="Escape"){e.stopImmediatePropagation();gdStop()}else if(e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();if(GD.i<GD.steps.length-1){GD.i++;gdShow()}}else if(e.key==="ArrowLeft"||e.key==="ArrowUp"){e.preventDefault();if(GD.i){GD.i--;gdShow()}}},true);
 
 /* Portada narrativa: conserva filtros y lógica originales al regresar. */
 const storyPortal=$("storyPortal"),storyVision=$("storyVision");
