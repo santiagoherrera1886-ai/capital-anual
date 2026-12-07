@@ -454,7 +454,7 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:34px;backgroun
 }
 
 /* ---------- 12. Performance por medio ---------- */
-.eco{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;overflow:visible}
+.eco{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;overflow:visible}
 .medc{min-width:0;padding:12px 16px 11px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);transition:box-shadow .2s,border-color .2s}
 .medc:hover{border-color:#C9D8DE;box-shadow:var(--shadow)}
 .medc-h{display:flex;align-items:center;gap:12px}
@@ -473,7 +473,7 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:34px;backgroun
 .mtr.on{grid-template-rows:1fr;opacity:1}
 .mtr-w{min-height:0;overflow:hidden}
 .mtr-h{margin-top:14px;padding:12px 2px 0;border-top:1px solid var(--border);font-size:12px;color:var(--text-2)}
-.mtr-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;padding:10px 0 2px}
+.mtr-g{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;padding:10px 0 2px}
 .mtr .sm{transform:translateY(8px);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
 .mtr.on .sm{transform:none;opacity:1}
 .mtr.on .sm:nth-child(2){transition-delay:.05s}.mtr.on .sm:nth-child(3){transition-delay:.1s}.mtr.on .sm:nth-child(4){transition-delay:.15s}
@@ -806,7 +806,7 @@ details.dq li b{color:var(--navy)}
   .camp-card .scr{max-height:none}
   .ph{gap:8px}
   .ph .seg{max-width:100%;overflow-x:auto;flex-wrap:nowrap}
-  .eco{grid-template-columns:minmax(0,1fr)}
+  .eco{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
   .mk{grid-template-columns:repeat(2,minmax(0,1fr))}
   .smg,.mdl-k{grid-template-columns:1fr 1fr}
   #ciuCmp{grid-template-columns:minmax(0,1fr)}
@@ -841,6 +841,14 @@ details.dq li b{color:var(--navy)}
 .hlp:hover,.hlp:focus-visible{opacity:1;border-color:var(--blue);color:var(--blue)}
 @media(max-width:700px){.ph .seg,.ph .phr,.ph .seg-w{flex-wrap:wrap;max-width:100%;min-width:0}.ph .phr{width:100%}.ph .seg button{flex:1 1 auto}}
 .ph h3:has(+.hlp){display:inline}.ph h3:has(+.hlp)~.sub{display:block}.ph>h3+.hlp{margin-right:auto;align-self:center}
+.medc{container-type:inline-size}
+@container (max-width:270px){.medc-h{gap:8px}.medc-lg{width:34px;height:34px}.medc-lg img{max-width:34px;max-height:30px}.medc .chipd{padding:2px 6px;font-size:11px;gap:2px}.medc-t b{font-size:14px}.medc-v strong{font-size:18px}}
+/* filas de tarjetas siempre a todo el ancho: una fila si caben, si no 2 columnas sin huecos, luego 1 */
+@media(max-width:1180px){.eco{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1380px){.mtr-g{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){.eco>:last-child:nth-child(odd),.mtr-g>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:1380px){.mtr-g>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:560px){.eco,.mtr-g{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
 .hlp-host{position:relative}.hlp-host>.hlp{position:absolute;top:8px;right:10px;margin:0}
 .hlp-c{width:min(560px,100%)}.hlp-b{padding:4px 22px 22px;overflow:auto}.hlp-b section{margin-top:14px}.hlp-b h4{margin:0 0 4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--blue)}.hlp-b p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}.hlp-b .ojo{background:var(--grid);border-radius:12px;padding:10px 12px}.hlp-b .ojo h4{color:var(--ink2)}
 .mtr .chart{cursor:pointer}
