@@ -1020,6 +1020,8 @@ body.app-in>.body,body.app-in>#top{animation:appin .45s cubic-bezier(.2,.7,.2,1)
 .fl-svg{animation:svgflash .6s ease-out}
 .fl-val{border-radius:6px;animation:valflash .55s ease-out}
 @media(prefers-reduced-motion:reduce){.fl-row,.fl-svg,.fl-val,#tlBody:not([hidden]){animation:none!important}}
+.dn-seg,.dn-row{cursor:pointer;transition:opacity .2s,filter .15s}.dn-seg:hover{filter:brightness(1.1)}.dn-row:hover{background:#EDF4F7}.dn-off{opacity:.3}.dn-row:focus-visible{outline:2px solid var(--capital);outline-offset:2px}
+.hmt td[data-r]{cursor:pointer}.hmt td[data-r]:hover{outline:2px solid var(--navy);outline-offset:-2px}
 </style>
 </head>
 <body class="story-open">
@@ -1284,11 +1286,11 @@ function kpiHtml(lb,icon,v,ch,note){const L=String(v).replace(/<[^>]*>/g,"").len
 function donutHtml(o){
   const R=57,r=38,cx=60,cy=60,n=o.ents.length,tot=o.tot||1;let ang=-Math.PI/2,arcs="";
   const P=(rad,a)=>(cx+rad*Math.cos(a)).toFixed(2)+" "+(cy+rad*Math.sin(a)).toFixed(2);
-  o.ents.forEach(([k,v])=>{const fr=v/tot,col=MC[k]||MC.Otro,tt=`<title>${esc(mName(k))}: ${o.val(v)} (${PC(fr,1)})</title>`;
-    if(fr>=.999){arcs+=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${col}" stroke-width="${R-r}">${tt}</circle>`;ang+=Math.PI*2;return}
+  o.ents.forEach(([k,v])=>{const fr=v/tot,col=MC[k]||MC.Otro,dm=o.sel?` data-dmed="${esc(k)}" class="dn-seg${o.sel.size&&!o.sel.has(k)?" dn-off":""}"`:"",tt=`<title>${esc(mName(k))}: ${o.val(v)} (${PC(fr,1)})</title>`;
+    if(fr>=.999){arcs+=`<circle${dm} cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${col}" stroke-width="${R-r}">${tt}</circle>`;ang+=Math.PI*2;return}
     const gap=n>1?Math.min(.018,fr*Math.PI):0,a1=ang+gap/2,a2=Math.max(a1+.004,ang+fr*Math.PI*2-gap/2),big=a2-a1>Math.PI?1:0;
-    arcs+=`<path d="M${P(R,a1)}A${R} ${R} 0 ${big} 1 ${P(R,a2)}L${P(r,a2)}A${r} ${r} 0 ${big} 0 ${P(r,a1)}Z" fill="${col}">${tt}</path>`;ang+=fr*Math.PI*2});
-  return `<div class="don"><div class="don-c"><svg viewBox="0 0 120 120" role="img" aria-label="${esc(o.label)}">${arcs}</svg><div class="don-t"><b>${o.center}</b><span>${esc(o.unit)}</span></div></div><div class="don-l">${o.ents.map(([k,v])=>`<div class="don-r" title="${esc(mName(k))}: ${o.val(v)}"><i style="background:${MC[k]||MC.Otro}"></i><span class="mlg">${medLogo(k)}</span><span class="nm">${esc(mName(k))}</span><b>${PC(v/tot,0)}</b><span class="v">${o.val(v)}</span></div>`).join("")}</div></div>`}
+    arcs+=`<path${dm} d="M${P(R,a1)}A${R} ${R} 0 ${big} 1 ${P(R,a2)}L${P(r,a2)}A${r} ${r} 0 ${big} 0 ${P(r,a1)}Z" fill="${col}">${tt}</path>`;ang+=fr*Math.PI*2});
+  return `<div class="don"><div class="don-c"><svg viewBox="0 0 120 120" role="img" aria-label="${esc(o.label)}">${arcs}</svg><div class="don-t"><b>${o.center}</b><span>${esc(o.unit)}</span></div></div><div class="don-l">${o.ents.map(([k,v])=>`<div class="don-r${o.sel?" dn-row":""}${o.sel&&o.sel.size&&!o.sel.has(k)?" dn-off":""}"${o.sel?` data-dmed="${esc(k)}" tabindex="0" role="button" aria-pressed="${o.sel.has(k)}"`:""} title="${esc(mName(k))}: ${o.val(v)}"><i style="background:${MC[k]||MC.Otro}"></i><span class="mlg">${medLogo(k)}</span><span class="nm">${esc(mName(k))}</span><b>${PC(v/tot,0)}</b><span class="v">${o.val(v)}</span></div>`).join("")}</div></div>`}
 /* títulos que cambian con la métrica, salvo que el editor tenga uno propio */
 function setDynTitle(id,txt){const h=$(id);if(!h)return;const c=h.closest(".card"),tk=c&&c.dataset.tk,t=tk&&LAY.t[tk];if(t&&t.h!=null)return;if(h!==document.activeElement)h.textContent=txt}
 const CITYC={"Bogotá":"#00839C","Medellín":"#0468AF"};
@@ -1542,14 +1544,14 @@ function renderInvCharts(){
   $("invBul").innerHTML=l.length?l.map(q=>{const ej=q.a.inv/q.a.ip,col=ej>1.05?C.warn:ej<.7?C.ink3:C.blue,w=Math.min(ej,1.5)/1.5*100;
     return `<button type="button" class="bl" data-i="${esc(q.k)}" title="${esc(q.k)}: ${$M(q.a.inv)} de ${$M(q.a.ip)}"><span class="nm">${esc(q.k)}</span><div class="trk"><i style="width:${w}%;background:${col}"></i><u style="left:66.7%"></u></div><span class="vl"><b style="color:${ej>1.05?"var(--warn)":"inherit"}">${PC(ej,0)}</b> · ${$M(q.a.inv)}</span></button>`}).join(""):'<div class="empty">Sin presupuesto planeado en este filtro</div>';
   /* donut por medio */
-  const rows=rowsF(),t={};rows.forEach(r=>{const m=meds.includes(r.m)?r.m:"Otro";t[m]=(t[m]||0)+r.inv});const ents=Object.entries(t).filter(z=>z[1]>0).sort((p,q)=>q[1]-p[1]),tot=ents.reduce((s,z)=>s+z[1],0)||1;
-  $("invDon").innerHTML=ents.length?donutHtml({ents,tot,center:$M(tot),unit:"Inversión",val:$M,label:"Reparto de la inversión por medio"}):'<div class="empty">Sin inversión</div>'}
+  const rows=rowsF({noMed:1}),t={};rows.forEach(r=>{const m=meds.includes(r.m)?r.m:"Otro";t[m]=(t[m]||0)+r.inv});const ents=Object.entries(t).filter(z=>z[1]>0).sort((p,q)=>q[1]-p[1]),tot=ents.reduce((s,z)=>s+z[1],0)||1;
+  $("invDon").innerHTML=ents.length?donutHtml({ents,tot,center:$M(tot),unit:"Inversión",val:$M,sel:F.med,label:"Reparto de la inversión por medio"}):'<div class="empty">Sin inversión</div>'}
 /* ---------- distribución del resultado principal por medio ---------- */
 function renderMedDon(){
-  const t={};rowsF().forEach(r=>{t[r.m]=(t[r.m]||0)+(ALC()?r.im:r.L)});
+  const t={};rowsF({noMed:1}).forEach(r=>{t[r.m]=(t[r.m]||0)+(ALC()?r.im:r.L)});
   const ents=Object.entries(t).filter(z=>z[1]>0).sort((p,q)=>q[1]-p[1]),tot=ents.reduce((s,z)=>s+z[1],0),lb=MAINL();
   setDynTitle("medDonTitle","Distribución de "+lb.toLowerCase()+" por medio");
-  $("medDon").innerHTML=ents.length?donutHtml({ents,tot,center:N(tot),unit:lb,val:N,label:"Distribución de "+lb.toLowerCase()+" por medio"}):`<div class="empty">Sin ${lb.toLowerCase()} con estos filtros</div>`}
+  $("medDon").innerHTML=ents.length?donutHtml({ents,tot,center:N(tot),unit:lb,val:N,sel:F.med,label:"Distribución de "+lb.toLowerCase()+" por medio"}):`<div class="empty">Sin ${lb.toLowerCase()} con estos filtros</div>`}
 /* ---------- detalle por campaña ---------- */
 let campSort={k:"main",dir:-1},campAll=false;
 const CAMP_N=10;
@@ -2571,14 +2573,14 @@ function renderHeat(){
   if(!rows.length){host.innerHTML='<div class="empty">Sin datos con estos filtros</div>';$("hmLeg").innerHTML="";return}
   const val=a=>a&&hasD(a)?M.v(a):null,all=rows.flatMap(r=>r.mo.map(val)).filter(ok),gmin=Math.min(...all),gmax=Math.max(...all);
   const scale=(row,v)=>{if(HM.sc==="r"){const f=row.mo.map(val).filter(ok),lo=Math.min(...f),hi=Math.max(...f);return hi>lo?(v-lo)/(hi-lo):.5}return gmax>gmin?(v-gmin)/(gmax-gmin):.5};
-  const lbl=k=>HM.dim==="m"?mName(k):k,isF=HM.dim==="m"||HM.dim==="i";
+  const lbl=k=>HM.dim==="m"?mName(k):k,isF=["m","i","f","e","o","v"].includes(HM.dim),HS={f:F.fmt,e:F.est,o:F.ori,v:F.viv},isOn=k=>HM.dim==="m"?F.med.has(k):HM.dim==="i"?F.sel.has(k):HS[HM.dim]?HS[HM.dim].has(k):false,togg=k=>{if(HM.dim==="m")toggleMed(k);else if(HM.dim==="i")toggleIni(k);else if(HS[HM.dim]){const S=HS[HM.dim];S.has(k)?S.delete(k):S.add(k);buildDds();renderAll()}};
   const cols=MESL.map((_,i)=>i).filter(i=>rows.some(r=>hasD(r.mo[i]))),skip=MESL.map((x,i)=>cols.includes(i)?null:x).filter(Boolean);
   let h='<table class="hmt"><thead><tr><th class="hl">'+dm[0]+"</th>"+cols.map(i=>`<th>${MESL[i]}</th>`).join("")+'<th class="hy">Año</th></tr></thead><tbody>';
-  rows.forEach(row=>{const on=HM.dim==="m"?F.med.has(row.k):HM.dim==="i"?F.sel.has(row.k):false;
+  rows.forEach(row=>{const on=isOn(row.k);
     h+=`<tr><th class="hl${on?" on":""}" scope="row">${isF?`<button type="button" data-k="${esc(row.k)}" aria-pressed="${on}" title="Clic para filtrar">${esc(lbl(row.k))}</button>`:esc(lbl(row.k))}</th>`;
     cols.forEach(i=>{const a=row.mo[i],v=val(a);if(!ok(v)){h+='<td class="e" aria-label="sin datos">·</td>';return}
       const t=scale(row,v),bg=hmColor(M.k,t,v),fg=lumOf(bg)<.3?"#fff":"#032B44";
-      h+=`<td data-r="${esc(row.k)}" data-i="${i}" style="background:${bg};color:${fg}">${M.f(v)}</td>`});
+      h+=`<td data-r="${esc(row.k)}" data-mi="${i}" style="background:${bg};color:${fg}">${M.f(v)}</td>`});
     const tv=M.v(row.tot);h+=`<td class="hy"${M.k==="div"&&ok(tv)?` style="background:${hmColor("div",0,tv)};color:${lumOf(hmColor("div",0,tv))<.3?"#fff":"#032B44"}"`:""}>${M.f(tv)}</td></tr>`});
   HM.last={rows,M,c,cols,lbl};
   host.innerHTML=h+"</tbody></table>";host.style.position="relative";
@@ -2586,11 +2588,12 @@ function renderHeat(){
   else lg=`<span>${M.f(HM.sc==="r"?null:gmin)==="—"?"mín. de la fila":M.f(gmin)}</span><i style="background:linear-gradient(90deg,${HMR[M.k].join(",")})"></i><span>${HM.sc==="r"?"máx. de la fila":M.f(gmax)}</span>`;
   $("hmLeg").innerHTML=lg+`<em>${skip.length?"Sin datos: "+skip.join(", ").toLowerCase()+" · ":""}${M.m}${HM.sc==="r"&&M.k!=="div"?" · escala propia por fila":""}</em>`;
   const tip=tipEl(host);
-  host.onmouseover=e=>{const td=e.target.closest("td[data-r]");if(!td){tip.style.opacity=0;return}const row=rows.find(r=>r.k===td.dataset.r),i=+td.dataset.i,a=row.mo[i],r=host.getBoundingClientRect(),b=td.getBoundingClientRect();
+  host.onmouseover=e=>{const td=e.target.closest("td[data-r]");if(!td){tip.style.opacity=0;return}const row=rows.find(r=>r.k===td.dataset.r),i=+td.dataset.mi,a=row.mo[i],r=host.getBoundingClientRect(),b=td.getBoundingClientRect();
     showTip(host,tip,b.left-r.left+b.width/2,lbl(row.k)+" · "+MESF[i]+" "+c.Y,[{color:C.ink3,name:"Leads",value:N(a.L)},{color:C.ink3,name:"Inversión",value:$M(a.inv)},{color:C.ink3,name:"CPL",value:$$(D.cpl(a))},{color:C.ink3,name:"Cumplimiento",value:PC(D.cumpl(a),0)}]);tip.style.top=Math.max(4,b.top-r.top-tip.offsetHeight-6)+"px"};
   host.onmouseleave=()=>tip.style.opacity=0;
-  host.onclick=e=>{const td=e.target.closest("td[data-r]");if(td&&HM.dim==="m"){openMonth(c.Y+"-"+String(+td.dataset.i+1).padStart(2,"0"),td.dataset.r,HM.met in MED_M?HM.met:null);return}
-    const bt=e.target.closest("button[data-k]");if(!bt)return;if(HM.dim==="m")toggleMed(bt.dataset.k);else toggleIni(bt.dataset.k)}}
+  host.onclick=e=>{const td=e.target.closest("td[data-r]");if(td&&HM.dim==="m"){openMonth(c.Y+"-"+String(+td.dataset.mi+1).padStart(2,"0"),td.dataset.r,HM.met in MED_M?HM.met:null);return}
+    if(td&&isF){togg(td.dataset.r);return}
+    const bt=e.target.closest("button[data-k]");if(!bt)return;togg(bt.dataset.k)}}
 document.addEventListener("change",e=>{if(e.target.id==="hmDim"){HM.dim=e.target.value;renderHeat()}});
 document.addEventListener("click",e=>{const b=e.target.closest("#hmMet button,#hmSc button");if(!b)return;if(b.dataset.m)HM.met=b.dataset.m;if(b.dataset.s)HM.sc=b.dataset.s;renderHeat()});
 function renderExtra(){renderQuad();renderHeat();renderLan()}
@@ -2809,6 +2812,8 @@ function renderLd(list){
 (function(){const set=(id,k,fn)=>{$(id).querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{fn(b.dataset.m);$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderLan()}))};
   set("lcSeg","lc",v=>{lcM=v});set("ldSeg","ld",v=>{ldM=v})})();
 
+document.addEventListener("click",e=>{const d=e.target.closest("[data-dmed]");if(d)toggleMed(d.getAttribute("data-dmed"))});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const d=e.target.closest&&e.target.closest(".dn-row[data-dmed]");if(d){e.preventDefault();toggleMed(d.getAttribute("data-dmed"))}}});
 /* Resalte breve al seleccionar y destello breve de cifras que cambian */
 (function(){
   const rm=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
