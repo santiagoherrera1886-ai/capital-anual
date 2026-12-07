@@ -823,7 +823,18 @@ details.dq li b{color:var(--navy)}
 /* --- Nico: filtro por medio, cuadro de inversiones, origen en barra lateral, VIS --- */
 .mk .cmpl{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);flex-wrap:wrap}.mk .cmpl b{color:var(--ink)}
 .medc-pv{margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:12px;color:var(--text-2)}.medc-pv b{color:var(--navy)}
-.medc{cursor:pointer}.medc.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c),var(--shadow)}.medc.dim{opacity:.5}.medc.dim:hover{opacity:1}.medc:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.medc{cursor:pointer;position:relative;transition:transform .22s cubic-bezier(.3,1.4,.5,1),box-shadow .2s,border-color .2s,opacity .2s}
+.medc-lg{transition:transform .28s cubic-bezier(.3,1.7,.5,1),filter .25s}
+.medc:hover,.medc:focus-visible{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 22px -8px color-mix(in srgb,var(--c) 55%,transparent),var(--shadow)}
+.medc:hover .medc-lg,.medc:focus-visible .medc-lg{transform:rotate(-7deg) scale(1.14)}
+.medc:active{transform:translateY(0) scale(.985)}.medc:active .medc-lg{transform:rotate(4deg) scale(.94)}
+.medc.on .medc-lg{filter:drop-shadow(0 4px 9px color-mix(in srgb,var(--c) 50%,transparent))}
+.medc.on .medc-bar i{box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent)}
+.medc.on::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--c)}
+.medc.mpop .medc-lg{animation:medc-pop .5s cubic-bezier(.3,1.7,.5,1)}.medc.mpop::before{content:"";position:absolute;left:16px;top:14px;width:42px;height:42px;border-radius:50%;border:2px solid var(--c);pointer-events:none;animation:medc-ring .6s ease-out forwards}
+@keyframes medc-pop{0%{transform:scale(.7) rotate(-14deg)}55%{transform:scale(1.28) rotate(7deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes medc-ring{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(2.1)}}
+@media(prefers-reduced-motion:reduce){.medc,.medc-lg{transition:none}.medc.mpop .medc-lg,.medc.mpop::before{animation:none}.medc:hover{transform:none}}.medc.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c),var(--shadow)}.medc.dim{opacity:.5}.medc.dim:hover{opacity:1}.medc:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .invw{container-type:inline-size;overflow-x:hidden!important}
 #inv{width:100%;table-layout:fixed}#inv th,#inv td{padding:6px 4px;font-size:11px;white-space:nowrap;overflow:hidden}#inv th{font-size:9px;letter-spacing:.03em}#inv th:first-child,#inv td.l{width:22%;white-space:normal;overflow-wrap:anywhere;line-height:1.2}#inv .c{display:none}
 @container (max-width:740px){#inv .f{display:none}#inv .c{display:inline}#inv th:first-child,#inv td.l{width:26%}}
@@ -1301,7 +1312,7 @@ function buildDds(){
 function closeDd(){document.querySelectorAll(".ddp.open").forEach(x=>x.classList.remove("open"))}
 document.addEventListener("click",closeDd);
 /* clic en el logo/tarjeta de un medio = filtro; otro clic lo quita */
-function toggleMed(k){F.med.has(k)?F.med.delete(k):F.med.add(k);buildDds();renderAll()}
+let medPop=null;function toggleMed(k){F.med.has(k)?F.med.delete(k):F.med.add(k);medPop=F.med.has(k)?k:null;setTimeout(()=>{medPop=null},700);buildDds();renderAll()}
 document.addEventListener("click",e=>{const m=e.target.closest("[data-med]");if(m)toggleMed(m.dataset.med)});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-med]")){e.preventDefault();toggleMed(e.target.dataset.med)}});
 function buildPeriod(){
@@ -1426,7 +1437,7 @@ function renderMedios0(){
     const tip=[["Inversión",a.inv,$M],["Leads",main(a),N],["CPL",D.cpl(a),$$],["CPC",D.cpc(a),$$],["CPM",D.cpm(a),$$],["CTR",D.ctr(a),q=>PC(q,2)]].filter(t=>!(ALC()&&t[0]==="CPL")).map(t=>t[0]+": "+(ok(t[1])?t[2](t[1]):"s/d")).join(" · ");
     const ctx=medM==="inv"?`${N(main(a))} ${MAINL().toLowerCase()}`:`Inversión: ${$M(a.inv)}`;
     const on=F.med.has(x.k);
-    return `<div class="medc${on?" on":""}${F.med.size&&!on?" dim":""}" role="button" tabindex="0" aria-pressed="${on}" data-med="${esc(x.k)}" style="--c:${c}" title="${esc(mName(x.k))} · ${esc(em)} del total · ${esc(tip)} · Clic para ${on?"quitar el filtro":"filtrar por este medio"}"><div class="medc-h"><span class="medc-lg">${medLogo(x.k)}</span><div class="medc-t"><b>${esc(mName(x.k))}</b><span class="medc-v"><strong>${ok(v)?M.f(v):"s/d"}</strong>${esc(M.n().toLowerCase())}</span></div>${ch}</div><div class="medc-bar" role="img" aria-label="${esc(em)} del total"><i style="width:${Math.max(1.5,share*100)}%"></i></div><div class="medc-f">${ctx}</div></div>`}).join(""):'<div class="empty">Sin datos con estos filtros</div>';
+    return `<div class="medc${on?" on":""}${F.med.size&&!on?" dim":""}${x.k===medPop?" mpop":""}" role="button" tabindex="0" aria-pressed="${on}" data-med="${esc(x.k)}" style="--c:${c}" title="${esc(mName(x.k))} · ${esc(em)} del total · ${esc(tip)} · Clic para ${on?"quitar el filtro":"filtrar por este medio"}"><div class="medc-h"><span class="medc-lg">${medLogo(x.k)}</span><div class="medc-t"><b>${esc(mName(x.k))}</b><span class="medc-v"><strong>${ok(v)?M.f(v):"s/d"}</strong>${esc(M.n().toLowerCase())}</span></div>${ch}</div><div class="medc-bar" role="img" aria-label="${esc(em)} del total"><i style="width:${Math.max(1.5,share*100)}%"></i></div><div class="medc-f">${ctx}</div></div>`}).join(""):'<div class="empty">Sin datos con estos filtros</div>';
   const byF={};rows.forEach(r=>{(byF[r.f]||(byF[r.f]=[])).push(r)});
   let fl=Object.entries(byF).map(([k,v])=>{const a=agg(v);return{k,a,val:metricOf(a,barM)}}).filter(x=>x.val!=null);
   fl.sort((p,q)=>barM==="cpl"?p.val-q.val:q.val-p.val);fl=fl.slice(0,8);const mx=Math.max(...fl.map(x=>x.val),0)||1,tot=fl.reduce((s,x)=>s+(barM==="L"||barM==="inv"?x.val:0),0);
@@ -2068,7 +2079,7 @@ function annMedCards(){
   $("bEco").innerHTML=list.length?list.map(x=>{const a=x.a,col=MC[x.k]||MC.Otro,on=F.med.has(x.k),v=M.v(a),share=M.add?(v||0)/totV:(ok(v)?v/mxV:0),em=M.add?PC(share,0):PC(a.inv/totI,0)+" inv.";
     const pa=pb[x.k]&&cb[x.k]?M.v(agg(pb[x.k])):null,ca=cb[x.k]?M.v(agg(cb[x.k])):null,ch=hasP&&ok(pa)&&ok(ca)&&pa!==0?chip(ca,pa,dirOf[aMedM]):"";
     const ctx=aMedM==="inv"?`${N(a.L)} leads`:`Inversión ${$M(a.inv)}`;
-    return `<div class="medc${on?" on":""}${F.med.size&&!on?" dim":""}" role="button" tabindex="0" aria-pressed="${on}" data-med="${esc(x.k)}" style="--c:${col}" title="${esc(mName(x.k))} · Clic para ${on?"quitar el filtro":"filtrar por este medio"}"><div class="medc-h"><span class="medc-lg">${medLogo(x.k)}</span><div class="medc-t"><b>${esc(mName(x.k))}</b><span class="medc-v"><strong>${ok(v)?M.f(v):"s/d"}</strong>${esc(M.n().toLowerCase())}</span></div>${ch}</div><div class="medc-bar" role="img" aria-label="${esc(em)} del total"><i style="width:${Math.max(1.5,share*100)}%"></i></div><div class="medc-f">${ctx}</div>${hasP?`<div class="medc-pv">${P} · mismos meses: <b>${ok(pa)?M.f(pa):"s/d"}</b></div>`:""}</div>`}).join(""):'<div class="empty">Sin datos con estos filtros</div>';
+    return `<div class="medc${on?" on":""}${F.med.size&&!on?" dim":""}${x.k===medPop?" mpop":""}" role="button" tabindex="0" aria-pressed="${on}" data-med="${esc(x.k)}" style="--c:${col}" title="${esc(mName(x.k))} · Clic para ${on?"quitar el filtro":"filtrar por este medio"}"><div class="medc-h"><span class="medc-lg">${medLogo(x.k)}</span><div class="medc-t"><b>${esc(mName(x.k))}</b><span class="medc-v"><strong>${ok(v)?M.f(v):"s/d"}</strong>${esc(M.n().toLowerCase())}</span></div>${ch}</div><div class="medc-bar" role="img" aria-label="${esc(em)} del total"><i style="width:${Math.max(1.5,share*100)}%"></i></div><div class="medc-f">${ctx}</div>${hasP?`<div class="medc-pv">${P} · mismos meses: <b>${ok(pa)?M.f(pa):"s/d"}</b></div>`:""}</div>`}).join(""):'<div class="empty">Sin datos con estos filtros</div>';
   $("bMed").innerHTML=mixTable(rY,rP,"m","Medio",hasP,P);
   /* tendencia mensual por medio (desplegable) */
   const box=$("bMtr"),bt=$("bMedTr");bt.setAttribute("aria-expanded",aMedTr);box.classList.toggle("on",aMedTr);
