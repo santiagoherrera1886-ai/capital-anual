@@ -1011,6 +1011,15 @@ body.story-open>#top,body.story-open>.body{visibility:hidden}
 .story-portal:not([hidden]){animation:portin .5s cubic-bezier(.2,.7,.2,1)}
 body.app-in>.body,body.app-in>#top{animation:appin .45s cubic-bezier(.2,.7,.2,1)}
 @media(prefers-reduced-motion:reduce){#content.vin #dash>*,#content.vin>section,.tabs button.tpop,.story-portal:not([hidden]),body.app-in>.body,body.app-in>#top{animation:none!important}.tabs button:active,.pill:active,.seg button:active,#brandHome:active{transform:none}}
+.tl-tog{margin-left:auto;flex:none}.tl-tog .ic{transition:transform .25s}.tl-tog[aria-expanded="true"] .ic{transform:rotate(180deg)}
+#tlBody[hidden]{display:none}#tlBody:not([hidden]){animation:vin .36s cubic-bezier(.2,.7,.2,1)}
+@keyframes rowflash{0%{background-color:rgba(0,131,156,.38)}100%{background-color:transparent}}
+@keyframes svgflash{0%{opacity:.25}100%{opacity:1}}
+@keyframes valflash{0%{background:rgba(0,170,200,.34);box-shadow:0 0 0 5px rgba(0,170,200,.34)}100%{background:transparent;box-shadow:0 0 0 5px transparent}}
+.fl-row{animation:rowflash .8s ease-out}
+.fl-svg{animation:svgflash .6s ease-out}
+.fl-val{border-radius:6px;animation:valflash .55s ease-out}
+@media(prefers-reduced-motion:reduce){.fl-row,.fl-svg,.fl-val,#tlBody:not([hidden]){animation:none!important}}
 </style>
 </head>
 <body class="story-open">
@@ -1133,7 +1142,7 @@ body.app-in>.body,body.app-in>#top{animation:appin .45s cubic-bezier(.2,.7,.2,1)
 <div id="gdDim" hidden></div><div id="gdPanel" hidden role="dialog" aria-label="Guía de lectura"></div>
 <div class="dash g12" id="dash">
   <!-- Lanzamientos -->
-  <div class="card hcard auto-h c12 only-lan"><div class="ph"><div><h3>Línea de tiempo de lanzamientos</h3><span class="sub" id="tlSub"></span></div></div><div class="legend" id="tlLeg"></div><div class="tlw" id="tlWrap"></div></div>
+  <div class="card hcard auto-h c12 only-lan"><div class="ph"><div><h3>Línea de tiempo de lanzamientos</h3><span class="sub" id="tlSub"></span></div><button type="button" class="pill tl-tog" id="tlTog" aria-expanded="false" aria-controls="tlBody"><span id="tlTogT">Desplegar</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div id="tlBody" hidden><div class="legend" id="tlLeg"></div><div class="tlw" id="tlWrap"></div></div></div>
   <div class="card hcard c12 only-lan" style="--h:430px"><div class="ph"><div><h3>Curva desde el lanzamiento</h3><span class="sub" id="lcSub"></span></div><div class="seg" id="lcSeg" role="group" aria-label="Métrica"><button type="button" data-m="L" aria-pressed="true">Leads</button><button type="button" data-m="cum" aria-pressed="false">Leads acumulados</button><button type="button" data-m="inv" aria-pressed="false">Inversión</button><button type="button" data-m="cpl" aria-pressed="false">CPL</button></div></div><div class="legend" id="lcLeg"></div><div class="chart" id="lcChart"></div></div>
   <div class="card hcard auto-h c6 only-lan"><div class="ph"><div><h3>Arranque de cada lanzamiento</h3><span class="sub" id="lsSub"></span></div></div><div id="lsChart"></div></div>
   <div class="card hcard auto-h c6 only-lan"><div class="ph"><div><h3>Lanzamiento frente a post-lanzamiento</h3><span class="sub" id="ldSub"></span></div><div class="seg" id="ldSeg" role="group" aria-label="Métrica"><button type="button" data-m="cpl" aria-pressed="true">CPL</button><button type="button" data-m="lpm" aria-pressed="false">Leads por mes</button></div></div><div class="legend" id="ldLeg"></div><div id="ldChart"></div></div>
@@ -2800,6 +2809,18 @@ function renderLd(list){
 (function(){const set=(id,k,fn)=>{$(id).querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{fn(b.dataset.m);$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderLan()}))};
   set("lcSeg","lc",v=>{lcM=v});set("ldSeg","ld",v=>{ldM=v})})();
 
+/* Resalte breve al seleccionar y destello breve de cifras que cambian */
+(function(){
+  const rm=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const tg=$("tlTog");tg.addEventListener("click",()=>{const o=tg.getAttribute("aria-expanded")!=="true";tg.setAttribute("aria-expanded",String(o));$("tlBody").hidden=!o;$("tlTogT").textContent=o?"Ocultar":"Desplegar"});
+  const flashIni=k=>{if(rm())return;requestAnimationFrame(()=>{document.querySelectorAll("[data-i]").forEach(el=>{if(el.getAttribute("data-i")!==k||el.offsetParent===null&&!(el instanceof SVGElement))return;
+    const c=el instanceof SVGElement?"fl-svg":"fl-row";el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),900)})})};
+  const _t=toggleIni;toggleIni=function(k){const on=!F.sel.has(k);_t(k);if(on)flashIni(k)};
+  const SEL=".kpi-v,.hv,.mv,.av,.medc-v,#hero .num,#sc .num",snap={};
+  const _ra=renderAll;renderAll=function(){_ra();if(rm())return;const v=document.body.dataset.view||"";
+    document.querySelectorAll(SEL).forEach((el,i)=>{if(el.offsetParent===null)return;const key=v+"|"+(el.className||"")+"|"+i,t=el.textContent;
+      if(snap[key]!==undefined&&snap[key]!==t){el.classList.remove("fl-val");void el.offsetWidth;el.classList.add("fl-val");setTimeout(()=>el.classList.remove("fl-val"),650)}snap[key]=t})};
+})();
 /* Destinos de los botones principales. Para cambiar a dónde lleva cada uno basta con editar este objeto:
    "portada" abre la pantalla de inicio (portada narrativa) · "inicio" va a la pestaña Inicio del tablero · "guia" abre la guía de lectura */
 const NAV_DEST={logo:"portada",recorrido:"portada"};
